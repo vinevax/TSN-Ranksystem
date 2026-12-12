@@ -59,5 +59,7 @@ jobs:
           pull: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            RS_VERSION=${{ github.ref_type == 'tag' && steps.meta.outputs.version || 'dev' }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

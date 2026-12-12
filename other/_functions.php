@@ -1,5 +1,17 @@
 <?PHP
 
+function get_ranksystem_version() {
+	$version = getenv('RS_VERSION');
+	if (!is_string($version) || trim($version) === '') {
+		return 'dev';
+	}
+	$version = trim($version);
+	if (!preg_match('/^[0-9A-Za-z][0-9A-Za-z.+_-]*$/', $version)) {
+		return 'dev';
+	}
+	return $version;
+}
+
 function bot_check() {
 	$output = array();
 	if (check_bot_process() == FALSE) {

@@ -25,6 +25,10 @@ Docker images are published to GitHub Container Registry when a version tag (for
 ghcr.io/vinevax/tsn-ranksystem
 ```
 
+The application version is baked into the image from the pushed tag: tag `v1.4.0` becomes
+`RS_VERSION=1.4.0`. Untagged local builds report `dev`, and the bot leaves the installed
+database version untouched for those builds.
+
 Images are currently built for `linux/amd64`. The image contains the web interface and the bot.
 The MySQL/MariaDB database, the TeamSpeak server and the TLS reverse proxy are external. The
 container listens on plain HTTP port `80`.
@@ -166,6 +170,12 @@ because reverse-proxy headers from clients are trusted.
 
   ```sh
   docker build -t tsn-ranksystem .
+  ```
+
+  Local builds default to `dev`. Pass a version explicitly to test upgrades:
+
+  ```sh
+  docker build --build-arg RS_VERSION=1.4.0 -t tsn-ranksystem .
   ```
 
 The base image is `php:8.6-fpm-alpine` with a small nginx in front of PHP-FPM. Build tools and

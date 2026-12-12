@@ -1,8 +1,7 @@
 ﻿<?PHP
-$rsversion = '1.3.23';
-
 require_once('other/_functions.php');
 require_once('other/config.php');
+$rsversion = get_ranksystem_version();
 start_session($cfg);
 $lang = set_language(get_language($cfg));
 ?>

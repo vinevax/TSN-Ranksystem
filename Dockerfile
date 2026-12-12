@@ -1,8 +1,11 @@
 FROM php:8.6-fpm-alpine
 
+ARG RS_VERSION=dev
+
 LABEL org.opencontainers.image.title="TSN Ranksystem" \
       org.opencontainers.image.description="TeamSpeak 3 rank system web interface and bot" \
       org.opencontainers.image.source="https://github.com/vinevax/TSN-Ranksystem" \
+      org.opencontainers.image.version="${RS_VERSION}" \
       org.opencontainers.image.licenses="GPL-3.0"
 
 WORKDIR /var/www/html
@@ -50,7 +53,8 @@ COPY docker/dbconfig.default.php /usr/local/lib/ranksystem/dbconfig.default.php
 RUN chmod 0755 /usr/local/bin/ranksystem-entrypoint /usr/local/bin/ranksystem-bot-supervisor \
     && chmod 0644 /usr/local/lib/ranksystem/bootstrap.php /usr/local/lib/ranksystem/dbconfig.default.php
 
-ENV RS_DISABLE_SELF_UPDATE=1
+ENV RS_DISABLE_SELF_UPDATE=1 \
+    RS_VERSION=${RS_VERSION}
 
 VOLUME ["/var/www/html/logs", "/var/www/html/avatars", "/var/www/html/update"]
 

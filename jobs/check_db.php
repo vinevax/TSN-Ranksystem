@@ -1,6 +1,5 @@
 <?PHP
 function check_db($mysqlcon,$lang,&$cfg,$dbname) {
-	$cfg['version_latest_available'] = '1.3.24';
 	enter_logfile(5,"Check Ranksystem database for updates...");
 
 	function check_double_cldbid($mysqlcon,$cfg,$dbname) {
@@ -106,6 +105,17 @@ function check_db($mysqlcon,$lang,&$cfg,$dbname) {
 	check_writable($cfg,$mysqlcon);
 	old_files($cfg);
 	check_double_cldbid($mysqlcon,$cfg,$dbname);
+
+	$image_version = get_ranksystem_version();
+	if($image_version === 'dev') {
+		$cfg['version_latest_available'] = $cfg['version_current_using'];
+	} else {
+		$cfg['version_latest_available'] = $image_version;
+		if(!isset($cfg['version_current_using']) || !preg_match('/^[0-9]+(\.[0-9]+)+/', (string) $cfg['version_current_using'])) {
+			enter_logfile(4,"  Installed version is not a release version. Adopting image version ".$image_version." without migrations.");
+			$cfg = set_new_version($mysqlcon,$cfg,$dbname);
+		}
+	}
 
 	if($cfg['version_current_using'] == $cfg['version_latest_available']) {
 		enter_logfile(5,"  No newer version detected; Database check finished.");

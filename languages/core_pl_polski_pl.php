@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "Baza danych %s została pomyślnie utworzona.";
 $lang['insterr1']			= "UWAGA: Probujesz zainstalować Ranksystem, ale istnieje już baza danych o nazwie \"%s\".<br>Wymagana instalacja tej bazy danych zostanie usunieta!<br>Upewnij się, ze tego chcesz. Jesli nie, wybierz inną nazwe bazy danych.";
 $lang['insterr2']			= "%1\$s jest potrzebny, ale wydaje się, ze nie jest zainstalowany. Zainstaluj <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> i sprobuj ponownie!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
 $lang['insterr3']			= "Funkcja PHP %1\$s musi byc włączona, ale wydaje się byc wyłączona. Włącz funkcje PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> i sprobuj ponownie!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
-$lang['insterr4']			= "Twoja wersja PHP (%s) jest starsza niz 5.5.0. Zaktualizuj PHP i sprobuj ponownie!";
+$lang['insterr4']			= "Twoja wersja PHP (%s) jest starsza niz 8.6.0. Zaktualizuj PHP i sprobuj ponownie!";
 $lang['isntwicfg']			= "Nie można zapisać konfiguracji bazy danych! Proszę przypisać pełne prawa do  'other/dbconfig.php' (Linux: chmod 740; Windows: 'pełny dostep') i sprobowac ponownie ponownie.";
 $lang['isntwicfg2']			= "Skonfiguruj interfejs WWW";
 $lang['isntwichm']			= "Zapisywanie uprawnien do folderu \"%s\" jest nieobecne. Przydziel pełne prawa (Linux: chmod 740; Windows: 'pełny dostep') i sprobuj ponownie uruchomic system Ranksystem.";

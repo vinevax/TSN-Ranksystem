@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "La base de données %s a été créée.";
 $lang['insterr1']			= "ATTENTION: Vous essayez d'installer le Ranksystem, mais il existe déjà une base de données avec le nom \"%s\".<br>L'installation supprimera alors cette base de données !<br>Assurez-vous que vous voulez cela. Sinon, veuillez choisir un autre nom de base de données.";
 $lang['insterr2']			= "%1\$s est nécessaire, mais semble ne pas être installé. Installez <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> et essayez à nouveau !<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
 $lang['insterr3']			= "La fonction PHP %1\$s doit être activé, mais semble être désactivé. Veuillez activer la fonction PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> et essayez à nouveau !<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
-$lang['insterr4']			= "Votre version PHP (%s) est inférieure à 5.5.0. Mettez à jour votre version de PHP et essayez à nouveau !";
+$lang['insterr4']			= "Votre version PHP (%s) est inférieure à 8.6.0. Mettez à jour votre version de PHP et essayez à nouveau !";
 $lang['isntwicfg']			= "Impossible d'enregistrer la configuration de la base de données ! Veuillez modifier le fichier 'other/dbconfig.php' avec un chmod 740 (dans la fênetre 'accès complet') et essayez de nouveau après.";
 $lang['isntwicfg2']			= "Configurer l'interface Web";
 $lang['isntwichm']			= "Échec des autorisations d'écriture sur le dossier \"%s\".  Veuillez modifier le dossier avec un chmod 740 (dans la fênetre 'accès complet') et essayez de nouveau après de démarer le ranksystem.";

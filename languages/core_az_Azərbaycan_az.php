@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "Verilənlər bazası uğurla yaradıldı.";
 $lang['insterr1']			= "DİQQƏT: Siz Ranksystem'i qurmağa çalışırsınız, ancaq adı ilə bir verilənlər bazası var \"%s\".<br>Quraşdırma sayəsində bu verilənlər bazası silinəcəkdir!<br>Bunu istədiyinizə əmin olun. Əgər deyilsə, başqa bir verilənlər bazası adı seçin.";
 $lang['insterr2']			= "%1\$s tələb olunur, lakin quraşdırılmamışdır. Yüklə <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> və yenidən cəhd edin!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
 $lang['insterr3']			= "PHP %1\$s function is needed to be enabled but seems to be disabled. Please enable the PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> function and try it again!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
-$lang['insterr4']			= "PHP versiyanız (%s) 5.5.0-dən aşağıdır. PHP-ni yeniləyin və yenidən cəhd edin!";
+$lang['insterr4']			= "PHP versiyanız (%s) 8.6.0-dən aşağıdır. PHP-ni yeniləyin və yenidən cəhd edin!";
 $lang['isntwicfg']			= "Verilənlər bazası konfiqurasiyasını saxlaya bilmir! Tam yazma icazələrini təyin edin 'other/dbconfig.php' (Linux: chmod 740; Windows: 'full access') və sonra yenidən cəhd edin.";
 $lang['isntwicfg2']			= "Veb-interfeysin konfiqurasiyası";
 $lang['isntwichm']			= "\"%s\" qovluğunda qeyd icazəsi yoxdur. Tam hüquqlar verin (Linux: chmod 740; Windows: 'full access') və Ranksystem'i yenidən başlatmağa çalışın.";

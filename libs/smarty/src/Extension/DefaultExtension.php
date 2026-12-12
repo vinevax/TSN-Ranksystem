@@ -258,69 +258,7 @@ class DefaultExtension extends Base {
 			return;
 		}
 		if ($formatter === 'strftime' || ($formatter === 'auto' && strpos($format, '%') !== false)) {
-			// Windows-Kompabilität
-			if (\Smarty\Smarty::$_IS_WINDOWS) {
-				$_win_from = array('%D', '%h', '%n', '%r', '%R', '%t', '%T');
-				$_win_to   = array('%m/%d/%y', '%b', "\n", '%I:%M:%S %p', '%H:%M', "\t", '%H:%M:%S');
-
-				if (strpos($format, '%e') !== false) {
-					$_win_from[] = '%e';
-					$_win_to[]   = sprintf('%\' 2d', date('j', $timestamp));
-				}
-				if (strpos($format, '%l') !== false) {
-					$_win_from[] = '%l';
-					$_win_to[]   = sprintf('%\' 2d', date('h', $timestamp));
-				}
-
-				$format = str_replace($_win_from, $_win_to, $format);
-			}
-
-			// Formatkonvertierung strftime → IntlDateFormatter
-			$icuFormatMap = [
-				'%a' => 'EEE',
-				'%A' => 'EEEE',
-				'%b' => 'MMM',
-				'%B' => 'MMMM',
-				'%c' => 'dd.MM.yyyy HH:mm:ss',
-				'%d' => 'dd',
-				'%e' => 'd',
-				'%H' => 'HH',
-				'%I' => 'hh',
-				'%j' => 'D',
-				'%m' => 'MM',
-				'%M' => 'mm',
-				'%p' => 'a',
-				'%S' => 'ss',
-				'%U' => 'ww',
-				'%w' => 'e',
-				'%W' => 'ww',
-				'%x' => 'dd.MM.yyyy',
-				'%X' => 'HH:mm:ss',
-				'%y' => 'yy',
-				'%Y' => 'yyyy',
-				'%Z' => 'z',
-				'%%' => '%'
-			];
-
-			$icuFormat = $format;
-			foreach ($icuFormatMap as $phpCode => $icuCode) {
-				$icuFormat = str_replace($phpCode, $icuCode, $icuFormat);
-			}
-
-			if (!class_exists('IntlDateFormatter')) {
-				throw new \RuntimeException('PHP-Intl extension required. Please enable ext-intl.');
-				return @strftime($format, $timestamp);
-			}
-			$formatterObj = new \IntlDateFormatter(
-				\Locale::getDefault(),
-				\IntlDateFormatter::NONE,
-				\IntlDateFormatter::NONE,
-				date_default_timezone_get(),
-				\IntlDateFormatter::GREGORIAN,
-				$icuFormat
-			);
-
-			return $formatterObj->format($timestamp);
+			return smarty_strftime($format, $timestamp);
 		} else {
 			return date($format, $timestamp);
 		}

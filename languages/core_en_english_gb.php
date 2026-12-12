@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "Database %s successfully created.";
 $lang['insterr1']			= "ATTENTION: You are trying to install the Ranksystem, but there is already existing a database with the name \"%s\".<br>Due installation this database will be dropped!<br>Be sure you want this. If not, please choose an other database name.";
 $lang['insterr2']			= "%1\$s is needed but seems not to be installed. Install <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> and try it again!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
 $lang['insterr3']			= "PHP %1\$s function is needed to be enabled but seems to be disabled. Please enable the PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> function and try it again!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
-$lang['insterr4']			= "Your PHP version (%s) is below 5.5.0. Update your PHP and try it again!";
+$lang['insterr4']			= "Your PHP version (%s) is below 8.6.0. Update your PHP and try it again!";
 $lang['isntwicfg']			= "Can't save the database configuration! Please assign full write-out permissions on 'other/dbconfig.php' (Linux: chmod 740; Windows: 'full access') and try again after.";
 $lang['isntwicfg2']			= "Configure Webinterface";
 $lang['isntwichm']			= "Write-out permissions on folder \"%s\" are missing. Please assign full rights (Linux: chmod 740; Windows: 'full access') and try to start the Ranksystem again.";

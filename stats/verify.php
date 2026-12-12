@@ -66,7 +66,7 @@ try {
 		$err_msg = $lang['stve0005']; $err_lvl = 1;
 	}
 
-	if(isset($_POST['uuid']) && !isset($_SESSION[$rspathhex.'temp_uuid'])) {
+	if(isset($_POST['uuid']) && is_string($_POST['uuid']) && isset($_SESSION[$rspathhex.'multiple']) && is_array($_SESSION[$rspathhex.'multiple']) && !isset($_SESSION[$rspathhex.'temp_uuid'])) {
 		if(array_key_exists($_POST['uuid'], $_SESSION[$rspathhex.'multiple'])) {
 			require_once('../libs/ts3_lib/TeamSpeak3.php');
 			try {

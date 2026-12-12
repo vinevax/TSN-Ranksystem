@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "Datenbank %s wurde erfolgreich angelegt.";
 $lang['insterr1']			= "ACHTUNG: Du versuchst gerade das Ranksystem zu installieren, allerdings existiert die Datenbank mit den Namen \"%s\" bereits.<br>Während der Installation wird die Datenbank zunächst vollständig gelöscht!<br>Stelle sicher, dass du das möchtest. Falls nein, wähle einen anderen Datenbank-Namen.";
 $lang['insterr2']			= "%1\$s wird benötigt, scheint jedoch nicht installiert zu sein. Installiere <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> und versuche es erneut!<br>Pfad zur PHP Konfig-Datei, sofern definiert und diese geladen wurde: %3\$s";
 $lang['insterr3']			= "Die PHP Funktion %1\$s wird benötigt, scheint jedoch deaktiviert zu sein. Bitte aktiviere PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> und versuche es erneut!<br>Pfad zur PHP Konfig-Datei, sofern definiert und diese geladen wurde: %3\$s";
-$lang['insterr4']			= "Deine PHP Version (%s) ist unter 5.5.0. Aktualisiere dein PHP und versuche es erneut!";
+$lang['insterr4']			= "Deine PHP Version (%s) ist unter 8.6.0. Aktualisiere dein PHP und versuche es erneut!";
 $lang['isntwicfg']			= "Die Datenbankkonfigurationen konnten nicht gespeichert werden! Bitte versehe die 'other/dbconfig.php' mit einem chmod 740 (für Windows 'Vollzugriff') und versuche es anschließend erneut.";
 $lang['isntwicfg2']			= "Konfiguriere Webinterface";
 $lang['isntwichm']			= "Schreibrechte fehlen für Verzeichnis \"%s\". Bitte setze auf dieses einen chmod 740 (für Windows 'Vollzugriff') und starte anschließend das Ranksystem erneut.";

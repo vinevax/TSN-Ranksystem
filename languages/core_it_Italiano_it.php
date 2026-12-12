@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "Il database %s è stato creato con successo.";
 $lang['insterr1']			= "ATTENZIONE: Il database selezionato per il Ranksystem esiste già \"%s\".<br>Durante l'installazione il database verrà resettato<br>Se non sei sicuro che sia il database corretto usa un database differente.";
 $lang['insterr2']			= "%1\$s è necessario ma non sembra essere installato. Installa <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> e riprova!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
 $lang['insterr3']			= "La funzione PHP %1\$s deve essere abilitata, ma sembra non lo sia. Per favore, abilita la funzione PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> e riprova!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
-$lang['insterr4']			= "La tua versione PHP (%s) is antecedente alla 5.5.0. Aggiorna la tua PHP e prova ancora!";
+$lang['insterr4']			= "La tua versione PHP (%s) is antecedente alla 8.6.0. Aggiorna la tua PHP e prova ancora!";
 $lang['isntwicfg']			= "Impossibile salvare la configurazione del database! Modifica il file 'other/dbconfig.php' dandogli i permessi 740 (chmod 740 nomefile on windows 'full access') e riprova.";
 $lang['isntwicfg2']			= "Configura Webinterface";
 $lang['isntwichm']			= "Permessi di scrittura negati per la cartella \"%s\". Per favore dai i permessi chmod 740 (on windows 'full access') e prova ad avviare il Ranksystem di nuovo.";

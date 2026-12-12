@@ -5,3 +5,13 @@
 The TSN Ranksystem is an easy to handle Level System to automatically grant ranks (servergroups) to users on a TeamSpeak Server for online time or online activity. You can create your own servergroups, with permissions, icons etc. of your choice, and define these for the Ranksystem. Its open source and so its free to use under the GNU license with version 3.
 
 #### Official website: [TS-Ranksystem.com](https://ts-ranksystem.com) 
+
+## Requirements
+
+- PHP 8.6 or newer (both the web server PHP and the CLI PHP used for `jobs/bot.php`)
+- PHP extensions: PDO, SimpleXML, cURL, Zip, mbstring, OpenSSL (plus COM/.NET on Windows)
+- A MySQL/MariaDB database
+- A TeamSpeak 3 server
+
+The web interface and the bot both enforce the PHP version check at startup, so a mismatched
+web/CLI PHP version is reported on the login page.

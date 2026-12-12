@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "Database %s successvol aangemaakt.";
 $lang['insterr1']			= "LET OP: Je probeert de Ranksysteem te installeren, maar er bestaat al een database met de naam \"%s\".<br>Door dit te installeren zal de bestaande database worden verwijderd!<br>Weet zeker dat je dit wilt. Zo niet, kies dan A.U.B. een andere database naam.";
 $lang['insterr2']			= "%1\$s is nodig maar is niet geinstalleerd. Installeer <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> en probeer nogmaals!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
 $lang['insterr3']			= "PHP %1\$s function moet zijn ingeschakeld maar is uitgeschakeld. Schakel A.U.B. PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> functie en probeer nogmaals!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
-$lang['insterr4']			= "Je PHP versie (%s) is onder 5.5.0. Update je PHP en probeer nogmaals!";
+$lang['insterr4']			= "Je PHP versie (%s) is onder 8.6.0. Update je PHP en probeer nogmaals!";
 $lang['isntwicfg']			= "Kan de database configuratie niet opslaan! Bewerk A.U.B de 'other/dbconfig.php' met chmod 740 (op windows 'full access') en probeer nogmaals.";
 $lang['isntwicfg2']			= "Configuratie Webinterface";
 $lang['isntwichm']			= "Schrijven toestemming mislukt op map \"%s\". Geef A.U.B. chmod 740 (op windows 'full access') en probeer de Ranksysteem nogmaals te starten.";

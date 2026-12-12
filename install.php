@@ -736,7 +736,7 @@ if (!isset($_POST['install']) && !isset($_POST['confweb'])) {
 	if(!class_exists('PDO')) {
 		$err_msg = sprintf($lang['insterr2'],'PHP PDO','//php.net/manual/en/book.pdo.php',get_cfg_var('cfg_file_path')); $err_lvl = 3;
 	}
-	if(version_compare(phpversion(), '5.5.0', '<')) {
+	if(version_compare(phpversion(), '8.6.0', '<')) {
 		$err_msg = sprintf($lang['insterr4'],phpversion()); $err_lvl = 3;
 	}
 	if(!function_exists('simplexml_load_file')) {

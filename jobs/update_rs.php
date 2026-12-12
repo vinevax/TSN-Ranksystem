@@ -1,5 +1,9 @@
 <?PHP
 function update_rs($mysqlcon,$lang,$cfg,$dbname,$norotate=NULL) {
+	if(getenv('RS_DISABLE_SELF_UPDATE') === '1') {
+		enter_logfile(4,"  Self-update is disabled by RS_DISABLE_SELF_UPDATE. Update the Ranksystem image instead.",$norotate);
+		return '';
+	}
 	$nowtime = time();
 	$sqlexec = '';
 	$norotate = true;

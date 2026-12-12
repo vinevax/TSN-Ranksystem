@@ -120,9 +120,6 @@ class HtmlSelectDate extends Base {
 				case 'day_value_format':
 				case 'month_format':
 				case 'month_value_format':
-				case 'day_size':
-				case 'month_size':
-				case 'year_size':
 				case 'all_extra':
 				case 'day_extra':
 				case 'month_extra':
@@ -139,6 +136,13 @@ class HtmlSelectDate extends Base {
 				case 'day_id':
 				case 'year_id':
 					$$_key = (string)$_value;
+					break;
+				case 'day_size':
+				case 'month_size':
+				case 'year_size':
+					// numeric HTML size attribute; cast to int (consistent with
+					// html_select_time) so it cannot break out of size="…" (CWE-79)
+					$$_key = (int)$_value;
 					break;
 				case 'display_days':
 				case 'display_months':
@@ -301,8 +305,8 @@ class HtmlSelectDate extends Base {
 			for ($i = 1; $i <= 12; $i++) {
 				$_val = sprintf('%02d', $i);
 				$_text = isset($month_names) ? smarty_function_escape_special_chars($month_names[$i]) :
-					($month_format === '%m' ? $_val : @strftime($month_format, $_month_timestamps[$i]));
-				$_value = $month_value_format === '%m' ? $_val : @strftime($month_value_format, $_month_timestamps[$i]);
+					($month_format === '%m' ? $_val : smarty_strftime($month_format, $_month_timestamps[$i]));
+				$_value = $month_value_format === '%m' ? $_val : smarty_strftime($month_value_format, $_month_timestamps[$i]);
 				$_html_months .= '<option value="' . $_value . '"' . ($_val == $_month ? ' selected="selected"' : '') .
 					'>' . $_text . '</option>' . $option_separator;
 			}

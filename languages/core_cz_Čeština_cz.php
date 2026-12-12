@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "Databáze %s úspěšně vytvořena.";
 $lang['insterr1']			= "VAROVÁNÍ: Pokoušíte se nainstalovat Ranksystem, ale databáze již s tímto jménem \"%s\" již existuje.<br>Instalace databáze bude vynechána!<br>Ujistěte se, že to je v pořádku. Pokud ne, vyberte prosím jiný název databáze.";
 $lang['insterr2']			= "%1\$s je potřebný k instalaci, ale není nainstalován! Nainstalujte ho pomocí <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> a zkuste to znovu!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
 $lang['insterr3']			= "PHP %1\$s function is needed to be enabled but seems to be disabled. Please enable the PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> function and try it again!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
-$lang['insterr4']			= "Vaše PHP verze (%s) je nižší než 5.5.0. Prosím aktulizujte PHP a zkuste to znovu!";
+$lang['insterr4']			= "Vaše PHP verze (%s) je nižší než 8.6.0. Prosím aktulizujte PHP a zkuste to znovu!";
 $lang['isntwicfg']			= "Nemohu uložit konfiguraci do databáze! Prosím přidělte všechna práva souboru 'other/dbconfig.php' (Linux: chmod 740; Windows: 'full access') a zkuste to znovu!";
 $lang['isntwicfg2']			= "Nakonfigurujte webinterface";
 $lang['isntwichm']			= "Práva pro zápis do složky \"%s\" nejsou plná! Prosím přidělte všechna práva pomocí (Linux: chmod 740; Windows: 'full access') a aktulizujte (obnovte- F5) stránku.";

@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "Banco de dados %s criado com sucesso.";
 $lang['insterr1']			= "ATENÇÃO: Você está tentando instalar o Sistema de ranking, mas já existe um banco de dados com o nome \"%s\".<br>Devido a instalação, este banco de dados será descartado!<br>Certifique-se se quer escolher isso. Caso contrário, escolha um outro nome de banco de dados.";
 $lang['insterr2']			= "%1\$s é necessário, mas parece que não está instalado. Instalar <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> e tente novamente!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
 $lang['insterr3']			= "A função PHP %1\$s precisa ser ativada, mas parece estar desativada. Por favor, ative o PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> e tente novamente!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
-$lang['insterr4']			= "Sua versão PHP (%s) está abaixo de 5.5.0. Atualize seu PHP e tente novamente!";
+$lang['insterr4']			= "Sua versão PHP (%s) está abaixo de 8.6.0. Atualize seu PHP e tente novamente!";
 $lang['isntwicfg']			= "Não é possível salvar a configuração do banco de dados! Edite o 'other/dbconfig.php' com um chmod 740 (no windows 'acesso total') e tente novamente após.";
 $lang['isntwicfg2']			= "Configure a Interface da Web";
 $lang['isntwichm']			= "Permissões de gravação falhou na pasta \"%s\". Por favor, dê a permissão chmod 740 (no windows 'acesso total') e tente iniciar o Sistema de ranking novamente.";

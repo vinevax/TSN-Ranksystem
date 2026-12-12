@@ -1163,12 +1163,10 @@ function start_session($cfg) {
 		}
 	}
 
-	if(version_compare(PHP_VERSION, '7.3.0', '>=')) {
-		if(isset($cfg['default_session_sametime'])) {
-			ini_set('session.cookie_samesite', $cfg['default_session_sametime']);
-		} else {
-			ini_set('session.cookie_samesite', "Strict");
-		}
+	if(isset($cfg['default_session_sametime'])) {
+		ini_set('session.cookie_samesite', $cfg['default_session_sametime']);
+	} else {
+		ini_set('session.cookie_samesite', "Strict");
 	}
 
 	session_start();

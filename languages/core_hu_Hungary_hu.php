@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "Adatbázis %s sikeresen létrehozva.";
 $lang['insterr1']			= "FIGYELEM: Megpróbálta telepíteni a Ranksystem rendszert, de már létezik egy adatbázis a névvel \"%s\".<br>A megfelelő telepítés után ez az adatbázis megszűnik!<br>Ügyeljen rá, hogy ezt akarja. Ha nem, válasszon egy másik adatbázisnevet.";
 $lang['insterr2']			= "%1\$s szükséges, de úgy tűnik, hogy nincs telepítve. Telepítsd <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> és próbáld újra!<br>A PHP konfigurációs fájl elérési útja, ha az definiálva és aktiválva van: %3\$s";
 $lang['insterr3']			= "PHP %1\$s funkciónak engedélyezve kell lennie, de úgy tűnik, hogy nincs. Engedélyezd PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> funkciót és próbáld újra!<br>A PHP konfigurációs fájl elérési útja, ha az definiálva és aktiválva van: %3\$s";
-$lang['insterr4']			= "A te PHP verziód (%s) 5.5.0 alatt van. Frissítsd a PHP-t és próbáld újra!";
+$lang['insterr4']			= "A te PHP verziód (%s) 8.6.0 alatt van. Frissítsd a PHP-t és próbáld újra!";
 $lang['isntwicfg']			= "Nem menthető az adatbázis-konfiguráció! Kérjük, rendeljen hozzá teljes kiírási engedélyt az 'other / dbconfig.php' fájlhoz (Linux: chmod 740; Windows: 'full access'), majd próbálja újra.";
 $lang['isntwicfg2']			= "A webinterfész konfigurálása";
 $lang['isntwichm']			= "A kiírási engedély erre a mappára \"%s\" hiányzik. Kérjük, adjon teljes jogokat (Linux: chmod 740; Windows: 'full access'), és próbálja újra elindítani a Ranksystem-t.";

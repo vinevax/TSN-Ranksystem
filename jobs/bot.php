@@ -27,8 +27,8 @@ ini_set("error_log", $GLOBALS['logfile']);
 if((isset($_SERVER['HTTP_HOST']) || isset($_SERVER['REMOTE_ADDR'])) && isset($cfg['default_cmdline_sec_switch']) && $cfg['default_cmdline_sec_switch'] == 1) {
 	shutdown($mysqlcon,3,"Request to start the Ranksystem from ".$_SERVER['REMOTE_ADDR'].". It seems the request came not from the command line!",FALSE);
 }
-if(version_compare(PHP_VERSION, '5.5.0', '<')) {
-	shutdown($mysqlcon,1,"Your PHP version (".PHP_VERSION.") is below 5.5.0. Update of PHP is required!");
+if(version_compare(PHP_VERSION, '8.6.0', '<')) {
+	shutdown($mysqlcon,1,"Your PHP version (".PHP_VERSION.") is below 8.6.0. Update of PHP is required!");
 }
 if(!function_exists('simplexml_load_file')) {
 	shutdown($mysqlcon,1,sprintf($lang['errphp'],'PHP SimpleXML'));
@@ -68,9 +68,6 @@ require_once(dirname(__DIR__).DIRECTORY_SEPARATOR.'libs/smarty/libs/Smarty.class
 enter_logfile(9,"Running on OS: ".php_uname("s")." ".php_uname("r"));
 enter_logfile(9,"Installation Path: ".__DIR__);
 enter_logfile(9,"Using PHP Version: ".PHP_VERSION);
-if(version_compare(PHP_VERSION, '8.0.0', '<')) {
-	enter_logfile(3,"Your PHP Version: (".PHP_VERSION.") is outdated and no longer supported. Please update it!");
-}
 enter_logfile(9,"Database Version: ".$mysqlcon->getAttribute(PDO::ATTR_SERVER_VERSION));
 
 enter_logfile(9,"Starting connection test to the Ranksystem update-server (may need a few seconds)...");

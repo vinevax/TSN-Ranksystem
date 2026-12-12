@@ -109,7 +109,7 @@ $lang['instdbsuc']			= "Baza de date %s a fost creata cu succes.";
 $lang['insterr1']			= "ATENTIE: Incercati sa instalati sistemul rank, dar exista deja o baza de date cu numele \"%s\". Instalarea corecta a acestei baze de date va fi abandonata!<br>Asigura?i-va ca doriti acest lucru. Daca nu, alegeti un alt nume de baza de date.";
 $lang['insterr2']			= "%1\$s este necesar, dar nu pare sa fie instalat. Instalare <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> si incearca din nou!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
 $lang['insterr3']			= "Functia PHP %1\$s trebuie sa fie activata, dar pare sa fie dezactivata. Activati funcia PHP <a href=\"%2\$s\" target=\"_blank\">%1\$s</a> si incearca din nou!<br>Path to your PHP config file, if one is defined and loaded: %3\$s";
-$lang['insterr4']			= "Versiunea dvs. PHP (%s) este sub 5.5.0. Actualizati-va PHP-ul si ?ercati din nou!";
+$lang['insterr4']			= "Versiunea dvs. PHP (%s) este sub 8.6.0. Actualizati-va PHP-ul si ?ercati din nou!";
 $lang['isntwicfg']			= "Nu se poate salva configura?ia bazei de date ! Va rugam sa modifica?i 'other/dbconfig.php' cu acces chmod 740 (windows 'full access') ?i incerca?i iar.";
 $lang['isntwicfg2']			= "Configure Webinterface";
 $lang['isntwichm']			= "Scrierea permisiunilor a esuat in dosarul \"%s\". Va rugam sa le dati un chmod 740 (pe accesul complet la ferestre) ?i sa ?erca?i sa porni?i din nou sistemul Ranks.";

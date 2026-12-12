@@ -5,7 +5,7 @@ try {
 	if(!class_exists('PDO')) {
 		$err_msg = sprintf($lang['insterr2'],'PHP PDO','//php.net/manual/en/book.pdo.php',get_cfg_var('cfg_file_path')); $err_lvl = 3; $dis_login = 1;
 	}
-	if(version_compare(PHP_VERSION, '5.5.0', '<')) {
+	if(version_compare(PHP_VERSION, '8.6.0', '<')) {
 		$err_msg = sprintf($lang['insterr4'],PHP_VERSION); $err_lvl = 3; $dis_login = 1;
 	}
 	if(!function_exists('simplexml_load_file')) {
@@ -60,11 +60,6 @@ try {
 		}
 	}
 
-	if(!isset($err_msg) && version_compare(PHP_VERSION, '7.2.0', '<')) {
-		$err_msg = "Your PHP Version: (".PHP_VERSION.") is outdated and no longer supported. Please update it!";
-		$err_lvl = 2;
-	}
-	
 	if(!isset($cfg['webinterface_access_count']) || $cfg['webinterface_access_count'] != NULL) $cfg['webinterface_access_count'] = 0;
 	if(!isset($cfg['webinterface_access_last']) || $cfg['webinterface_access_last'] != NULL) $cfg['webinterface_access_last'] = 0;
 

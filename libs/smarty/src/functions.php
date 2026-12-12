@@ -6,8 +6,6 @@
  * file that was distributed with this source code.
  */
 
-use Smarty\Exception;
-
 /**
  * Converts the first characters in $string to uppercase (A-Z) if it is an ASCII lowercase character (a-z).
  *
@@ -128,42 +126,28 @@ function smarty_mb_str_replace($search, $replace, $subject, &$count = 0)
 			}
 		}
 	} else {
-		$mb_reg_charset = mb_regex_encoding();
-		// Check if mbstring regex is using UTF-8
-		$reg_is_unicode = !strcasecmp($mb_reg_charset, "UTF-8");
-		if(!$reg_is_unicode) {
-			// ...and set to UTF-8 if not
-			mb_regex_encoding("UTF-8");
-		}
-
-		// See if charset used by Smarty is matching one used by regex...
-		$current_charset = mb_regex_encoding();
-		$convert_result = (bool)strcasecmp(\Smarty\Smarty::$_CHARSET, $current_charset);
+		$subject = $subject ?? '';
+		$search = $search ?? '';
+		$replace = $replace ?? '';
+		// Byte-wise str_replace() is only safe on UTF-8, where a match cannot start in the middle of
+		// a character. Other multibyte charsets (e.g. Shift_JIS) are converted to UTF-8 first.
+		$convert_result = (bool)strcasecmp(\Smarty\Smarty::$_CHARSET, 'UTF-8');
 		if($convert_result) {
-			// ...convert to it if not.
-			$subject = mb_convert_encoding($subject, $current_charset, \Smarty\Smarty::$_CHARSET);
-			$search = mb_convert_encoding($search, $current_charset, \Smarty\Smarty::$_CHARSET);
-			$replace = mb_convert_encoding($replace, $current_charset, \Smarty\Smarty::$_CHARSET);
+			$subject = mb_convert_encoding($subject, 'UTF-8', \Smarty\Smarty::$_CHARSET);
+			$search = mb_convert_encoding($search, 'UTF-8', \Smarty\Smarty::$_CHARSET);
+			$replace = mb_convert_encoding($replace, 'UTF-8', \Smarty\Smarty::$_CHARSET);
 		}
 
-		$parts = mb_split(preg_quote($search), $subject ?? "") ?: array();
-		// If original regex encoding was not unicode...
-		if(!$reg_is_unicode) {
-			// ...restore original regex encoding to avoid breaking the system.
-			mb_regex_encoding($mb_reg_charset);
-		}
-		if($parts === false) {
-			// This exception is thrown if call to mb_split failed.
-			// Usually it happens, when $search or $replace are not valid for given mb_regex_encoding().
-			// There may be other cases for it to fail, please file an issue if you find a reproducible one.
-			throw new Exception("Source string is not a valid $current_charset sequence (probably)");
+		if (!mb_check_encoding((string)$subject, 'UTF-8') || !mb_check_encoding((string)$search, 'UTF-8')) {
+			// Keep the result of the former mb_split() based implementation for invalid input.
+			$count = -1;
+			return '';
 		}
 
-		$count = count($parts) - 1;
-		$subject = implode($replace, $parts);
+		$subject = str_replace($search, $replace, $subject, $count);
 		// Convert results back to charset used by Smarty, if needed.
 		if($convert_result) {
-			$subject = mb_convert_encoding($subject, \Smarty\Smarty::$_CHARSET, $current_charset);
+			$subject = mb_convert_encoding($subject, \Smarty\Smarty::$_CHARSET, 'UTF-8');
 		}
 	}
 	return $subject;
@@ -250,4 +234,66 @@ function smarty_mb_wordwrap($str, $width = 75, $break = "\n", $cut = false)
 		}
 	}
 	return $t;
+}
+
+function smarty_strftime($format, $timestamp = null)
+{
+    if ($timestamp === null) {
+        $timestamp = time();
+    }
+    $timestamp = (int) $timestamp;
+    $result = '';
+    $length = strlen($format);
+    for ($i = 0; $i < $length; $i++) {
+        if ($format[$i] !== '%' || ($i + 1) >= $length) {
+            $result .= $format[$i];
+            continue;
+        }
+        $specifier = $format[++$i];
+        switch ($specifier) {
+            case 'a': $result .= date('D', $timestamp); break;
+            case 'A': $result .= date('l', $timestamp); break;
+            case 'b':
+            case 'h': $result .= date('M', $timestamp); break;
+            case 'B': $result .= date('F', $timestamp); break;
+            case 'c': $result .= date('D M j H:i:s Y', $timestamp); break;
+            case 'C': $result .= sprintf('%02d', (int) floor(((int) date('Y', $timestamp)) / 100)); break;
+            case 'd': $result .= date('d', $timestamp); break;
+            case 'D': $result .= date('m/d/y', $timestamp); break;
+            case 'e': $result .= sprintf('%2d', (int) date('j', $timestamp)); break;
+            case 'F': $result .= date('Y-m-d', $timestamp); break;
+            case 'g': $result .= substr(date('o', $timestamp), -2); break;
+            case 'G': $result .= date('o', $timestamp); break;
+            case 'H': $result .= date('H', $timestamp); break;
+            case 'I': $result .= date('h', $timestamp); break;
+            case 'j': $result .= sprintf('%03d', ((int) date('z', $timestamp)) + 1); break;
+            case 'k': $result .= sprintf('%2d', (int) date('G', $timestamp)); break;
+            case 'l': $result .= sprintf('%2d', (int) date('g', $timestamp)); break;
+            case 'm': $result .= date('m', $timestamp); break;
+            case 'M': $result .= date('i', $timestamp); break;
+            case 'n': $result .= "\n"; break;
+            case 'p': $result .= date('A', $timestamp); break;
+            case 'P': $result .= date('a', $timestamp); break;
+            case 'r': $result .= date('h:i:s A', $timestamp); break;
+            case 'R': $result .= date('H:i', $timestamp); break;
+            case 's': $result .= (string) $timestamp; break;
+            case 'S': $result .= date('s', $timestamp); break;
+            case 't': $result .= "\t"; break;
+            case 'T': $result .= date('H:i:s', $timestamp); break;
+            case 'u': $result .= date('N', $timestamp); break;
+            case 'U': $result .= sprintf('%02d', (int) floor((((int) date('z', $timestamp)) + 7 - ((int) date('w', $timestamp))) / 7)); break;
+            case 'V': $result .= date('W', $timestamp); break;
+            case 'w': $result .= date('w', $timestamp); break;
+            case 'W': $result .= sprintf('%02d', (int) floor((((int) date('z', $timestamp)) + 7 - (((int) date('N', $timestamp)) - 1)) / 7)); break;
+            case 'x': $result .= date('m/d/y', $timestamp); break;
+            case 'X': $result .= date('H:i:s', $timestamp); break;
+            case 'y': $result .= date('y', $timestamp); break;
+            case 'Y': $result .= date('Y', $timestamp); break;
+            case 'z': $result .= date('O', $timestamp); break;
+            case 'Z': $result .= date('T', $timestamp); break;
+            case '%': $result .= '%'; break;
+            default: $result .= '%' . $specifier; break;
+        }
+    }
+    return $result;
 }

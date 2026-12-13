@@ -44,9 +44,6 @@ Images are currently built for `linux/amd64`. The image contains the web interfa
 The MySQL/MariaDB database, the TeamSpeak server and the TLS reverse proxy are external. The
 container listens on plain HTTP port `80`.
 
-If the published GHCR package is private, change its visibility in the repository's package
-settings before other users can pull it.
-
 ### Quick start with Compose
 
 1. Create a dedicated MySQL/MariaDB database and user. The installer can create the schema,

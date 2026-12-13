@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * PHP 8.6 compatibility, Docker packaging and removal of the upstream update mechanism.
+ * See the NOTICE file for details.
+ */
 
 if(!isset($_POST['start']) && !isset($_POST['stop']) && !isset($_POST['restart']) && isset($_SESSION[$rspathhex.'username']) && hash_equals($_SESSION[$rspathhex.'username'], $cfg['webinterface_user']) && hash_equals($_SESSION[$rspathhex.'password'], $cfg['webinterface_pass'])) {
 	if (substr(php_uname(), 0, 7) == "Windows") {

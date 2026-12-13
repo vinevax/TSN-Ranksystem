@@ -1,4 +1,9 @@
 <?php
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * PHP 8.6 compatibility (spl_object_hash() replaced by spl_object_id()).
+ * See the NOTICE file for details.
+ */
 
 /**
  * @file

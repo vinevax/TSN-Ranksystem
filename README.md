@@ -6,6 +6,17 @@ The TSN Ranksystem is an easy to handle Level System to automatically grant rank
 
 #### Official website: [TS-Ranksystem.com](https://ts-ranksystem.com) 
 
+## About this fork
+
+This repository is a fork of [TSN-Ranksystem](https://github.com/Newcomer1989/TSN-Ranksystem)
+maintained by [VineVax](https://github.com/vinevax/TSN-Ranksystem). The original work and this
+fork are licensed under the GNU General Public License version 3 (see [LICENSE](LICENSE)); the
+fork adds no further restrictions.
+
+The changes made in this fork (PHP 8.6 support, Docker packaging, removal of the upstream
+self-updater) are recorded in [NOTICE](NOTICE), and each modified file carries a notice at the
+top stating that it was changed and when.
+
 ## Requirements
 
 - PHP 8.6 or newer (both the web server PHP and the CLI PHP used for `jobs/bot.php`)

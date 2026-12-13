@@ -1,4 +1,9 @@
 <?php
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * PHP 8.6 compatibility and template lexer/parser fixes.
+ * This is a modified version of Smarty (LGPL-3.0-or-later). See the NOTICE file for details.
+ */
 
 namespace Smarty;
 

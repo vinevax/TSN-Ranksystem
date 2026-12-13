@@ -1,0 +1,147 @@
+TSN-Ranksystem — NOTICE
+=======================
+
+This repository is a fork of TSN-Ranksystem, originally published at
+https://github.com/Newcomer1989/TSN-Ranksystem and maintained by VineVax at
+https://github.com/vinevax/TSN-Ranksystem.
+
+The original work is Copyright (C) the TSN-Ranksystem authors and contributors
+and is licensed under the GNU General Public License, version 3 (see LICENSE).
+This fork is distributed under the same license; no additional restrictions have
+been added.
+
+In accordance with section 5(a) of the GNU General Public License version 3, this
+file records that the files listed below were modified in this fork. Every modified
+file also carries a prominent notice at the top stating that it was changed and when.
+
+All changes were made between 2026-12-12 and 2026-12-13.
+
+
+Application files (GPL-3.0)
+---------------------------
+
+install.php
+    Removed the UTF-8 BOM; derive the application version from the RS_VERSION
+    environment variable; read database settings from the environment; removed the
+    update jobs from the installer schema.
+
+jobs/bot.php
+    Require PHP 8.6; removed the upstream update-server connection test, the
+    self-updater invocation and the update/notification messages.
+
+jobs/calc_serverstats.php
+    Removed the periodic version and news retrieval from ts-n.net and the related
+    update notifications.
+
+jobs/check_db.php
+    Adapted to the removed update jobs and the PHP 8.6 baseline.
+
+jobs/db_ex_imp.php
+    Removed an obsolete PHP version check (PHP 8.6 baseline).
+
+jobs/event_userenter.php
+    Removed an obsolete PHP version check (PHP 8.6 baseline) around IP hashing.
+
+jobs/handle_messages.php
+    Removed update-related bot messages.
+
+jobs/update_rs.php
+    Deleted (upstream self-updater).
+
+languages/core_ar_العربية_arab.php
+languages/core_az_Azərbaycan_az.php
+languages/core_cz_Čeština_cz.php
+languages/core_de_Deutsch_de.php
+languages/core_en_english_gb.php
+languages/core_es_español_es.php
+languages/core_fr_français_fr.php
+languages/core_hu_Hungary_hu.php
+languages/core_it_Italiano_it.php
+languages/core_nl_Nederlands_nl.php
+languages/core_pl_polski_pl.php
+languages/core_pt_Português_pt.php
+languages/core_ro_Română_ro.php
+languages/core_ru_Pусский_ru.php
+    Updated the minimum PHP version string and removed the messages belonging to
+    the removed update mechanism.
+
+other/_functions.php
+    Read and validate the application version from the RS_VERSION environment
+    variable.
+
+other/load_addons_config.php
+    Handle addon configuration entries with missing keys.
+
+other/session_handling.php
+    Removed the session handling for the removed news banner.
+
+stats/_nav.php
+    Removed the upstream update notice and the news banner.
+
+stats/verify.php
+    Added input and session checks before using the posted UUID.
+
+webinterface/_nav.php
+    Removed the upstream update notice, the news banner and the "update available"
+    link.
+
+webinterface/export.php
+    Removed an obsolete PHP version check (PHP 8.6 baseline).
+
+webinterface/index.php
+    Require PHP 8.6; removed the update/news session values.
+
+webinterface/other.php
+    Removed the update-channel setting.
+
+
+Bundled libraries
+-----------------
+
+libs/smarty/ (Smarty 5.9.0, LGPL-3.0-or-later)
+    The following files were modified for PHP 8.6 compatibility and template
+    lexer/parser fixes (added a `matches` regex operator, allow an optional object
+    chain after a function call, plus related string/array handling fixes):
+
+        libs/smarty/src/Cacheresource/File.php
+        libs/smarty/src/Compile/Tag/ForTag.php
+        libs/smarty/src/Data.php
+        libs/smarty/src/Extension/DefaultExtension.php
+        libs/smarty/src/FunctionHandler/Fetch.php
+        libs/smarty/src/FunctionHandler/HtmlImage.php
+        libs/smarty/src/FunctionHandler/HtmlSelectDate.php
+        libs/smarty/src/Lexer/TemplateLexer.php
+        libs/smarty/src/Lexer/TemplateLexer.plex
+        libs/smarty/src/Parser/TemplateParser.php
+        libs/smarty/src/Parser/TemplateParser.y
+        libs/smarty/src/Resource/StreamPlugin.php
+        libs/smarty/src/Security.php
+        libs/smarty/src/Smarty.php
+        libs/smarty/src/Template.php
+        libs/smarty/src/Template/Cached.php
+        libs/smarty/src/Template/Compiled.php
+        libs/smarty/src/functions.php
+
+libs/ts3_lib/ (TeamSpeak 3 PHP Framework, GPL-3.0-or-later)
+    For PHP 8.6 compatibility, the deprecated spl_object_hash() identifier was
+    replaced with spl_object_id() in:
+
+        libs/ts3_lib/Adapter/Abstract.php
+        libs/ts3_lib/Adapter/FileTransfer.php
+        libs/ts3_lib/Adapter/ServerQuery.php
+
+
+Added and deleted files
+-----------------------
+
+Added:
+    Dockerfile
+    docker/ (bootstrap.php, bot-supervisor.sh, dbconfig.default.php, entrypoint.sh,
+    nginx-ranksystem.conf, nginx.conf, php.ini)
+    compose.yaml, .env.example, .dockerignore, .gitignore
+    .github/workflows/docker-publish.yml
+        Docker packaging for the web interface and bot, and a workflow that
+        publishes the image to the GitHub Container Registry.
+
+Deleted:
+    update/ (upstream self-updater includes)

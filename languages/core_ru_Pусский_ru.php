@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * PHP 8.6 compatibility, Docker packaging and removal of the upstream update mechanism.
+ * See the NOTICE file for details.
+ */
 $lang = array();
 $lang['achieve']			= "Достижение";
 $lang['adduser']			= "Пользователь %s (UID: %s; DBID: %s) неизвестен и был успешно добавлен в базу данных системы рангов.";

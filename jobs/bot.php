@@ -1,5 +1,10 @@
 #!/usr/bin/php
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * PHP 8.6 compatibility, Docker packaging and removal of the upstream update mechanism.
+ * See the NOTICE file for details.
+ */
 ini_set('default_charset', 'UTF-8');
 setlocale(LC_ALL, 'UTF-8');
 if(ini_get('max_execution_time') !== NULL) {

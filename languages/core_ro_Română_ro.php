@@ -716,5 +716,8 @@ $lang['wiverify']			= "Canal de verificare";
 $lang['wiverifydesc']		= "Scrie aici ID-ul canalului pentru verificare.<br><br>Acest canal trebuie setat <u>manual</u> pe serverul TeamSpeak. Numele, permisiunile ?i alte proprieta?i ar putea fi definite pentru alegerea dvs.; doar utilizatorul ar trebui sa fie posibil sa se alature acestui canal!<br><br> Verificarea se face de catre utilizatorul respectiv ?u?i pe pagina de statistici (/stats/). Acest lucru este necesar doar daca vizitatorul site-ului nu poate fi asociat automat cu utilizatorul TeamSpeak. <br> <br> Pentru a verifica daca utilizatorul TeamSpeak trebuie sa fie pe canalul de verificare. Acolo el poate primi token-ul cu care se verifica pentru pagina de statistici.";
 $lang['wivlang']			= "Limba";
 $lang['wivlangdesc']		= "Alege limba default pentru web.<br><br>Limba se poate schimba din web de fiecare user.";
+$lang['wiupdavail']			= "Update available";
+$lang['wiupddesc']			= "Update available: %s. Installed version: %s.";
+$lang['wiupdlink']			= "View release";
 $lang['yes']				= "da";
 ?>

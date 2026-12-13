@@ -3,6 +3,7 @@
  * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
  * PHP 8.6 compatibility, Docker packaging and removal of the upstream update mechanism.
  * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * Added a read-only GitHub release check for the webinterface update notice.
  * See the NOTICE file for details.
  */
 
@@ -16,6 +17,162 @@ function get_ranksystem_version() {
 		return 'dev';
 	}
 	return $version;
+}
+
+function ranksystem_release_version($version) {
+	if (!is_string($version)) {
+		return NULL;
+	}
+	if (!preg_match('/^v?([0-9]+(?:\.[0-9]+){1,3})$/', trim($version), $matches)) {
+		return NULL;
+	}
+	return $matches[1];
+}
+
+function ranksystem_installed_version($cfg) {
+	$environment_version = get_ranksystem_version();
+	if ($environment_version === 'dev' && getenv('RS_VERSION') !== false) {
+		// Local development images report "dev"; do not compare them with releases.
+		return NULL;
+	}
+
+	$candidates = array();
+	if (isset($cfg['version_current_using'])) {
+		$candidates[] = $cfg['version_current_using'];
+	}
+	$candidates[] = $environment_version;
+
+	$current = NULL;
+	foreach ($candidates as $candidate) {
+		$candidate = ranksystem_release_version($candidate);
+		if ($candidate === NULL) {
+			continue;
+		}
+		if ($current === NULL || version_compare($candidate, $current, '>')) {
+			$current = $candidate;
+		}
+	}
+
+	return $current;
+}
+
+function ranksystem_update_result($current, $cache) {
+	$result = array(
+		'update_available' => false,
+		'current' => $current,
+		'latest' => NULL,
+		'url' => NULL,
+	);
+
+	if (!is_array($cache) || !isset($cache['latest']) || !isset($cache['tag'])) {
+		return $result;
+	}
+
+	$latest = ranksystem_release_version($cache['latest']);
+	$tag = $cache['tag'];
+	if ($latest === NULL || !is_string($tag) || !preg_match('/^v?[0-9]+(?:\.[0-9]+){1,3}$/', $tag)) {
+		return $result;
+	}
+
+	$result['latest'] = $latest;
+	if (version_compare($latest, $current, '>')) {
+		$result['update_available'] = true;
+		$result['url'] = 'https://github.com/vinevax/TSN-Ranksystem/releases/tag/'.rawurlencode($tag);
+	}
+
+	return $result;
+}
+
+function ranksystem_fetch_latest_release($url = 'https://github.com/vinevax/TSN-Ranksystem/tags.atom') {
+	$handle = curl_init($url);
+	if ($handle === false) {
+		return NULL;
+	}
+	curl_setopt_array($handle, array(
+		CURLOPT_RETURNTRANSFER => true,
+		CURLOPT_FOLLOWLOCATION => true,
+		CURLOPT_MAXREDIRS => 3,
+		CURLOPT_CONNECTTIMEOUT => 2,
+		CURLOPT_TIMEOUT => 3,
+		CURLOPT_USERAGENT => 'TSN-Ranksystem/'.get_ranksystem_version(),
+		CURLOPT_HTTPHEADER => array('Accept: application/atom+xml'),
+	));
+	$body = curl_exec($handle);
+	$status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+
+	if ($body === false || $status !== 200) {
+		return NULL;
+	}
+
+	$previous_errors = libxml_use_internal_errors(true);
+	$feed = simplexml_load_string($body);
+	libxml_clear_errors();
+	libxml_use_internal_errors($previous_errors);
+	if ($feed === false || !isset($feed->entry)) {
+		return NULL;
+	}
+
+	$latest = NULL;
+	foreach ($feed->entry as $entry) {
+		$tag = trim((string) $entry->title);
+		$version = ranksystem_release_version($tag);
+		if ($version === NULL) {
+			continue;
+		}
+		if ($latest === NULL || version_compare($version, $latest['latest'], '>')) {
+			$latest = array('latest' => $version, 'tag' => $tag);
+		}
+	}
+
+	return $latest;
+}
+
+function ranksystem_update_info($cfg) {
+	$current = ranksystem_installed_version($cfg);
+	if ($current === NULL) {
+		return array(
+			'update_available' => false,
+			'current' => NULL,
+			'latest' => NULL,
+			'url' => NULL,
+		);
+	}
+
+	$logpath = isset($GLOBALS['logpath']) ? $GLOBALS['logpath'] : '';
+	if ($logpath === '') {
+		return ranksystem_update_result($current, NULL);
+	}
+	$cache_file = rtrim($logpath, '/\\').DIRECTORY_SEPARATOR.'version_check.json';
+	$now = time();
+	$cache = NULL;
+	if (is_file($cache_file)) {
+		$cache = json_decode((string) @file_get_contents($cache_file), true);
+		if (!is_array($cache)) {
+			$cache = NULL;
+		}
+	}
+
+	if (is_array($cache) && isset($cache['checked_at'])) {
+		$max_age = isset($cache['latest']) ? 43200 : 3600;
+		if (((int) $cache['checked_at']) > ($now - $max_age)) {
+			return ranksystem_update_result($current, $cache);
+		}
+	}
+
+	$latest = ranksystem_fetch_latest_release();
+	if ($latest === NULL) {
+		@file_put_contents($cache_file, json_encode(array('checked_at' => $now)), LOCK_EX);
+		return ranksystem_update_result($current, NULL);
+	}
+
+	$cache = array(
+		'checked_at' => $now,
+		'latest' => $latest['latest'],
+		'tag' => $latest['tag'],
+	);
+	@file_put_contents($cache_file, json_encode($cache), LOCK_EX);
+
+	return ranksystem_update_result($current, $cache);
 }
 
 function bot_check() {

@@ -716,5 +716,8 @@ $lang['wiverify']			= "Hitelesítő-Szoba";
 $lang['wiverifydesc']		= "Írja ide az ellenőrző csatorna csatorna-azonosítóját.<br><br>Ezt a szobát <u>manuálisan</u> kell beállítani a TeamSpeak szerveren. A nevet, az engedélyeket és az egyéb tulajdonságokat ön választhatja; csak a felhasználónak kell csatlakoznia ehhez a szobához!!<br><br>Az ellenőrzést a megfelelő felhasználó maga végzi a statisztikai oldalon (/ stats /). Ez csak akkor szükséges, ha a webhely látogatóját nem lehet automatikusan egyeztetni / kapcsolatba hozni a TeamSpeak felhasználóval.<br><br>A TeamSpeak felhasználó igazolásához a hitelesítési csatornán kell lennie. Ott képes egy tokent kapni, amellyel ellenőrizheti magát a statisztikai oldalon.";
 $lang['wivlang']			= "Nyelv";
 $lang['wivlangdesc']		= "Válasszon alapértelmezett nyelvet a Ranksystem számára.<br><br>A nyelv a felhasználók számára a weboldalakon is kiválasztható, és a munkamenet során tárolódik.";
+$lang['wiupdavail']			= "Update available";
+$lang['wiupddesc']			= "Update available: %s. Installed version: %s.";
+$lang['wiupdlink']			= "View release";
 $lang['yes']				= "igen";
 ?>

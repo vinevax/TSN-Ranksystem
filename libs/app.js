@@ -163,10 +163,18 @@
 			});
 	}
 
+	function initCurrentNavigation(root) {
+		var scope = root || document;
+		scope.querySelectorAll('.side-nav li.active > a').forEach(function (link) {
+			link.setAttribute('aria-current', 'page');
+		});
+	}
+
 	function initAll(root) {
 		initSwitches(root);
 		initPasswordToggles(root);
 		initTooltips(root);
+		initCurrentNavigation(root);
 		initVersionCheck();
 	}
 

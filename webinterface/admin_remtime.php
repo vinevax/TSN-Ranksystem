@@ -117,23 +117,26 @@ try {
 										<div class="row mb-3">
 											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#setontimedesc2"><?php echo $lang['setontime2']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="number" class="form-control" name="setontime_day" min="0" max="11574">
+												<div class="input-group">
+													<input type="number" class="form-control" name="setontime_day" min="0" max="11574">
+													<span class="input-group-text"><?php echo $lang['time_day']; ?></span>
+												</div>
 											</div>
 										</div>
 										<div class="row mb-3">
-											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#setontimedesc2"></label>
+											<label class="col-sm-4 col-form-label"><?php echo $lang['time_hour']; ?></label>
 											<div class="col-sm-8">
 												<input type="number" class="form-control" name="setontime_hour" min="0" max="277777">
 											</div>
 										</div>
 										<div class="row mb-3">
-											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#setontimedesc2"></label>
+											<label class="col-sm-4 col-form-label"><?php echo $lang['time_min']; ?></label>
 											<div class="col-sm-8">
 												<input type="number" class="form-control" name="setontime_min" min="0" max="16666666">
 											</div>
 										</div>
 										<div class="row mb-3">
-											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#setontimedesc2"></label>
+											<label class="col-sm-4 col-form-label"><?php echo $lang['time_sec']; ?></label>
 											<div class="col-sm-8">
 												<input type="number" class="form-control" name="setontime_sec" min="0" max="999999999">
 											</div>

@@ -20,6 +20,11 @@ try {
 		$err_lvl = 3;
 	}
 
+	if (($job_check = $mysqlcon->query("SELECT * FROM `$dbname`.`job_check`")->fetchAll(PDO::FETCH_UNIQUE|PDO::FETCH_ASSOC)) === false) {
+		$err_msg = $lang['isntwidbmsg'].print_r($mysqlcon->errorInfo(), true);
+		$err_lvl = 3;
+	}
+
 	if(!is_int($job_check['database_export']['timestamp'])) {
 		$job_check['database_export']['timestamp'] = intval($job_check['database_export']['timestamp']);
 	}
@@ -154,11 +159,13 @@ try {
 										</div>
 										<div class="row mb-3" name="filegroup">
 										<?PHP
+										$export_count = 0;
 										foreach(scandir($GLOBALS['logpath']) as $file) {
 											if ('.' === $file || '..' === $file) continue;
 											if (is_dir($GLOBALS['logpath'].$file)) continue;
 											if(substr($file, 0, 10) != 'db_export_') continue;
 											if(substr($file, -4, 4) != '.zip' && substr($file, -4, 4) != '.sql') continue;
+											$export_count++;
 										?>
 											<div class="col-sm-6">
 												<?PHP echo $GLOBALS['logpath'].$file; ?>
@@ -194,6 +201,9 @@ try {
 												</form>
 											</div>
 										<?PHP
+										}
+										if($export_count == 0) {
+											echo '<div class="col-12 empty-state">'.$lang['noentry'].'</div>';
 										}
 										?>
 										</div>

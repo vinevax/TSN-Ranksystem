@@ -183,122 +183,96 @@ try {
 							</h1>
 						</div>
 					</div>
-					<form name="start" method="POST">
-					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-						<div class="row">&nbsp;</div>
-						<div class="row">
-							<div class="text-center">
-								<button type="submit" class="btn btn-primary" name="start"<?PHP if($disabled == 1) echo " disabled"; ?>>
-								<i class="fas fa-power-off"></i><span class="item-margin"><?PHP echo $lang['wibot5']; ?></span>
-								</button>
+					<div class="row g-3">
+						<div class="col-12">
+							<div class="bot-status-card">
+								<div class="bot-status-main">
+									<span class="bot-status-dot <?PHP echo (isset($botstatus) && $botstatus == 1) ? 'is-online' : 'is-offline'; ?>" aria-hidden="true"></span>
+									<div>
+										<div class="bot-status-label"><?PHP echo (isset($botstatus) && $botstatus == 1) ? $lang['boton'] : $lang['botoff']; ?></div>
+										<?PHP if($disabled == 1) { ?>
+											<div class="bot-status-note"><?PHP echo $lang['wibot9']; ?></div>
+										<?PHP } elseif(isset($botstatus) && $botstatus == 0 && file_exists($GLOBALS['autostart'])) { ?>
+											<div class="bot-status-note"><?PHP echo $lang['autooff']; ?></div>
+										<?PHP } ?>
+									</div>
+								</div>
+								<div class="bot-controls">
+									<form name="start" method="POST">
+										<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
+										<button type="submit" class="btn btn-success" name="start"<?PHP if($disabled == 1) echo " disabled"; ?>>
+											<i class="fas fa-power-off" aria-hidden="true"></i><span class="item-margin"><?PHP echo $lang['wibot5']; ?></span>
+										</button>
+									</form>
+									<form name="stop" method="POST">
+										<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
+										<button type="submit" class="btn btn-outline-danger" name="stop">
+											<i class="fas fa-times" aria-hidden="true"></i><span class="item-margin"><?PHP echo $lang['wibot6']; ?></span>
+										</button>
+									</form>
+									<form name="restart" method="POST">
+										<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
+										<button type="submit" class="btn btn-primary" name="restart"<?PHP if($disabled == 1) echo " disabled"; ?>>
+											<i class="fas fa-sync" aria-hidden="true"></i><span class="item-margin"><?PHP echo $lang['wibot7']; ?></span>
+										</button>
+									</form>
+								</div>
 							</div>
 						</div>
-						<div class="row">&nbsp;</div>
-					</form>
-					<form name="stop" method="POST">
-					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-						<div class="row">&nbsp;</div>
-						<div class="row">
-							<div class="text-center">
-								<button type="submit" class="btn btn-primary" name="stop">
-								<i class="fas fa-times"></i><span class="item-margin"><?PHP echo $lang['wibot6']; ?></span>
-								</button>
+						<div class="col-12">
+							<div class="card">
+								<div class="card-header">
+									<h2 class="card-title"><i class="fas fa-terminal" aria-hidden="true"></i><span class="item-margin"><?PHP echo $lang['wibot8']; ?></span></h2>
+								</div>
+								<div class="card-body border-bottom">
+									<form name="logfilter" method="POST" class="log-toolbar">
+										<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
+										<?PHP if($filter2!=NULL) { ?>
+											<input type="text" class="form-control" name="logfilter[]" value="<?PHP echo $filter2; ?>" placeholder="filter the log entries..." data-switch-no-init onchange="this.form.submit();">
+										<?PHP } else { ?>
+											<input type="text" class="form-control" name="logfilter[]" placeholder="filter the log entries..." data-switch-no-init onchange="this.form.submit();">
+										<?PHP } ?>
+										<div class="log-levels">
+											<div class="form-check">
+												<input class="form-check-input switch-create-destroy" type="checkbox" id="logfilter-critical" name="logfilter[]" value="critical" data-switch-no-init onchange="this.form.submit();"<?PHP if(in_array('CRITICAL', $filters)) { echo " checked"; } ?>>
+												<label class="form-check-label" for="logfilter-critical">Critical</label>
+											</div>
+											<div class="form-check">
+												<input class="form-check-input switch-create-destroy" type="checkbox" id="logfilter-error" name="logfilter[]" value="error" data-switch-no-init onchange="this.form.submit();"<?PHP if(in_array('ERROR', $filters)) { echo " checked"; } ?>>
+												<label class="form-check-label" for="logfilter-error">Error</label>
+											</div>
+											<div class="form-check">
+												<input class="form-check-input switch-create-destroy" type="checkbox" id="logfilter-warning" name="logfilter[]" value="warning" data-switch-no-init onchange="this.form.submit();"<?PHP if(in_array('WARNING', $filters)) { echo " checked"; } ?>>
+												<label class="form-check-label" for="logfilter-warning">Warning</label>
+											</div>
+											<div class="form-check">
+												<input class="form-check-input switch-create-destroy" type="checkbox" id="logfilter-notice" name="logfilter[]" value="notice" data-switch-no-init onchange="this.form.submit();"<?PHP if(in_array('NOTICE', $filters)) { echo " checked"; } ?>>
+												<label class="form-check-label" for="logfilter-notice">Notice</label>
+											</div>
+											<div class="form-check">
+												<input class="form-check-input switch-create-destroy" type="checkbox" id="logfilter-info" name="logfilter[]" value="info" data-switch-no-init onchange="this.form.submit();"<?PHP if(in_array('INFO', $filters)) { echo " checked"; } ?>>
+												<label class="form-check-label" for="logfilter-info">Info</label>
+											</div>
+											<div class="form-check">
+												<input class="form-check-input switch-create-destroy" type="checkbox" id="logfilter-debug" name="logfilter[]" value="debug" data-switch-no-init onchange="this.form.submit();"<?PHP if(in_array('DEBUG', $filters)) { echo " checked"; } ?>>
+												<label class="form-check-label" for="logfilter-debug">Debug</label>
+											</div>
+										</div>
+										<select class="form-select" id="number" name="number" aria-label="Log lines" onchange="this.form.submit();">
+										<?PHP
+										echo '<option value="20"'; if($number_lines=="20") echo " selected"; echo '>20</option>';
+										echo '<option value="50"'; if($number_lines=="50") echo " selected"; echo '>50</option>';
+										echo '<option value="100"'; if($number_lines=="100") echo " selected"; echo '>100</option>';
+										echo '<option value="200"'; if($number_lines=="200") echo " selected"; echo '>200</option>';
+										echo '<option value="500"'; if($number_lines=="500") echo " selected"; echo '>500</option>';
+										echo '<option value="2000"'; if($number_lines=="2000") echo " selected"; echo '>2000</option>';
+										echo '<option value="9999"'; if($number_lines=="9999") echo " selected"; echo '>9999</option>';
+										?>
+										</select>
+									</form>
+								</div>
+								<pre class="log-view"><?PHP foreach ($logoutput as $line) { echo $line; } ?></pre>
 							</div>
-						</div>
-						<div class="row">&nbsp;</div>
-					</form>
-					<form name="restart" method="POST">
-					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-						<div class="row">&nbsp;</div>
-						<div class="row">
-							<div class="text-center">
-								<button type="submit" class="btn btn-primary" name="restart"<?PHP if($disabled == 1) echo " disabled"; ?>>
-								<i class="fas fa-sync"></i><span class="item-margin"><?PHP echo $lang['wibot7']; ?></span>
-								</button>
-							</div>
-						</div>
-						<div class="row">&nbsp;</div>
-					</form>
-					<div class="row">&nbsp;</div>
-					<div class="row">
-						<div class="col-lg-2">
-							<h4>
-								<?PHP echo $lang['wibot8']; ?>
-							</h4>
-						</div>
-						<form name="logfilter" method="POST">
-						<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-						<div class="col-lg-2">
-							<div class="col-sm-12">
-								<?PHP if($filter2!=NULL) { ?>
-									<input type="text" class="form-control" name="logfilter[]" value="<?PHP echo $filter2; ?>" data-switch-no-init onchange="this.form.submit();">
-								<?PHP } else { ?>
-									<input type="text" class="form-control" name="logfilter[]" placeholder="filter the log entries..." data-switch-no-init onchange="this.form.submit();">
-								<?PHP } ?>
-							</div>
-						</div>
-						<div class="col-lg-1">
-							<div class="checkbox">
-								<label><input class="switch-create-destroy" type="checkbox" name="logfilter[]" value="critical" data-switch-no-init onchange="this.form.submit();"
-								<?PHP if(in_array('CRITICAL', $filters)) { echo "checked"; } ?>
-								>Critical</label>
-							</div>
-						</div>
-						<div class="col-lg-1">
-							<div class="checkbox">
-								<label><input class="switch-create-destroy" type="checkbox" name="logfilter[]" value="error" data-switch-no-init onchange="this.form.submit();"
-								<?PHP if(in_array('ERROR', $filters)) { echo "checked"; } ?>
-								>Error</label>
-							</div>
-						</div>
-						<div class="col-lg-1">
-							<div class="checkbox">
-								<label><input class="switch-create-destroy" type="checkbox" name="logfilter[]" value="warning" data-switch-no-init onchange="this.form.submit();"
-								<?PHP if(in_array('WARNING', $filters)) { echo "checked"; } ?>
-								>Warning</label>
-							</div>
-						</div>
-						<div class="col-lg-1">
-							<div class="checkbox">
-								<label><input class="switch-create-destroy" type="checkbox" name="logfilter[]" value="notice" data-switch-no-init onchange="this.form.submit();"
-								<?PHP if(in_array('NOTICE', $filters)) { echo "checked"; } ?>
-								>Notice</label>
-							</div>
-						</div>
-						<div class="col-lg-1">
-							<div class="checkbox">
-								<label><input class="switch-create-destroy" type="checkbox" name="logfilter[]" value="info" data-switch-no-init onchange="this.form.submit();"
-								<?PHP if(in_array('INFO', $filters)) { echo "checked"; } ?>
-								>Info</label>
-							</div>
-						</div>
-						<div class="col-lg-1">
-							<div class="checkbox">
-								<label><input class="switch-create-destroy" type="checkbox" name="logfilter[]" value="debug" data-switch-no-init onchange="this.form.submit();"
-								<?PHP if(in_array('DEBUG', $filters)) { echo "checked"; } ?>
-								>Debug</label>
-							</div>
-						</div>
-						<div class="col-lg-2">
-							<div class="col-sm-8 float-start">
-								<select class="form-select" id="number" name="number" onchange="this.form.submit();">
-								<?PHP
-								echo '<option value="20"'; if($number_lines=="20") echo " selected=selected"; echo '>20</option>';
-								echo '<option value="50"'; if($number_lines=="50") echo " selected=selected"; echo '>50</option>';
-								echo '<option value="100"'; if($number_lines=="100") echo " selected=selected"; echo '>100</option>';
-								echo '<option value="200"'; if($number_lines=="200") echo " selected=selected"; echo '>200</option>';
-								echo '<option value="500"'; if($number_lines=="500") echo " selected=selected"; echo '>500</option>';
-								echo '<option value="2000"'; if($number_lines=="2000") echo " selected=selected"; echo '>2000</option>';
-								echo '<option value="9999"'; if($number_lines=="9999") echo " selected=selected"; echo '>9999</option>';
-								?>
-								</select>
-							</div>
-						</div>
-						</form>
-					</div>
-					<div class="row">
-						<div class="col-lg-12">
-							<pre><?PHP foreach ($logoutput as $line) { echo $line; } ?></pre>
 						</div>
 					</div>
 				</div>

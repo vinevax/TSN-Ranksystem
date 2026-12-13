@@ -80,7 +80,10 @@ try {
 						<div class="row">
 							<div class="col-md-6">
 								<div class="card">
-									<div class="card-body">
+									<div class="card-header">
+										<h2 class="card-title"><?php echo $lang['wishcol']; ?></h2>
+									</div>
+									<div class="card-body column-switches">
 										<div class="row mb-3">
 											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wishcoldesc"><?php echo $lang['listrank']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
@@ -320,6 +323,9 @@ try {
 							</div>
 							<div class="col-md-6">
 								<div class="card">
+									<div class="card-header">
+										<h2 class="card-title"><?php echo $lang['wishdef']; ?></h2>
+									</div>
 									<div class="card-body">
 										<div class="row mb-3">
 											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wishdefdesc"><?php echo $lang['wishdef']; ?><i class="help-hover fas fa-question-circle"></i></label>
@@ -371,7 +377,11 @@ try {
 										</div>
 									</div>
 								</div>
-								<div class="card-body expertelement">
+								<div class="card expertelement mt-3">
+									<div class="card-header">
+										<h2 class="card-title"><?php echo $lang['wiexcept']; ?></h2>
+									</div>
+									<div class="card-body">
 									<div class="row mb-3">
 										<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wishexclddesc"><?php echo $lang['wishexcld']; ?><i class="help-hover fas fa-question-circle"></i></label>
 										<div class="col-sm-8">
@@ -391,6 +401,7 @@ try {
 												echo '<input class="switch-animate form-check-input" type="checkbox" name="stats_show_clients_in_highest_rank_switch" value="',$cfg['stats_show_clients_in_highest_rank_switch'],'">';
 											} ?>
 										</div>
+									</div>
 									</div>
 								</div>
 							</div>

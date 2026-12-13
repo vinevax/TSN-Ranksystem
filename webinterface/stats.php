@@ -73,7 +73,7 @@ try {
 					</div>
 					<form name="update" method="POST">
 					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-						<div class="row">
+						<div class="row g-3">
 							<div class="col-md-6">
 								<div class="card">
 									<div class="card-body">

@@ -104,50 +104,49 @@ try {
 	require_once('_nav.php');
 	?>
 			<div id="page-wrapper" class="webinterface_index">
-	<?PHP if(isset($err_msg)) error_handling($err_msg, $err_lvl); ?>
-				<div class="container-fluid">
-					<div id="login-overlay" class="modal-dialog">
-						<div class="modal-content">
-							<div class="modal-header">
-							  <h4 class="modal-title" id="myModalLabel"><?PHP echo $lang['isntwiusrh']; ?></h4>
-							</div>
-							<div class="modal-body">
-								<div class="row">
-									<div class="col-12">
-										<form id="loginForm" method="POST">
-											<div class="mb-3">
-												<label class="col-form-label"><?PHP echo $lang['user']; ?>:</label>
-												<div class="input-group">
-													<span class="input-group-text"><i class="fas fa-user"></i></span>
-													<input type="text" class="form-control" name="username" placeholder="<?PHP echo $lang['user']; ?>" maxlength="21588" autofocus>
-												</div>
-											</div>
-											<div class="mb-3">
-												<label class="col-form-label"><?PHP echo $lang['pass']; ?>:</label>
-												<div class="input-group">
-													<span class="input-group-text"><i class="fas fa-lock"></i></span>
-													<input type="password" class="form-control" name="password" placeholder="<?PHP echo $lang['pass']; ?>" maxlength="21588">
-												</div>
-											</div>
-											<br>
-											<p>
-												<?PHP
-												if(isset($dis_login) && $dis_login == 1) {
-													echo '<button type="submit" class="btn btn-success w-100" disabled>',$lang['login'],'</button>';
-												} else {
-													echo '<button type="submit" class="btn btn-success w-100">',$lang['login'],'</button>';
-												}
-												?>
-											</p>
-											<p class="small text-end">
-												<a href="resetpassword.php"><?PHP echo $lang['pass5']; ?></a>
-											</p>
-										</form>
+				<div class="auth-shell">
+					<aside class="auth-brand" aria-hidden="true">
+						<div class="auth-brand-top">
+							<span class="brand-mark"><img src="../tsicons/rs.png" alt=""></span>
+						</div>
+						<div class="auth-brand-body">
+							<h2 class="auth-brand-title">TSN <br>Ranksystem</h2>
+							<p class="auth-brand-note"><?PHP echo $lang['wi']; ?></p>
+						</div>
+						<div class="auth-brand-foot"><?PHP echo $cfg['version_current_using']; ?></div>
+					</aside>
+					<main class="auth-panel">
+						<div class="auth-card">
+							<h1><?PHP echo $lang['isntwiusrh']; ?></h1>
+							<?PHP if(isset($err_msg)) error_handling($err_msg, $err_lvl); ?>
+							<form id="loginForm" class="auth-form" method="POST">
+								<div class="mb-3">
+									<label class="form-label" for="login-username"><?PHP echo $lang['user']; ?></label>
+									<div class="input-group">
+										<span class="input-group-text"><i class="fas fa-user" aria-hidden="true"></i></span>
+										<input type="text" class="form-control" id="login-username" name="username" placeholder="<?PHP echo $lang['user']; ?>" maxlength="21588" autocomplete="username" autofocus>
 									</div>
 								</div>
-							</div>
+								<div class="mb-3">
+									<label class="form-label" for="login-password"><?PHP echo $lang['pass']; ?></label>
+									<div class="input-group">
+										<span class="input-group-text"><i class="fas fa-lock" aria-hidden="true"></i></span>
+										<input type="password" class="form-control" id="login-password" name="password" placeholder="<?PHP echo $lang['pass']; ?>" maxlength="21588" autocomplete="current-password">
+									</div>
+								</div>
+								<?PHP
+								if(isset($dis_login) && $dis_login == 1) {
+									echo '<button type="submit" class="btn btn-primary" disabled>',$lang['login'],'</button>';
+								} else {
+									echo '<button type="submit" class="btn btn-primary">',$lang['login'],'</button>';
+								}
+								?>
+							</form>
+							<p class="auth-foot">
+								<a href="resetpassword.php"><?PHP echo $lang['pass5']; ?></a>
+							</p>
 						</div>
-					</div>
+					</main>
 				</div>
 			</div>
 		</div>

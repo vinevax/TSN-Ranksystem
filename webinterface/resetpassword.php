@@ -90,36 +90,35 @@ try {
 	}
 	?>
 			<div id="page-wrapper" class="webinterface_resetpassword">
-	<?PHP if(isset($err_msg)) error_handling($err_msg, $err_lvl); ?>
-				<div class="container-fluid">
-					<div id="login-overlay" class="modal-dialog">
-						<div class="modal-content">
-							<div class="modal-header">
-							  <h4 class="modal-title" id="myModalLabel"><?PHP echo $lang['wirtpw7'].' - '.$lang['wi']; ?></h4>
-							</div>
-							<div class="modal-body">
-								<div class="row">
-									<div class="col-12">
-										<form id="resetForm" method="POST">
-										<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-											<p><?PHP echo $lang['wirtpw8']; ?></p>
-											<p><?PHP echo $lang['wirtpw9']; ?>
-												<ul>
-													<li><?PHP echo $lang['wirtpw10']; ?></li>
-													<li><?PHP echo $lang['wirtpw11']; ?></li>
-													<li><?PHP echo $lang['wirtpw12']; ?></li>
-												</ul>
-											</p>
-											<br>
-											<p>
-												<button type="submit" class="btn btn-success w-100" name="resetpw"><?PHP echo $lang['wirtpw7']; ?></button>
-											</p>
-										</form>
-									</div>
-								</div>
-							</div>
+				<div class="auth-shell">
+					<aside class="auth-brand" aria-hidden="true">
+						<div class="auth-brand-top">
+							<span class="brand-mark"><img src="../tsicons/rs.png" alt=""></span>
 						</div>
-					</div>
+						<div class="auth-brand-body">
+							<h2 class="auth-brand-title">TSN <br>Ranksystem</h2>
+							<p class="auth-brand-note"><?PHP echo $lang['wi']; ?></p>
+						</div>
+						<div class="auth-brand-foot"><?PHP echo $cfg['version_current_using']; ?></div>
+					</aside>
+					<main class="auth-panel">
+						<div class="auth-card">
+							<h1><?PHP echo $lang['wirtpw7'].' - '.$lang['wi']; ?></h1>
+							<?PHP if(isset($err_msg)) error_handling($err_msg, $err_lvl); ?>
+							<form id="resetForm" class="auth-form" method="POST">
+								<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
+								<p><?PHP echo $lang['wirtpw8']; ?></p>
+								<p><?PHP echo $lang['wirtpw9']; ?></p>
+								<ul class="auth-list">
+									<li><?PHP echo $lang['wirtpw10']; ?></li>
+									<li><?PHP echo $lang['wirtpw11']; ?></li>
+									<li><?PHP echo $lang['wirtpw12']; ?></li>
+								</ul>
+								<button type="submit" class="btn btn-primary" name="resetpw"><?PHP echo $lang['wirtpw7']; ?></button>
+							</form>
+							<p class="auth-foot"><a href="index.php"><?PHP echo $lang['login']; ?></a></p>
+						</div>
+					</main>
 				</div>
 			</div>
 		</div>

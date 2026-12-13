@@ -890,6 +890,7 @@ function list_rankup($cfg,$lang,$sqlhisgroup,$value,$adminlogin,$nation,$grpcoun
 			$return .= '<td></td>';
 		}
 	}
+	$return .= '</tr>';
 	return $return;
 }
 
@@ -919,16 +920,46 @@ function mime2extension($mimetype) {
 }
 
 function pagination($keysort,$keyorder,$user_pro_seite,$seiten_anzahl_gerundet,$seite,$getstring) {
-	$pagination = '<nav><div class="text-center"><ul class="pagination"><li><a href="?sort='.$keysort.'&amp;order='.$keyorder.'&amp;seite=1&amp;user='.$user_pro_seite.'&amp;search='.$getstring.'" aria-label="backward"><span aria-hidden="true"><span class="fas fa-caret-square-left fa-fw" aria-hidden="true"></span></span></a></li>';
-	for($a=0; $a < $seiten_anzahl_gerundet; $a++) {
-		$b = $a + 1;
-		if($seite == $b) {
-			$pagination .= '<li class="active"><a href="">'.$b.'</a></li>';
-		} elseif ($b > $seite - 5 && $b < $seite + 5) {
-			$pagination .= '<li><a href="?sort='.$keysort.'&amp;order='.$keyorder.'&amp;seite='.$b.'&amp;user='.$user_pro_seite.'&amp;search='.$getstring.'">'.$b.'</a></li>';
+	$seiten_anzahl_gerundet = (int) $seiten_anzahl_gerundet;
+	$seite = max(1, (int) $seite);
+	if($seiten_anzahl_gerundet < 1) {
+		return '';
+	}
+
+	$pageurl = function($page) use ($keysort,$keyorder,$user_pro_seite,$getstring) {
+		return '?sort='.$keysort.'&amp;order='.$keyorder.'&amp;seite='.$page.'&amp;user='.$user_pro_seite.'&amp;search='.$getstring;
+	};
+
+	$pagination = '<nav aria-label="Rank list pages"><ul class="pagination">';
+	$pagination .= '<li class="page-item'.($seite <= 1 ? ' disabled' : '').'"><a class="page-link" href="'.$pageurl(max(1, $seite - 1)).'" aria-label="Previous page"><span class="fas fa-chevron-left" aria-hidden="true"></span></a></li>';
+
+	$first = max(1, $seite - 3);
+	$last = min($seiten_anzahl_gerundet, $seite + 3);
+
+	if($first > 1) {
+		$pagination .= '<li class="page-item"><a class="page-link" href="'.$pageurl(1).'">1</a></li>';
+		if($first > 2) {
+			$pagination .= '<li class="page-item disabled"><span class="page-link">&hellip;</span></li>';
 		}
 	}
-	$pagination .= '<li><a href="?sort='.$keysort.'&amp;order='.$keyorder.'&amp;seite='.$seiten_anzahl_gerundet.'&amp;user='.$user_pro_seite.'&amp;search='.$getstring.'" aria-label="forward"><span aria-hidden="true"><span class="fas fa-caret-square-right fa-fw" aria-hidden="true"></span></span></a></li></ul></div></nav>';
+
+	for($b = $first; $b <= $last; $b++) {
+		if($seite == $b) {
+			$pagination .= '<li class="page-item active" aria-current="page"><span class="page-link">'.$b.'</span></li>';
+		} else {
+			$pagination .= '<li class="page-item"><a class="page-link" href="'.$pageurl($b).'">'.$b.'</a></li>';
+		}
+	}
+
+	if($last < $seiten_anzahl_gerundet) {
+		if($last < $seiten_anzahl_gerundet - 1) {
+			$pagination .= '<li class="page-item disabled"><span class="page-link">&hellip;</span></li>';
+		}
+		$pagination .= '<li class="page-item"><a class="page-link" href="'.$pageurl($seiten_anzahl_gerundet).'">'.$seiten_anzahl_gerundet.'</a></li>';
+	}
+
+	$pagination .= '<li class="page-item'.($seite >= $seiten_anzahl_gerundet ? ' disabled' : '').'"><a class="page-link" href="'.$pageurl(min($seiten_anzahl_gerundet, $seite + 1)).'" aria-label="Next page"><span class="fas fa-chevron-right" aria-hidden="true"></span></a></li>';
+	$pagination .= '</ul></nav>';
 	return $pagination;
 }
 

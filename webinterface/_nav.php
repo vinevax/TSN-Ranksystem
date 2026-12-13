@@ -95,11 +95,17 @@ if(isset($_POST['switchexpert']) && isset($_SESSION[$rspathhex.'username']) && h
 		echo '<script src="../styles'.DIRECTORY_SEPARATOR.$GLOBALS['style'].DIRECTORY_SEPARATOR.'/WI.js?v='.$cfg['version_current_using'].'"></script>';
 	}
 	?>
-<body>
+<body<?PHP if(basename($_SERVER['SCRIPT_NAME']) == "index.php" || basename($_SERVER['SCRIPT_NAME']) == "resetpassword.php") echo ' class="auth-page"'; ?>>
 	<div id="wrapper">
 		<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top tsn-navbar">
 			<div class="container-fluid">
-				<a class="navbar-brand" href="index.php">TSN Ranksystem - Webinterface <?PHP echo $cfg['version_current_using'];?></a>
+				<a class="navbar-brand" href="index.php" aria-label="TSN Ranksystem">
+					<span class="brand-mark"><img src="../tsicons/rs.png" alt=""></span>
+					<span class="brand-text">
+						<span class="brand-name">TSN Ranksystem</span>
+						<span class="brand-sub"><?PHP echo $lang['wi']; ?><span class="brand-version"><?PHP echo $cfg['version_current_using']; ?></span></span>
+					</span>
+				</a>
 				<button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#wiNavbar" aria-controls="wiNavbar" aria-expanded="false" aria-label="Toggle navigation">
 					<span class="navbar-toggler-icon"></span>
 				</button>
@@ -189,7 +195,7 @@ if(isset($_POST['switchexpert']) && isset($_SESSION[$rspathhex.'username']) && h
 						echo '<li'.(basename($_SERVER['SCRIPT_NAME']) == "db.php" ? ' class="active expertelement">' : ' class="expertelement">'); ?>
 							<a href="db.php"><i class="fas fa-database fa-fw"></i><span class="item-margin"><?PHP echo $lang['winav2']; ?></span></a>
 						</li>
-						<li>
+						<li<?PHP echo in_array(basename($_SERVER['SCRIPT_NAME']), array("core.php", "rank.php", "boost.php", "except.php", "msg.php")) ? ' class="has-active"' : ''; ?>>
 							<a href="javascript:;" data-bs-toggle="collapse" data-bs-target="#rank"><i class="fas fa-hourglass-half fa-fw"></i><span class="item-margin"><?PHP echo $lang['stmy0002']; ?></span><span class="item-margin"><i class="fas fa-caret-down"></i></span></a>
 							<?PHP echo '<ul id="rank" class="'.(in_array(basename($_SERVER['SCRIPT_NAME']), array("core.php", "rank.php", "boost.php", "except.php", "msg.php")) ? 'collapse show">' : 'collapse">'); ?>
 								<?PHP echo '<li'.(basename($_SERVER['SCRIPT_NAME']) == "core.php" ? ' class="active">' : '>'); ?>
@@ -212,7 +218,7 @@ if(isset($_POST['switchexpert']) && isset($_SESSION[$rspathhex.'username']) && h
 						<?PHP echo '<li'.(basename($_SERVER['SCRIPT_NAME']) == "other.php" ? ' class="active expertelement">' : ' class="expertelement">'); ?>
 							<a href="other.php"><i class="fas fa-wrench fa-fw"></i><span class="item-margin"><?PHP echo $lang['winav4']; ?></span></a>
 						</li>
-						<li>
+						<li<?PHP echo in_array(basename($_SERVER['SCRIPT_NAME']), array("stats.php", "ranklist.php", "imprint.php")) ? ' class="has-active"' : ''; ?>>
 							<a href="javascript:;" data-bs-toggle="collapse" data-bs-target="#stats"><i class="fas fa-chart-area fa-fw"></i><span class="item-margin"><?PHP echo $lang['winav6']; ?></span><span class="item-margin"><i class="fas fa-caret-down"></i></span></a>
 							<?PHP echo '<ul id="stats" class="'.(in_array(basename($_SERVER['SCRIPT_NAME']), array("stats.php", "ranklist.php", "imprint.php")) ? 'collapse show">' : 'collapse">'); ?>
 								<?PHP echo '<li'.(basename($_SERVER['SCRIPT_NAME']) == "stats.php" ? ' class="active expertelement">' : ' class="expertelement">'); ?>
@@ -227,7 +233,7 @@ if(isset($_POST['switchexpert']) && isset($_SESSION[$rspathhex.'username']) && h
 							</ul>
 						</li>
 						<li><hr class="dropdown-divider"></li>
-						<li>
+						<li<?PHP echo in_array(basename($_SERVER['SCRIPT_NAME']), array("admin_mrgclient.php", "admin_addtime.php", "admin_remtime.php", "admin_delclient.php", "reset.php", "export.php")) ? ' class="has-active"' : ''; ?>>
 							<a href="javascript:;" data-bs-toggle="collapse" data-bs-target="#admin"><i class="fas fa-users fa-fw"></i><span class="item-margin"><?PHP echo $lang['winav7']; ?></span><span class="item-margin"><i class="fas fa-caret-down"></i></span></a>
 							<?PHP echo '<ul id="admin" class="'.(in_array(basename($_SERVER['SCRIPT_NAME']), array("admin_mrgclient.php", "admin_addtime.php", "admin_remtime.php", "admin_delclient.php", "reset.php", "export.php")) ? 'collapse show">' : 'collapse">'); ?>
 								<?PHP echo '<li'.(basename($_SERVER['SCRIPT_NAME']) == "admin_mrgclient.php" ? ' class="active">' : '>'); ?>
@@ -251,7 +257,7 @@ if(isset($_POST['switchexpert']) && isset($_SESSION[$rspathhex.'username']) && h
 							</ul>
 						</li>
 						<li><hr class="dropdown-divider"></li>
-						<li>
+						<li<?PHP echo in_array(basename($_SERVER['SCRIPT_NAME']), array("addon_assign_groups.php", "api.php", "addon_channelinfo_toplist.php")) ? ' class="has-active"' : ''; ?>>
 							<a href="javascript:;" data-bs-toggle="collapse" data-bs-target="#addons"><i class="fas fa-puzzle-piece fa-fw"></i><span class="item-margin"><?PHP echo $lang['winav12']; ?></span><span class="item-margin"><i class="fas fa-caret-down"></i></span></a>
 							<?PHP echo '<ul id="addons" class="'.(in_array(basename($_SERVER['SCRIPT_NAME']), array("addon_assign_groups.php", "api.php", "addon_channelinfo_toplist.php")) ? 'collapse show">' : 'collapse">'); ?>
 								<?PHP echo '<li'.(basename($_SERVER['SCRIPT_NAME']) == "api.php" ? ' class="active">' : '>'); ?>
@@ -272,7 +278,7 @@ if(isset($_POST['switchexpert']) && isset($_SESSION[$rspathhex.'username']) && h
 						<a href="bot.php"><i class="fas fa-power-off fa-fw"></i><span class="item-margin"><?PHP echo $lang['winav8']; ?></span></a>
 					</li>
 					<?PHP
-					if(isset($botstatus)) {
+					if(isset($botstatus) && basename($_SERVER['SCRIPT_NAME']) != "bot.php") {
 						echo '<li><hr class="dropdown-divider"></li>';
 						if($botstatus == 1) {
 							echo '<li><div class="w-100 alertbot alert-success" style="width:100%;"><i class="fas fa-check fa-fw"></i><span class="item-margin">'.$lang['boton'].'</span></div></li>';

@@ -89,7 +89,7 @@ try {
 					</div>
 					<form data-toggle="validator" name="update" method="POST">
 						<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-						<div class="row">
+						<div class="row g-3">
 							<div class="col-md-6">
 								<div class="card">
 									<div class="card-body">
@@ -151,7 +151,8 @@ try {
 								</div>
 							</div>
 							<div class="col-md-6">
-								<div class="card-body">
+								<div class="card">
+									<div class="card-body">
 									<div class="row mb-3">
 										<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wits3qnmdesc"><?php echo $lang['wits3qnm']; ?><i class="help-hover fas fa-question-circle"></i></label>
 										<div class="col-sm-8 required-field-block">
@@ -215,6 +216,7 @@ try {
 										</div>
 									</div>
 									<?PHP } ?>
+									</div>
 								</div>
 							</div>
 						</div>

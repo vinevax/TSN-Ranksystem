@@ -178,6 +178,39 @@ Modified:
     languages/core_*.php
         Added the wiupdavail, wiupddesc and wiupdlink strings.
 
+Interface refinement (2026-12-13)
+--------------------------------
+
+Refined the Bootstrap 5 interface into one visual system for the webinterface
+and the public statistics pages. The navigation, page headers, cards, forms,
+tables, pagination and alert surfaces now share the same tokens; the login and
+password-reset screens use a dedicated authentication layout; the bot page is a
+status/control dashboard with a proper log toolbar; the statistics dashboard has
+KPI tiles, an activity strip and a working server-usage chart; settings pages
+group their fields into aligned panels; and the dark theme was rewritten on the
+same tokens.
+
+Modified:
+    libs/app.css, libs/app.js
+        Shared interface styles and navigation helpers.
+    libs/statsindex.js
+        Create the server-usage chart with its data instead of an empty series,
+        keeping the existing donuts and uptime counter.
+    styles/TSN_DarkReader/ST.css, styles/TSN_DarkReader/WI.css
+        Dark theme rebuilt on the shared tokens.
+    other/_functions.php
+        Closed rank rows in the generated HTML and rebuilt the pagination markup.
+    stats/_nav.php, stats/index.php, stats/list_rankup.php
+        Refined public statistics navigation, dashboard and rank table.
+    webinterface/_nav.php, webinterface/index.php,
+    webinterface/resetpassword.php, webinterface/bot.php, webinterface/ts.php,
+    webinterface/other.php, webinterface/stats.php, webinterface/ranklist.php,
+    webinterface/reset.php, webinterface/export.php,
+    webinterface/admin_addtime.php, webinterface/admin_remtime.php
+        Refined the application shell, authentication flow, dashboard and
+        settings surfaces; repaired the export job lookup and added an empty
+        state for the export list.
+
 Bundled libraries
 -----------------
 

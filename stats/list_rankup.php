@@ -96,13 +96,41 @@ try {
 			<div id="page-wrapper" class="stats_list_rankup">
 	<?PHP if(isset($err_msg)) error_handling($err_msg, $err_lvl); ?>
 				<div class="container-fluid">
-					<?PHP
-					if($user_pro_seite == "all" || $cfg['stats_show_site_navigation_switch'] == 0) {
-					} else {
-						echo pagination($keysort,$keyorder,$user_pro_seite,$seiten_anzahl_gerundet,$seite,$getstring);
-					}
-					?>
-						<table class="table table-striped" id="list-rankup">
+					<div class="row">
+						<div class="col-12">
+							<h1 class="pb-2 mb-4 border-bottom"><?PHP echo $lang['stnv0029']; ?></h1>
+						</div>
+					</div>
+					<div class="list-toolbar">
+						<div class="list-toolbar-left">
+							<a href="#filteroptions" data-bs-toggle="modal" class="btn btn-secondary btn-sm" title="<?PHP echo htmlspecialchars($lang['stnv0025']); ?>" aria-label="<?PHP echo htmlspecialchars($lang['stnv0025']); ?>">
+								<i class="fas fa-info-circle" aria-hidden="true"></i>
+							</a>
+							<div class="dropdown" title="<?PHP echo htmlspecialchars($lang['stnv0025']); ?>">
+								<button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+									<i class="fas fa-list-ol" aria-hidden="true"></i><span class="item-margin"><?PHP echo $user_pro_seite; ?></span>
+								</button>
+								<ul class="dropdown-menu">
+									<li><a class="dropdown-item" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=50&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">50</a></li>
+									<li><a class="dropdown-item" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=100&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">100</a></li>
+									<li><a class="dropdown-item" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=250&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">250</a></li>
+									<li><a class="dropdown-item" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=500&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">500</a></li>
+									<?PHP if(isset($sumentries[0]) && $sumentries[0] > 1000) { ?>
+										<li><a class="dropdown-item" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=1000&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">1000</a></li>
+									<?PHP } else { ?>
+										<li><hr class="dropdown-divider"></li>
+										<li><a class="dropdown-item" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=all&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>"><?PHP echo $lang['stnv0026']; ?></a></li>
+									<?PHP } ?>
+								</ul>
+							</div>
+						</div>
+						<form method="post" class="list-search">
+							<input class="form-control form-control-sm" type="text" name="usersuche" placeholder="Search"<?PHP if(isset($getstring)) echo ' value="'.htmlspecialchars(rawurldecode($getstring)).'"'; ?>>
+							<button class="btn btn-primary btn-sm" type="submit" name="username"><i class="fas fa-search" aria-hidden="true"></i><span class="visually-hidden">Search</span></button>
+						</form>
+					</div>
+						<div class="table-responsive">
+						<table class="table table-striped table-hover rankup-table" id="list-rankup">
 							<thead class="sticky-top stats-sticky-header">
 								<tr>
 					<?PHP
@@ -110,7 +138,7 @@ try {
 					$count_columns = 0;
 					foreach ($arr_sort_options as $opt => $val) {
 						if ($cfg[$val['config']] == 1 || $adminlogin == 1) {
-							echo '<th><a href="?sort=',$val['option'],'&amp;order=',$keyorder2,'&amp;seite=',$seite,'&amp;user=',$user_pro_seite,'&amp;search=',rawurldecode($getstring),'"><span class="hdcolor">',$val['title'],'</span></a></th>';
+							echo '<th scope="col"><a href="?sort=',$val['option'],'&amp;order=',$keyorder2,'&amp;seite=',$seite,'&amp;user=',$user_pro_seite,'&amp;search=',rawurldecode($getstring),'"><span class="hdcolor">',$val['title'],'</span></a></th>';
 							$count_columns++;
 						}
 					}
@@ -141,6 +169,7 @@ try {
 						echo '<tr><td colspan="',$count_columns,'">',$lang['noentry'],'</td></tr>';
 					}
 					echo '</tbody></table>';
+					echo '</div>';
 					if($user_pro_seite != "all") {
 						echo pagination($keysort,$keyorder,$user_pro_seite,$seiten_anzahl_gerundet,$seite,$getstring);
 					}

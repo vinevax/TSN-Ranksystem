@@ -275,7 +275,7 @@ try {
 						<div class="row">&nbsp;</div>
 						<div class="row">
 							<div class="text-center">
-								<button type="submit" class="btn btn-primary" name="update"><?php echo $lang['wihladm35']; ?></button>
+								<button type="submit" class="btn btn-danger" name="update"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span class="item-margin"><?php echo $lang['wihladm35']; ?></span></button>
 							</div>
 						</div>
 						<div class="row">&nbsp;</div>

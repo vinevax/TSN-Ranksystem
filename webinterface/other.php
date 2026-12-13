@@ -76,7 +76,7 @@ try {
 					</div>
 					<form data-toggle="validator" name="update" method="POST">
 						<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-						<div class="row">
+						<div class="row g-3">
 							<div class="col-md-6">
 								<div class="row mb-3">
 									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wivlangdesc"><?php echo $lang['wivlang']; ?><i class="help-hover fas fa-question-circle"></i></label>

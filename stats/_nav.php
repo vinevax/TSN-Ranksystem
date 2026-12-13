@@ -291,58 +291,27 @@ if(!isset($_GET["user"])) {
 	<div id="wrapper">
 		<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top tsn-navbar">
 			<div class="container-fluid">
-				<a class="navbar-brand" href="index.php"><?PHP echo $lang['stnv0024']; ?></a>
+				<a class="navbar-brand" href="index.php" aria-label="<?PHP echo $lang['stnv0024']; ?>">
+					<span class="brand-mark"><img src="../tsicons/rs.png" alt=""></span>
+					<span class="brand-text">
+						<span class="brand-name">TSN Ranksystem</span>
+						<span class="brand-sub"><?PHP echo $lang['stnv0024']; ?></span>
+					</span>
+				</a>
 				<button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#statsNavbar" aria-controls="statsNavbar" aria-expanded="false" aria-label="Toggle navigation">
 					<span class="navbar-toggler-icon"></span>
 				</button>
 				<div class="collapse navbar-collapse" id="statsNavbar">
-			<?PHP if(basename($_SERVER['SCRIPT_NAME']) == "list_rankup.php") { ?>
-			<ul class="navbar-nav me-auto top-nav">
-				<li class="d-flex align-items-center dropdown">
-					<div class="btn-group">
-						<a href="#filteroptions" data-bs-toggle="modal" class="btn btn-primary">
-							<span class="fas fa-info-circle" aria-hidden="true"></span>
-						</a>
-					</div>
-				</li>
-				<li class="d-flex align-items-center dropdown" title="<?PHP echo $lang['stnv0025'] ?>">
-					<button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-						<?PHP echo $user_pro_seite; ?>
-					</button>
-					<ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
-						<li role="presentation"><a role="menuitem" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=50&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">50</a></li>
-						<li role="presentation"><a role="menuitem" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=100&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">100</a></li>
-						<li role="presentation"><a role="menuitem" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=250&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">250</a></li>
-						<li role="presentation"><a role="menuitem" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=500&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">500</a></li>
-						<?PHP if(isset($sumentries[0]) && $sumentries[0] > 1000) { ?>
-							<li role="presentation"><a role="menuitem" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=1000&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">1000</a></li>
-						<?PHP } else { ?>
-							<li><hr class="dropdown-divider"></li>
-							<li role="presentation"><a role="menuitem" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=all&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>"><?PHP echo $lang['stnv0026']; ?></a></li>
-						<?PHP } ?>
-					</ul>
-				</li>
-				<li class="d-flex align-items-center">
-					<form method="post" class="d-flex gap-2">
-						<div>
-							<input class="form-control" type="text" name="usersuche" placeholder="Search"<?PHP if(isset($getstring)) echo ' value="'.rawurldecode($getstring).'"'; ?>>
-						</div>
-						<button class="btn btn-primary" type="submit" name="username"><span class="fas fa-search" aria-hidden="true"></span></button>
-					</form>
-				</li>
-			</ul>
-			<?PHP } ?>
 			<ul class="navbar-nav ms-auto top-nav">
 				<?PHP
 				if((time() - $job_check['calc_user_lastscan']['timestamp']) > 600) { ?>
 				<li class="d-flex align-items-center">
-					<span class="badge text-bg-warning"><?PHP echo $lang['stnv0027']; ?></span>
+					<span class="badge text-bg-warning top-nav-badge" title="<?PHP echo htmlspecialchars($lang['stnv0027']); ?>"><?PHP echo $lang['stnv0027']; ?></span>
 				</li>
 				<?PHP } ?>
 				<li class="dropdown">
 					<a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-user"></i><?PHP
-					echo '<span class="item-margin"></span>';
-					if(isset($_SESSION[$rspathhex.'tsname'])) echo $_SESSION[$rspathhex.'tsname'];
+					if(isset($_SESSION[$rspathhex.'tsname'])) echo '<span class="item-margin top-nav-label">'.htmlspecialchars($_SESSION[$rspathhex.'tsname']).'</span>';
 					?><span class="item-margin"><i class="fas fa-caret-down fa-fw"></i></span></a>
 					<ul class="dropdown-menu">
 						<?PHP

@@ -1,4 +1,4 @@
-﻿<?PHP
+<?PHP
 require_once('other/_functions.php');
 require_once('other/config.php');
 $rsversion = get_ranksystem_version();

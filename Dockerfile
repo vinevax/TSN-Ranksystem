@@ -41,8 +41,8 @@ COPY --chown=www-data:www-data . /var/www/html
 COPY --chown=www-data:www-data docker/dbconfig.default.php /var/www/html/other/dbconfig.php
 
 RUN rm -rf /var/www/html/docker \
-    && mkdir -p /var/www/html/logs /var/www/html/avatars /var/www/html/update \
-    && chown www-data:www-data /var/www/html/logs /var/www/html/avatars /var/www/html/update \
+    && mkdir -p /var/www/html/logs /var/www/html/avatars \
+    && chown www-data:www-data /var/www/html/logs /var/www/html/avatars \
     && chmod -R u+rwX,go+rX /var/www/html \
     && chmod 0640 /var/www/html/other/dbconfig.php
 
@@ -53,10 +53,9 @@ COPY docker/dbconfig.default.php /usr/local/lib/ranksystem/dbconfig.default.php
 RUN chmod 0755 /usr/local/bin/ranksystem-entrypoint /usr/local/bin/ranksystem-bot-supervisor \
     && chmod 0644 /usr/local/lib/ranksystem/bootstrap.php /usr/local/lib/ranksystem/dbconfig.default.php
 
-ENV RS_DISABLE_SELF_UPDATE=1 \
-    RS_VERSION=${RS_VERSION}
+ENV RS_VERSION=${RS_VERSION}
 
-VOLUME ["/var/www/html/logs", "/var/www/html/avatars", "/var/www/html/update"]
+VOLUME ["/var/www/html/logs", "/var/www/html/avatars"]
 
 EXPOSE 80
 

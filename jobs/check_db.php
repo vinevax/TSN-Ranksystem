@@ -26,12 +26,12 @@ function check_db($mysqlcon,$lang,&$cfg,$dbname) {
 		} while ($doublecldbidarr != NULL);
 	}
 
-	function set_new_version($mysqlcon,$cfg,$dbname) {
-		if($mysqlcon->exec("INSERT INTO `$dbname`.`cfg_params` (`param`,`value`) VALUES ('version_current_using','{$cfg['version_latest_available']}') ON DUPLICATE KEY UPDATE `value`=VALUES(`value`)") === false) {
+	function set_new_version($mysqlcon,$cfg,$dbname,$version) {
+		if($mysqlcon->exec("INSERT INTO `$dbname`.`cfg_params` (`param`,`value`) VALUES ('version_current_using','{$version}') ON DUPLICATE KEY UPDATE `value`=VALUES(`value`)") === false) {
 			enter_logfile(1,"  An error happens due updating the Ranksystem Database:".print_r($mysqlcon->errorInfo(), true));
 			shutdown($mysqlcon,1,"  Check the database connection and properties in other/dbconfig.php and check also the database permissions.");
 		} else {
-			$cfg['version_current_using'] = $cfg['version_latest_available'];
+			$cfg['version_current_using'] = $version;
 			enter_logfile(4,"  Database successfully updated!");
 			return $cfg;
 		}
@@ -108,16 +108,16 @@ function check_db($mysqlcon,$lang,&$cfg,$dbname) {
 
 	$image_version = get_ranksystem_version();
 	if($image_version === 'dev') {
-		$cfg['version_latest_available'] = $cfg['version_current_using'];
+		$version_target = $cfg['version_current_using'] ?? $image_version;
 	} else {
-		$cfg['version_latest_available'] = $image_version;
+		$version_target = $image_version;
 		if(!isset($cfg['version_current_using']) || !preg_match('/^[0-9]+(\.[0-9]+)+/', (string) $cfg['version_current_using'])) {
 			enter_logfile(4,"  Installed version is not a release version. Adopting image version ".$image_version." without migrations.");
-			$cfg = set_new_version($mysqlcon,$cfg,$dbname);
+			$cfg = set_new_version($mysqlcon,$cfg,$dbname,$version_target);
 		}
 	}
 
-	if($cfg['version_current_using'] == $cfg['version_latest_available']) {
+	if($cfg['version_current_using'] == $version_target) {
 		enter_logfile(5,"  No newer version detected; Database check finished.");
 	} else {
 		enter_logfile(4,"  Update the Ranksystem Database to new version...");
@@ -531,15 +531,6 @@ last seen  {$CLIENT_LAST_SEEN_10|date_format:"%d.%m.%Y %H:%M:%S"}{/if}[/SIZE]
 					} 
 				}
 			}
-			if($mysqlcon->exec("INSERT IGNORE INTO `$dbname`.`job_check` (`job_name`,`timestamp`) VALUES ('news_html', '".time()."'),('news_bb', '".time()."') ON DUPLICATE KEY UPDATE `timestamp`=VALUES(`timestamp`);") === false) { } else {
-				enter_logfile(4,"    [1.3.22] Added new job_check values.");
-			}
-			
-			if($mysqlcon->exec("INSERT IGNORE INTO `$dbname`.`cfg_params` (`param`,`value`) VALUES ('stats_news_html', '0'),('teamspeak_news_bb', '0') ON DUPLICATE KEY UPDATE `value`=VALUES(`value`);") === false) { } else {
-				enter_logfile(4,"    [1.3.22] Added new cfg_params values (part 2).");
-				$cfg['stats_news_html'] = 'New Feature <a href="https://ts-ranksystem.com#voting" target="_blank">VOTING!</a> for the Ranksystem';
-				$cfg['teamspeak_news_bb'] = 'New Feature [URL=https://ts-ranksystem.com#voting]VOTING![/URL] for the Ranksystem';
-			}
 		}
 		
 		if(version_compare($cfg['version_current_using'], '1.3.24', '<')) {
@@ -571,7 +562,7 @@ last seen  {$CLIENT_LAST_SEEN_10|date_format:"%d.%m.%Y %H:%M:%S"}{/if}[/SIZE]
 			$updatedone = TRUE;
 		}
 
-		$cfg = set_new_version($mysqlcon,$cfg,$dbname);
+		$cfg = set_new_version($mysqlcon,$cfg,$dbname,$version_target);
 	}
 	enter_logfile(5,"Check Ranksystem database for updates [done]");
 	if(isset($updatedone) && $updatedone === TRUE) return TRUE;

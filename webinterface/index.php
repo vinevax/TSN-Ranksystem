@@ -77,8 +77,6 @@ try {
 		$_SESSION[$rspathhex.'username'] = $cfg['webinterface_user'];
 		$_SESSION[$rspathhex.'password'] = $cfg['webinterface_pass'];
 		$_SESSION[$rspathhex.'clientip'] = getclientip();
-		$_SESSION[$rspathhex.'newversion'] = $cfg['version_latest_available'];
-		if(isset($cfg['stats_news_html'])) $_SESSION[$rspathhex.'stats_news_html'] = $cfg['stats_news_html'];
 		enter_logfile(6,sprintf($lang['brute2'], getclientip()));
 		if($mysqlcon->exec("INSERT INTO `$dbname`.`cfg_params` (`param`,`value`) VALUES ('webinterface_access_count','0') ON DUPLICATE KEY UPDATE `value`=VALUES(`value`)") === false) { }
 		header("Location: $prot://".$_SERVER['HTTP_HOST'].rtrim(dirname($_SERVER['PHP_SELF']), '/\\')."/bot.php");

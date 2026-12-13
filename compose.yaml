@@ -10,16 +10,13 @@ services:
       DB_NAME: ${DB_NAME:-ts3_ranksystem}
       DB_USER: ${DB_USER:-}
       DB_PASSWORD: ${DB_PASSWORD:-}
-      RS_DISABLE_SELF_UPDATE: ${RS_DISABLE_SELF_UPDATE:-1}
       RS_BOT_AUTOSTART: ${RS_BOT_AUTOSTART:-1}
     ports:
       - "${RS_HTTP_PORT:-8080}:80"
     volumes:
       - ranksystem-logs:/var/www/html/logs
       - ranksystem-avatars:/var/www/html/avatars
-      - ranksystem-update:/var/www/html/update
 
 volumes:
   ranksystem-logs:
   ranksystem-avatars:
-  ranksystem-update:

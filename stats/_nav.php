@@ -1,11 +1,5 @@
 <?PHP
 $job_check = $mysqlcon->query("SELECT * FROM `$dbname`.`job_check`")->fetchAll(PDO::FETCH_UNIQUE|PDO::FETCH_ASSOC);
-if((time() - $job_check['last_update']['timestamp']) < 259200 && !isset($_SESSION[$rspathhex.'upinfomsg'])) {
-	if(!isset($err_msg)) {
-		$err_msg = '<i class="fas fa-info-circle"></i><span class="item-margin">'.sprintf($lang['upinf2'], date("Y-m-d H:i",$job_check['last_update']['timestamp']), '</span><a href="//ts-ranksystem.com/#changelog" target="_blank"><i class="fas fa-book"></i><span class="item-margin">', '</span></a>'); $err_lvl = 1;
-		$_SESSION[$rspathhex.'upinfomsg'] = 1;
-	}
-}
 
 if(isset($_POST['username'])) {
 	$_GET["search"] = $_POST['usersuche'];
@@ -183,16 +177,6 @@ if(!isset($_GET["user"])) {
 			?><script src="../libs/qb.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
 			<script>!function(e,t,r){function n(){for(;d[0]&&"loaded"==d[0][f];)c=d.shift(),c[o]=!i.parentNode.insertBefore(c,i)}for(var s,a,c,d=[],i=e.scripts[0],o="onreadystatechange",f="readyState";s=r.shift();)a=e.createElement(t),"defer"in i?(a.async=!1,e.head.appendChild(a)):i[f]?(d.push(a),a[o]=n):e.write("<"+t+' src="'+s+'" defer></'+t+">"),a.src=s}(document,"script",['../libs/fa.js?v=<?PHP echo $cfg['version_current_using']; ?>'])</script><?PHP
 	} ?>
-	<script>
-	window.onload=function(){$(".close-button").click(function(){
-		$(this).closest("li").css("display","none");
-        $.ajax({
-            type: "POST",
-            url: "../other/session_handling.php",
-            data: {stats_news_html: "stats_news_html"}
-        });
-	})};
-	</script>
 	<?PHP if ($GLOBALS['style'] != NULL && is_file(dirname(__DIR__).DIRECTORY_SEPARATOR.'styles'.DIRECTORY_SEPARATOR.$GLOBALS['style'].DIRECTORY_SEPARATOR.'ST.js')) {
 		echo '<script src="../styles'.DIRECTORY_SEPARATOR.$GLOBALS['style'].DIRECTORY_SEPARATOR.'/ST.js?v='.$cfg['version_current_using'].'"></script>';
 	}
@@ -359,11 +343,6 @@ if(!isset($_GET["user"])) {
 			<?PHP } ?>
 			<ul class="nav navbar-right top-nav">
 				<?PHP
-				if(isset($job_check['news_html']['timestamp']) && $job_check['news_html']['timestamp'] != 0 && isset($_SESSION[$rspathhex.'stats_news_html'])) { ?>
-				<li class="navbar-form navbar-left">
-					<span class="label label-primary"><?PHP echo $cfg['stats_news_html']; ?><button type="button" class="close close-button" aria-label="Close"><span aria-hidden="true">&times;</span></button></span>
-				</li>
-				<?PHP }
 				if((time() - $job_check['calc_user_lastscan']['timestamp']) > 600) { ?>
 				<li class="navbar-form navbar-left">
 					<span class="label label-warning"><?PHP echo $lang['stnv0027']; ?></span>

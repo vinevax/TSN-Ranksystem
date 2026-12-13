@@ -60,7 +60,6 @@ require_once(dirname(__DIR__).DIRECTORY_SEPARATOR.'jobs/clean.php');
 require_once(dirname(__DIR__).DIRECTORY_SEPARATOR.'jobs/check_db.php');
 require_once(dirname(__DIR__).DIRECTORY_SEPARATOR.'jobs/handle_messages.php');
 require_once(dirname(__DIR__).DIRECTORY_SEPARATOR.'jobs/event_userenter.php');
-require_once(dirname(__DIR__).DIRECTORY_SEPARATOR.'jobs/update_rs.php');
 require_once(dirname(__DIR__).DIRECTORY_SEPARATOR.'jobs/reset_rs.php');
 require_once(dirname(__DIR__).DIRECTORY_SEPARATOR.'jobs/db_ex_imp.php');
 require_once(dirname(__DIR__).DIRECTORY_SEPARATOR.'libs/smarty/libs/Smarty.class.php');
@@ -70,28 +69,12 @@ enter_logfile(9,"Installation Path: ".__DIR__);
 enter_logfile(9,"Using PHP Version: ".PHP_VERSION);
 enter_logfile(9,"Database Version: ".$mysqlcon->getAttribute(PDO::ATTR_SERVER_VERSION));
 
-enter_logfile(9,"Starting connection test to the Ranksystem update-server (may need a few seconds)...");
-$update_server = fsockopen('193.70.102.252', 443, $errno, $errstr, 10);
-if(!$update_server) {
-	enter_logfile(2,"  Connection to Ranksystem update-server failed: $errstr ($errno)");
-	enter_logfile(3,"    This connection is neccessary to receive updates for the Ranksystem!");
-	enter_logfile(3,"    Please whitelist the IP 193.70.102.252 (TCP port 443) on your network (firewall)");
-} else {
-	enter_logfile(9,"  Connection test successful");
-}
-enter_logfile(9,"Starting connection test to the Ranksystem update-server [done]");
-
-$cfg['temp_updatedone'] = check_db($mysqlcon,$lang,$cfg,$dbname);
+check_db($mysqlcon,$lang,$cfg,$dbname);
 $cfg['temp_db_version'] = $mysqlcon->getAttribute(PDO::ATTR_SERVER_VERSION);
 $cfg['temp_last_botstart'] = time();
 $cfg['temp_reconnect_attempts'] = 0;
 $cfg['temp_ts_no_reconnection'] = 0;
-enter_logfile(4,"Check Ranksystem files for updates...");
-if(isset($cfg['version_current_using']) && isset($cfg['version_latest_available']) && $cfg['version_latest_available'] != NULL && version_compare($cfg['version_latest_available'], $cfg['version_current_using'], '>')) {
-	update_rs($mysqlcon,$lang,$cfg,$dbname);
-}
-enter_logfile(4,"Check Ranksystem files for updates [done]");
-enter_logfile(9,"Ranksystem Version: ".$cfg['version_current_using']." (on Update-Channel: ".$cfg['version_update_channel'].")");
+enter_logfile(9,"Ranksystem Version: ".$cfg['version_current_using']);
 enter_logfile(4,"Loading addons...");
 require_once(dirname(__DIR__).DIRECTORY_SEPARATOR.'other/load_addons_config.php');
 $addons_config = load_addons_config($mysqlcon,$lang,$cfg,$dbname);
@@ -197,25 +180,6 @@ function run_bot(&$cfg) {
 				enter_logfile(5,"  No channel defined where the Ranksystem Bot should be entered.");
 			}
 			
-			if($cfg['temp_updatedone'] === TRUE) {
-				enter_logfile(4,$lang['upinf']);
-				if(isset($cfg['webinterface_admin_client_unique_id_list']) && $cfg['webinterface_admin_client_unique_id_list'] != NULL) {
-					foreach(array_flip($cfg['webinterface_admin_client_unique_id_list']) as $clientid) {
-						usleep($cfg['teamspeak_query_command_delay']);
-						try {
-							if(isset($cfg['teamspeak_news_bb']) && $cfg['teamspeak_news_bb'] != '') {
-								sendmessage($ts3server, $cfg, $clientid, sprintf($lang['upmsg2'], $cfg['version_current_using'], 'https://ts-ranksystem.com/#changelog')."\n\n[U]Latest News:[/U]\n".$cfg['teamspeak_news_bb'], 1, NULL, sprintf($lang['upusrerr'], $clientid), 6, sprintf($lang['upusrinf'], $clientid));
-							} else {
-								sendmessage($ts3server, $cfg, $clientid, sprintf($lang['upmsg2'], $cfg['version_current_using'], 'https://ts-ranksystem.com/#changelog'), 1, NULL, sprintf($lang['upusrerr'], $clientid), 6, sprintf($lang['upusrinf'], $clientid));
-							}
-							enter_logfile(4,"  ".sprintf($lang['upusrinf'], $clientid));
-						} catch (Exception $e) {
-							enter_logfile(6,"  ".sprintf($lang['upusrerr'], $clientid));
-						}
-					}
-				}
-			}
-
 			enter_logfile(9,"Config check started...");
 			switch ($cfg['logs_debug_level']) {
 				case 1:

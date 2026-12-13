@@ -2,6 +2,7 @@
 /*
  * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
  * PHP 8.6 compatibility, Docker packaging and removal of the upstream update mechanism.
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
  * See the NOTICE file for details.
  */
 require_once('other/_functions.php');
@@ -34,18 +35,27 @@ $envdb = get_env_db_config();
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="icon" href="tsicons/rs.png">
 	<title>TS-N.NET Ranksystem</title>
-	<link href="libs/combined_wi.css" rel="stylesheet">
-	<script src="libs/combined_wi.js"></script>
+	<link href="libs/bootstrap.min.css" rel="stylesheet">
+	<link href="libs/flag-icon.min.css" rel="stylesheet">
+	<link href="libs/app.css" rel="stylesheet">
+	<script src="libs/jquery.min.js"></script>
+	<script src="libs/bootstrap.bundle.min.js"></script>
+	<script src="libs/fa.js"></script>
+	<script src="libs/validator.min.js"></script>
+	<script src="libs/app.js"></script>
 </head>
 <body>
 	<div id="wrapper">
-		<nav class="navbar navbar-inverse navbar-fixed-top">
-			<div class="navbar-header">
+		<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top tsn-navbar">
+			<div class="container-fluid">
 				<a class="navbar-brand" href="index.php">TSN Ranksystem - <?PHP echo $lang['install'],' (',$rsversion,')'; ?></a>
-			</div>
-			<ul class="nav navbar-right top-nav">
+				<button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#installNavbar" aria-controls="installNavbar" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="installNavbar">
+			<ul class="navbar-nav ms-auto top-nav">
 				<li class="dropdown">
-					<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fas fa-globe-europe"></i>&nbsp;<b class="caret"></b></a>
+					<a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-globe-europe"></i>&nbsp;</a>
 					<ul class="dropdown-menu">
 					<?PHP
 					if(is_dir($GLOBALS['langpath'])) {
@@ -61,8 +71,7 @@ $envdb = get_env_db_config();
 					</ul>
 				</li>
 			</ul>
-			<div class="collapse navbar-collapse navbar-ex1-collapse">
-				<ul class="nav navbar-nav side-nav">
+				<ul class="navbar-nav side-nav">
 					<?PHP
 					if (!isset($_POST['install']) && !isset($_POST['confweb'])) {
 						echo '<li class="active"><a>1. ',$lang['instdb'],'</a></li>';
@@ -81,6 +90,7 @@ $envdb = get_env_db_config();
 					}
 					?>
 				</ul>
+			</div>
 			</div>
 		</nav>
 <?PHP
@@ -844,22 +854,22 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 		<div class="container-fluid">
 			<div class="row">
 				<div class="col-lg-12">
-					<h1 class="page-header">
+					<h1 class="pb-2 mb-4 border-bottom">
 						<?php echo $lang['winav2'],' ',$lang['wihlset']; ?>
 					</h1>
 				</div>
 			</div>
-			<form class="form-horizontal" data-toggle="validator" name="install" method="POST">
+			<form data-toggle="validator" name="install" method="POST">
 				<div class="row">
 					<div class="col-md-3">
 					</div>
 					<div class="col-md-6">
 						<?PHP if($envdb !== NULL) { ?>
-						<div class="panel panel-info">
-							<div class="panel-heading"><b>Database connection configured by environment variables</b></div>
-							<div class="panel-body">
+						<div class="card card-info">
+							<div class="card-header"><b>Database connection configured by environment variables</b></div>
+							<div class="card-body">
 								<p>The database settings were found in the environment variables (DB_HOST, DB_NAME, DB_USER, DB_PASSWORD). They are used automatically, so no database details need to be entered here.</p>
-								<dl class="dl-horizontal">
+								<dl class="row">
 									<dt><?php echo $lang['isntwidbtype']; ?></dt>
 									<dd><code><?php echo htmlspecialchars($envdb['type']); ?></code></dd>
 									<dt><?php echo $lang['isntwidbhost']; ?></dt>
@@ -875,26 +885,26 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 							</div>
 						</div>
 						<?PHP } else { ?>
-						<div class="panel panel-default">
-							<div class="panel-body">
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#isntwidbtypedesc"><?php echo $lang['isntwidbtype']; ?><i class="help-hover fas fa-question-circle"></i></label>
+						<div class="card">
+							<div class="card-body">
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#isntwidbtypedesc"><?php echo $lang['isntwidbtype']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
-										<select class="selectpicker show-tick form-control required" id="basic" name="dbtype" required>
+										<select class="form-select required" id="basic" name="dbtype" required>
 										<option disabled value=""> -- select database -- </option>
-										<option data-subtext="MySQL [recommended]" value="mysql" selected>MySQL (also MariaDB)</option>
-										<option data-subtext="SQLite" value="sqlite">sqlite</option>
+										<option value="mysql" selected>MySQL (also MariaDB)</option>
+										<option value="sqlite">sqlite</option>
 										</select>
 									</div>
 								</div>
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#isntwidbhostdesc"><?php echo $lang['isntwidbhost']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#isntwidbhostdesc"><?php echo $lang['isntwidbhost']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8 required-field-block">
 										<input type="text" class="form-control required" name="dbhost" placeholder="localhost" value="<?php echo $dbhost; ?>" required>
 									</div>
 								</div>
-								<div class="form-group required-field-block">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#isntwidbnamedesc"><?php echo $lang['isntwidbname']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3 required-field-block">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#isntwidbnamedesc"><?php echo $lang['isntwidbname']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8 required-field-block">
 										<input type="text" data-pattern="^([A-Za-z0-9$_]){1,64}$" data-error="Please do not use special characters or more then 64 characters inside the database name!" class="form-control required" name="dbname" placeholder="ts3_ranksystem" value="<?php echo $dbname; ?>" required>
 										<div class="help-block with-errors"></div>
@@ -903,21 +913,21 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 							</div>
 						</div>
 						<div class="row">&nbsp;</div>
-						<div class="panel panel-default">
-							<div class="panel-body">
-								<div class="form-group required-field-block">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#isntwidbusrdesc"><?php echo $lang['isntwidbusr']; ?><i class="help-hover fas fa-question-circle"></i></label>
+						<div class="card">
+							<div class="card-body">
+								<div class="row mb-3 required-field-block">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#isntwidbusrdesc"><?php echo $lang['isntwidbusr']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8 required-field-block">
 										<input type="text" placeholder="<?php echo $lang['user'] ?>" data-pattern="^[^&quot;'\\-\s]+$" data-error="Please do not use one of the following special characters: ' \ &quot; - also no whitespace and do not use more then 64 characters inside the database user!" class="form-control required" name="dbuser" value="<?php echo $dbuser; ?>" maxlength="64" required>
 										<div class="help-block with-errors"></div>
 									</div>
 								</div>
-								<div class="form-group required-field-block">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#isntwidbpassdesc"><?php echo $lang['isntwidbpass']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3 required-field-block">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#isntwidbpassdesc"><?php echo $lang['isntwidbpass']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8 required-field-block">
 										<div class="input-group">
-											<span id="toggle-password2" class="input-group-addon" onclick="togglepwd()" style="cursor: pointer; pointer-events: all;"><svg class="svg-inline--fa fa-eye fa-w-18" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="eye" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" data-fa-i2svg=""><path fill="currentColor" d="M572.52 241.4C518.29 135.59 410.93 64 288 64S57.68 135.64 3.48 241.41a32.35 32.35 0 0 0 0 29.19C57.71 376.41 165.07 448 288 448s230.32-71.64 284.52-177.41a32.35 32.35 0 0 0 0-29.19zM288 400a144 144 0 1 1 144-144 143.93 143.93 0 0 1-144 144zm0-240a95.31 95.31 0 0 0-25.31 3.79 47.85 47.85 0 0 1-66.9 66.9A95.78 95.78 0 1 0 288 160z"></path></svg></span>
-											<span id="toggle-password1" class="input-group-addon" onclick="togglepwd()" style="cursor: pointer; pointer-events: all; display: none;"><svg class="svg-inline--fa fa-eye fa-w-18" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="eye" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" data-fa-i2svg=""><path fill="currentColor" d="M320 400c-75.85 0-137.25-58.71-142.9-133.11L72.2 185.82c-13.79 17.3-26.48 35.59-36.72 55.59a32.35 32.35 0 0 0 0 29.19C89.71 376.41 197.07 448 320 448c26.91 0 52.87-4 77.89-10.46L346 397.39a144.13 144.13 0 0 1-26 2.61zm313.82 58.1l-110.55-85.44a331.25 331.25 0 0 0 81.25-102.07 32.35 32.35 0 0 0 0-29.19C550.29 135.59 442.93 64 320 64a308.15 308.15 0 0 0-147.32 37.7L45.46 3.37A16 16 0 0 0 23 6.18L3.37 31.45A16 16 0 0 0 6.18 53.9l588.36 454.73a16 16 0 0 0 22.46-2.81l19.64-25.27a16 16 0 0 0-2.82-22.45zm-183.72-142l-39.3-30.38A94.75 94.75 0 0 0 416 256a94.76 94.76 0 0 0-121.31-92.21A47.65 47.65 0 0 1 304 192a46.64 46.64 0 0 1-1.54 10l-73.61-56.89A142.31 142.31 0 0 1 320 112a143.92 143.92 0 0 1 144 144c0 21.63-5.29 41.79-13.9 60.11z"></path></svg></span>
+											
+											
 											<input id="password" placeholder="<?php echo $lang['pass'] ?>" type="password" data-pattern="^[^&quot;'\\-\s]+$" data-error="Please do not use one of the following special characters: ' \ &quot; - also no whitespace and do not use more then 64 characters inside the database password!" class="form-control required" name="dbpass" value="<?php echo $dbpass; ?>" data-toggle="password" data-placement="before" maxlength="64" required>
 										</div>
 										<div class="help-block with-errors"></div>
@@ -952,14 +962,14 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['isntwidbtype']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo sprintf($lang['isntwidbtypedesc'], '<a href="https://ts-ranksystem.com/#linux" target="_blank">https://ts-ranksystem.com/#linux</a>'); ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -968,14 +978,14 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['isntwidbhost']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['isntwidbhostdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -984,14 +994,14 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['isntwidbusr']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['isntwidbusrdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -1000,14 +1010,14 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['isntwidbpass']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['isntwidbpassdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -1016,14 +1026,14 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['isntwidbname']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['isntwidbnamedesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -1032,14 +1042,14 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['isntwiusrcr']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['isntwiusrdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -1052,7 +1062,7 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 		<div class="container-fluid">
 			<div class="row">
 				<div class="col-lg-12">
-					<h1 class="page-header">
+					<h1 class="pb-2 mb-4 border-bottom">
 						<?php echo $lang['isntwiusrh']; ?>
 					</h1>
 					<h4>
@@ -1062,25 +1072,25 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 				<div class="row">&nbsp;</div>
 				<div class="row">&nbsp;</div>
 			</div>
-			<form class="form-horizontal" name="confweb" method="POST">
+			<form name="confweb" method="POST">
 				<div class="row">
 					<div class="col-md-3">
 					</div>
 					<div class="col-md-6">
-						<div class="panel panel-default">
-							<div class="panel-body">
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#isntwiusrdesc"><?php echo $lang['user']; ?></label>
+						<div class="card">
+							<div class="card-body">
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#isntwiusrdesc"><?php echo $lang['user']; ?></label>
 									<div class="col-sm-8 required-field-block">
 										<input type="text" placeholder="<?php echo $lang['user'] ?>" class="form-control required" name="user" maxlength="65536" required>
 									</div>
 								</div>
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#isntwiusrdesc"><?php echo $lang['pass']; ?></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#isntwiusrdesc"><?php echo $lang['pass']; ?></label>
 									<div class="col-sm-8 required-field-block">
 										<div class="input-group">
-											<span id="toggle-password2" class="input-group-addon" onclick="togglepwd()" style="cursor: pointer; pointer-events: all;"><svg class="svg-inline--fa fa-eye fa-w-18" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="eye" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" data-fa-i2svg=""><path fill="currentColor" d="M572.52 241.4C518.29 135.59 410.93 64 288 64S57.68 135.64 3.48 241.41a32.35 32.35 0 0 0 0 29.19C57.71 376.41 165.07 448 288 448s230.32-71.64 284.52-177.41a32.35 32.35 0 0 0 0-29.19zM288 400a144 144 0 1 1 144-144 143.93 143.93 0 0 1-144 144zm0-240a95.31 95.31 0 0 0-25.31 3.79 47.85 47.85 0 0 1-66.9 66.9A95.78 95.78 0 1 0 288 160z"></path></svg></span>
-											<span id="toggle-password1" class="input-group-addon" onclick="togglepwd()" style="cursor: pointer; pointer-events: all; display: none;"><svg class="svg-inline--fa fa-eye fa-w-18" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="eye" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" data-fa-i2svg=""><path fill="currentColor" d="M320 400c-75.85 0-137.25-58.71-142.9-133.11L72.2 185.82c-13.79 17.3-26.48 35.59-36.72 55.59a32.35 32.35 0 0 0 0 29.19C89.71 376.41 197.07 448 320 448c26.91 0 52.87-4 77.89-10.46L346 397.39a144.13 144.13 0 0 1-26 2.61zm313.82 58.1l-110.55-85.44a331.25 331.25 0 0 0 81.25-102.07 32.35 32.35 0 0 0 0-29.19C550.29 135.59 442.93 64 320 64a308.15 308.15 0 0 0-147.32 37.7L45.46 3.37A16 16 0 0 0 23 6.18L3.37 31.45A16 16 0 0 0 6.18 53.9l588.36 454.73a16 16 0 0 0 22.46-2.81l19.64-25.27a16 16 0 0 0-2.82-22.45zm-183.72-142l-39.3-30.38A94.75 94.75 0 0 0 416 256a94.76 94.76 0 0 0-121.31-92.21A47.65 47.65 0 0 1 304 192a46.64 46.64 0 0 1-1.54 10l-73.61-56.89A142.31 142.31 0 0 1 320 112a143.92 143.92 0 0 1 144 144c0 21.63-5.29 41.79-13.9 60.11z"></path></svg></span>
+											
+											
 											<input id="password" placeholder="<?php echo $lang['pass'] ?>" type="password" class="form-control required" name="pass" data-toggle="password" maxlength="65536" required>
 										</div>
 									</div>

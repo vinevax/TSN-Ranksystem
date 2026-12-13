@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -32,9 +37,9 @@ try {
 				<div class="container-fluid">
 					<div class="row">
 						<div class="col-lg-12">
-							<h1 class="page-header">
+							<h1 class="pb-2 mb-4 border-bottom">
 								<?PHP echo $lang['stix0001']; ?>
-								<a href="#infoModal" data-toggle="modal" class="btn btn-primary">
+								<a href="#infoModal" data-bs-toggle="modal" class="btn btn-primary">
 									<span class="fas fa-info-circle" aria-hidden="true"></span>
 								</a>
 							</h1>
@@ -42,88 +47,88 @@ try {
 					</div>
 					<div class="row">
 						<div class="col-lg-3 col-md-6">
-							<div class="panel panel-primary">
-								<div class="panel-heading">
+							<div class="card card-primary">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-3">
+										<div class="col-3">
 											<i class="fas fa-users fa-5x"></i>
 										</div>
-										<div class="col-xs-9 text-right">
+										<div class="col-9 text-end">
 											<div class="huge"><?PHP echo $sql_res['total_user'] ?></div>
 											<div><?PHP echo $lang['stix0002']; ?></div>
 										</div>
 									</div>
 								</div>
 								<a href="list_rankup.php">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0003']; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0003']; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
 							</div>
 						</div>
 						<div class="col-lg-3 col-md-6">
-							<div class="panel panel-green">
-								<div class="panel-heading">
+							<div class="card card-green">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-3">
+										<div class="col-3">
 											<i class="fas fa-clock fa-5x"></i>
 										</div>
-										<div class="col-xs-9 text-right">
+										<div class="col-9 text-end">
 											<div class="huge"><?PHP if(round(($sql_res['total_online_time'] / 86400)) == 1) { echo sprintf($lang['day'], round(($sql_res['total_online_time'] / 86400))); } else { echo sprintf($lang['days'], round(($sql_res['total_online_time'] / 86400))); } ?></div>
 											<div><?PHP echo $lang['stix0004']; ?></div>
 										</div>
 									</div>
 								</div>
 								<a href="top_all.php">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0005']; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0005']; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
 							</div>
 						</div>
 						<div class="col-lg-3 col-md-6">
-							<div class="panel panel-yellow">
-								<div class="panel-heading">
+							<div class="card card-yellow">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-3">
+										<div class="col-3">
 											<i class="fas fa-clock fa-5x"></i>
 										</div>
-										<div class="col-xs-9 text-right">
+										<div class="col-9 text-end">
 											<div class="huge"><?PHP if(round(($sql_res['total_online_month'] / 86400)) == 1) { echo sprintf($lang['day'], round(($sql_res['total_online_month'] / 86400))); } else { echo sprintf($lang['days'], round(($sql_res['total_online_month'] / 86400))); } ?></div>
 											<div><?PHP if($sql_res['total_online_month'] == 0) { echo $lang['stix0048']; } else { echo $lang['stix0049']; } ?></div>
 										</div>
 									</div>
 								</div>
 								<a href="top_month.php">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0006']; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0006']; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
 							</div>
 						</div>
 						<div class="col-lg-3 col-md-6">
-							<div class="panel panel-red">
-								<div class="panel-heading">
+							<div class="card card-red">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-3">
+										<div class="col-3">
 											<i class="fas fa-clock fa-5x"></i>
 										</div>
-										<div class="col-xs-9 text-right">
+										<div class="col-9 text-end">
 											<div class="huge"><?PHP if(round(($sql_res['total_online_week'] / 86400)) == 1) { echo sprintf($lang['day'], round(($sql_res['total_online_week'] / 86400))); } else { echo sprintf($lang['days'], round(($sql_res['total_online_week'] / 86400))); } ?></div>
 											<div><?PHP if ($sql_res['total_online_week'] == 0) { echo $lang['stix0048']; } else { echo $lang['stix0050']; } ?></div>
 										</div>
 									</div>
 								</div>
 								<a href="top_week.php">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0007']; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0007']; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
@@ -132,15 +137,15 @@ try {
 					</div>
 					<div class="row">
 						<div class="col-lg-12">
-							<div class="panel panel-primary">
-								<div class="panel-heading">
+							<div class="card card-primary">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-6">
-											<h3 class="panel-title"><i class="fas fa-chart-area"></i><span class="item-margin"><?PHP echo $lang['stix0008']; ?></span></h3>
+										<div class="col-6">
+											<h3 class="card-title"><i class="fas fa-chart-area"></i><span class="item-margin"><?PHP echo $lang['stix0008']; ?></span></h3>
 										</div>
-										<div class="col-xs-6">
-											<div class="btn-group pull-right">
-											  <select class="form-control" id="period">
+										<div class="col-6">
+											<div class="btn-group float-end">
+											  <select class="form-select" id="period">
 												<option value="day"><?PHP echo $lang['stix0013']; ?></option>
 												<option value="week"><?PHP echo $lang['stix0014']; ?></option>
 												<option value="month"><?PHP echo $lang['stix0015']; ?></option>
@@ -150,7 +155,7 @@ try {
 										</div>
 									</div>
 								</div>
-								<div class="panel-body">
+								<div class="card-body">
 									<div id="serverusagechart"></div>
 								</div>
 							</div>
@@ -158,61 +163,61 @@ try {
 					</div>
 					<div class="row">
 						<div class="col-lg-3">
-							<div class="panel panel-primary">
-								<div class="panel-heading">
-									<h3 class="panel-title"><i class="fas fa-chart-bar"></i><span class="item-margin"><?PHP echo $lang['stix0016']; ?></span></h3>
+							<div class="card card-primary">
+								<div class="card-header">
+									<h3 class="card-title"><i class="fas fa-chart-bar"></i><span class="item-margin"><?PHP echo $lang['stix0016']; ?></span></h3>
 								</div>
-								<div class="panel-body">
+								<div class="card-body">
 									<div id="time-gap-donut"></div>
 								</div>
 							</div>
 						</div>
 						<div class="col-lg-3">
-							<div class="panel panel-green">
-								<div class="panel-heading">
-									<h3 class="panel-title"><i class="fas fa-chart-bar"></i><span class="item-margin"><?PHP echo $lang['stix0017']; ?></span></h3>
+							<div class="card card-green">
+								<div class="card-header">
+									<h3 class="card-title"><i class="fas fa-chart-bar"></i><span class="item-margin"><?PHP echo $lang['stix0017']; ?></span></h3>
 								</div>
-								<div class="panel-body">
+								<div class="card-body">
 									<div id="client-version-donut"></div>
 								</div>
 								<a href="versions.php">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0061']; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0061']; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
 							</div>
 						</div>
 						<div class="col-lg-3">
-							<div class="panel panel-yellow">
-								<div class="panel-heading">
-									<h3 class="panel-title"><i class="fas fa-chart-bar"></i><span class="item-margin"><?PHP echo $lang['stix0018']; ?></span></h3>
+							<div class="card card-yellow">
+								<div class="card-header">
+									<h3 class="card-title"><i class="fas fa-chart-bar"></i><span class="item-margin"><?PHP echo $lang['stix0018']; ?></span></h3>
 								</div>
-								<div class="panel-body">
+								<div class="card-body">
 									<div id="user-descent-donut"></div>
 								</div>
 								<a href="nations.php">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0062']; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0062']; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
 							</div>
 						</div>
 						<div class="col-lg-3">
-							<div class="panel panel-red">
-								<div class="panel-heading">
-									<h3 class="panel-title"><i class="fas fa-chart-bar"></i><span class="item-margin"><?PHP echo $lang['stix0019']; ?></span></h3>
+							<div class="card card-red">
+								<div class="card-header">
+									<h3 class="card-title"><i class="fas fa-chart-bar"></i><span class="item-margin"><?PHP echo $lang['stix0019']; ?></span></h3>
 								</div>
-								<div class="panel-body">
+								<div class="card-body">
 									<div id="user-platform-donut"></div>
 								</div>
 								<a href="platforms.php">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0063']; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0063']; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
@@ -221,88 +226,88 @@ try {
 					</div>
 					<div class="row">
 						<div class="col-lg-3 col-md-6">
-							<div class="panel panel-primary">
-								<div class="panel-heading">
+							<div class="card card-primary">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-3">
+										<div class="col-3">
 											<i class="fas fa-users fa-5x"></i>
 										</div>
-										<div class="col-xs-9 text-right">
+										<div class="col-9 text-end">
 											<div class="huge"><?PHP echo $sql_res['user_today']; ?></div>
 											<div><?PHP echo $lang['stix0060'],' ',$lang['stix0055']; ?></div>
 										</div>
 									</div>
 								</div>
 								<a href="list_rankup.php?sort=lastseen&order=desc&search=filter:lastseen:%3e:<?PHP echo time()-86400; ?>:">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0059'],' (',$lang['stix0055'],')'; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0059'],' (',$lang['stix0055'],')'; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
 							</div>
 						</div>
 						<div class="col-lg-3 col-md-6">
-							<div class="panel panel-green">
-								<div class="panel-heading">
+							<div class="card card-green">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-3">
+										<div class="col-3">
 											<i class="fas fa-users fa-5x"></i>
 										</div>
-										<div class="col-xs-9 text-right">
+										<div class="col-9 text-end">
 											<div class="huge"><?PHP echo $sql_res['user_week']; ?></div>
 											<div><?PHP echo $lang['stix0060'],' ',sprintf($lang['stix0056'], '7'); ?></div>
 										</div>
 									</div>
 								</div>
 								<a href="list_rankup.php?sort=lastseen&order=desc&search=filter:lastseen:%3e:<?PHP echo time()-604800; ?>:">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0059'],' (',sprintf($lang['stix0056'], '7'),')'; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0059'],' (',sprintf($lang['stix0056'], '7'),')'; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
 							</div>
 						</div>
 						<div class="col-lg-3 col-md-6">
-							<div class="panel panel-yellow">
-								<div class="panel-heading">
+							<div class="card card-yellow">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-3">
+										<div class="col-3">
 											<i class="fas fa-users fa-5x"></i>
 										</div>
-										<div class="col-xs-9 text-right">
+										<div class="col-9 text-end">
 											<div class="huge"><?PHP echo $sql_res['user_month']; ?></div>
 											<div><?PHP echo $lang['stix0060'],' ',sprintf($lang['stix0056'], '30'); ?></div>
 										</div>
 									</div>
 								</div>
 								<a href="list_rankup.php?sort=lastseen&order=desc&search=filter:lastseen:%3e:<?PHP echo time()-2592000; ?>:">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0059'],' (',sprintf($lang['stix0056'], '30'),')'; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0059'],' (',sprintf($lang['stix0056'], '30'),')'; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
 							</div>
 						</div>
 						<div class="col-lg-3 col-md-6">
-							<div class="panel panel-red">
-								<div class="panel-heading">
+							<div class="card card-red">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-3">
+										<div class="col-3">
 											<i class="fas fa-users fa-5x"></i>
 										</div>
-										<div class="col-xs-9 text-right">
+										<div class="col-9 text-end">
 											<div class="huge"><?PHP echo $sql_res['user_quarter']; ?></div>
 											<div><?PHP echo $lang['stix0060'],' ',sprintf($lang['stix0056'], '90'); ?></div>
 										</div>
 									</div>
 								</div>
 								<a href="list_rankup.php?sort=lastseen&order=desc&search=filter:lastseen:%3e:<?PHP echo time()-7776000; ?>:">
-									<div class="panel-footer">
-										<span class="pull-left"><?PHP echo $lang['stix0059'],' (',sprintf($lang['stix0056'], '90'),')'; ?></span>
-										<span class="pull-right"><i class="fas fa-arrow-circle-right"></i></span>
+									<div class="card-footer">
+										<span class="float-start"><?PHP echo $lang['stix0059'],' (',sprintf($lang['stix0056'], '90'),')'; ?></span>
+										<span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
 										<div class="clearfix"></div>
 									</div>
 								</a>
@@ -360,7 +365,7 @@ try {
 											<td><?PHP echo $lang['stix0036']; ?></td>
 											<td><?PHP if(isset($groupslist[0]) && file_exists("../tsicons/servericon.".$groupslist[0]['ext'])) {
 												$img_content = file_get_contents("../tsicons/servericon.".$groupslist[0]['ext']);
-												echo $sql_res['server_name'] .'<div class="pull-right"><img src="data:',$groupslist[0]['ext'],';base64,'.base64_encode($img_content).'" width="16" height="16" alt="servericon"></div>';
+												echo $sql_res['server_name'] .'<div class="float-end"><img src="data:',$groupslist[0]['ext'],';base64,'.base64_encode($img_content).'" width="16" height="16" alt="servericon"></div>';
 											} else { echo $sql_res['server_name']; } ?></td>
 										</tr>
 										<tr>

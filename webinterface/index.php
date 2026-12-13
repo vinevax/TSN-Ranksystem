@@ -2,6 +2,7 @@
 /*
  * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
  * PHP 8.6 compatibility, Docker packaging and removal of the upstream update mechanism.
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
  * See the NOTICE file for details.
  */
 require_once('_preload.php');
@@ -112,19 +113,19 @@ try {
 							</div>
 							<div class="modal-body">
 								<div class="row">
-									<div class="col-xs-12">
+									<div class="col-12">
 										<form id="loginForm" method="POST">
-											<div class="form-group">
-												<label class="control-label"><?PHP echo $lang['user']; ?>:</label>
+											<div class="mb-3">
+												<label class="col-form-label"><?PHP echo $lang['user']; ?>:</label>
 												<div class="input-group">
-													<span class="input-group-addon"><i class="fas fa-user"></i></span>
+													<span class="input-group-text"><i class="fas fa-user"></i></span>
 													<input type="text" class="form-control" name="username" placeholder="<?PHP echo $lang['user']; ?>" maxlength="21588" autofocus>
 												</div>
 											</div>
-											<div class="form-group">
-												<label class="control-label"><?PHP echo $lang['pass']; ?>:</label>
+											<div class="mb-3">
+												<label class="col-form-label"><?PHP echo $lang['pass']; ?>:</label>
 												<div class="input-group">
-													<span class="input-group-addon"><i class="fas fa-lock"></i></span>
+													<span class="input-group-text"><i class="fas fa-lock"></i></span>
 													<input type="password" class="form-control" name="password" placeholder="<?PHP echo $lang['pass']; ?>" maxlength="21588">
 												</div>
 											</div>
@@ -132,13 +133,13 @@ try {
 											<p>
 												<?PHP
 												if(isset($dis_login) && $dis_login == 1) {
-													echo '<button type="submit" class="btn btn-success btn-block" disabled>',$lang['login'],'</button>';
+													echo '<button type="submit" class="btn btn-success w-100" disabled>',$lang['login'],'</button>';
 												} else {
-													echo '<button type="submit" class="btn btn-success btn-block">',$lang['login'],'</button>';
+													echo '<button type="submit" class="btn btn-success w-100">',$lang['login'],'</button>';
 												}
 												?>
 											</p>
-											<p class="small text-right">
+											<p class="small text-end">
 												<a href="resetpassword.php"><?PHP echo $lang['pass5']; ?></a>
 											</p>
 										</form>

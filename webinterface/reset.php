@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -206,61 +211,61 @@ try {
 				<div class="container-fluid">
 					<div class="row">
 						<div class="col-lg-12">
-							<h1 class="page-header">
+							<h1 class="pb-2 mb-4 border-bottom">
 								<?php echo $lang['wihladm3']; ?>
 							</h1>
 						</div>
 					</div>
 					<form name="post" method="POST">
 					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-					<div class="form-horizontal">
+					<div>
 						<div class="row">
 						<div class="col-md-12">
-							<div class="form-group">
-									<label class="col-sm-12 pointer" data-toggle="modal" data-target="#wihladm0desc"><?php echo $lang['wihladm0']; ?><i class="help-hover fas fa-question-circle"></i></label>
-									<div class="panel-body">
+							<div class="row mb-3">
+									<label class="col-sm-12 pointer" data-bs-toggle="modal" data-bs-target="#wihladm0desc"><?php echo $lang['wihladm0']; ?><i class="help-hover fas fa-question-circle"></i></label>
+									<div class="card-body">
 									</div>
 								</div>
 							</div>
 							<div class="col-md-3">
 							</div>
 							<div class="col-md-6">
-								<div class="panel panel-default">
-									<div class="panel-body">
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wihladm31desc"><?php echo $lang['wihladm31']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="card">
+									<div class="card-body">
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wihladm31desc"><?php echo $lang['wihladm31']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-													<select class="selectpicker show-tick form-control basic" name="reset_user_time">
-														<option data-icon="fas fa-ban" selected="selected" value="0"><span class="item-margin"><?PHP echo $lang['winxmode1']; ?></span></option>
-														<option data-divider="true"></option>
-														<option data-icon="fas fa-history" value="1"><span class="item-margin"><?PHP echo $lang['wihladm311']; ?></span></option>
-														<option data-icon="fas fa-user-slash" value="2"><span class="item-margin"><?PHP echo $lang['wihladm312']; ?></span></option>
+													<select class="form-select" name="reset_user_time">
+														<option selected="selected" value="0"><?PHP echo $lang['winxmode1']; ?></option>
+														
+														<option value="1"><?PHP echo $lang['wihladm311']; ?></option>
+														<option value="2"><?PHP echo $lang['wihladm312']; ?></option>
 													</select>
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wihladm32desc"><?php echo $lang['wihladm32']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wihladm32desc"><?php echo $lang['wihladm32']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input class="switch-animate" type="checkbox" data-size="mini" id="reset_group_withdraw" name="reset_group_withdraw" value="0">
+												<input class="switch-animate form-check-input" type="checkbox" id="reset_group_withdraw" name="reset_group_withdraw" value="0">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wihladm33desc"><?php echo $lang['wihladm33']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wihladm33desc"><?php echo $lang['wihladm33']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input class="switch-animate" type="checkbox" data-size="mini" id="reset_webspace_cache" name="reset_webspace_cache" value="0">
+												<input class="switch-animate form-check-input" type="checkbox" id="reset_webspace_cache" name="reset_webspace_cache" value="0">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wihladm34desc"><?php echo $lang['wihladm34']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wihladm34desc"><?php echo $lang['wihladm34']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input class="switch-animate" type="checkbox" data-size="mini" id="reset_usage_graph" name="reset_usage_graph" value="0">
+												<input class="switch-animate form-check-input" type="checkbox" id="reset_usage_graph" name="reset_usage_graph" value="0">
 											</div>
 										</div>
 										<div class="row">&nbsp;</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wihladm36desc"><?php echo $lang['wihladm36']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wihladm36desc"><?php echo $lang['wihladm36']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input class="switch-animate" type="checkbox" data-size="mini" id="reset_stop_after" name="reset_stop_after" value="0">
+												<input class="switch-animate form-check-input" type="checkbox" id="reset_stop_after" name="reset_stop_after" value="0">
 											</div>
 										</div>
 									</div>
@@ -284,14 +289,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wihladm0']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wihladm0desc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -300,14 +305,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wihladm31']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wihladm31desc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -316,14 +321,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wihladm32']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wihladm32desc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -332,14 +337,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wihladm33']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wihladm33desc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -348,14 +353,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wihladm34']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wihladm34desc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -364,24 +369,18 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wihladm36']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wihladm36desc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
 	</div>
-	<script>
-	$("[id='reset_group_withdraw']").bootstrapSwitch();
-	$("[id='reset_webspace_cache']").bootstrapSwitch();
-	$("[id='reset_usage_graph']").bootstrapSwitch();
-	$("[id='reset_stop_after']").bootstrapSwitch();
-	</script>
 	</body>
 	</html>
 <?PHP

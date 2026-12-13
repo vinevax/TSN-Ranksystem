@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -60,10 +65,10 @@ try {
 	<?PHP if(isset($err_msg)) error_handling($err_msg, $err_lvl); ?>
 				<div class="container-fluid">
 					
-					<form class="form-horizontal" data-toggle="validator" name="update" method="POST" id="new">
+					<form data-toggle="validator" name="update" method="POST" id="new">
 						<div class="row">
 							<div class="col-lg-12">
-								<h1 class="page-header">
+								<h1 class="pb-2 mb-4 border-bottom">
 									<span><?php echo $lang['api'],' ',$lang['wihlset']; ?></span>
 								</h1>
 							</div>
@@ -71,12 +76,12 @@ try {
 						<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="row">
 							<div class="col-md-12">
-								<div class="form-group">
-									<label class="col-sm-12 pointer" data-toggle="modal" data-target="#wiapidesc"><?php echo $lang['wihladm0']; ?><i class="help-hover fas fa-question-circle"></i></label>
-									<div class="panel-body">
+								<div class="row mb-3">
+									<label class="col-sm-12 pointer" data-bs-toggle="modal" data-bs-target="#wiapidesc"><?php echo $lang['wihladm0']; ?><i class="help-hover fas fa-question-circle"></i></label>
+									<div class="card-body">
 										<div class="row">&nbsp;</div>
 										<div class="row">&nbsp;</div>
-										<div class="form-group">
+										<div class="row mb-3">
 											<div class="col-sm-4">
 												<b><?php echo $lang['apikey'] ?></b>
 											</div>
@@ -91,15 +96,15 @@ try {
 											</div>
 											<div class="col-sm-1"></div>
 										</div>
-										<div class="form-group hidden" name="template">
+										<div class="row mb-3 d-none" name="template">
 											<div class="col-sm-4">
 												<input type="text" data-pattern="^[a-zA-Z0-9]{1,64}$" data-error="No special characters allowed and maximum 64 characters!" maxlength="64" class="form-control" name="tempapikey[]" value="<?PHP $apikey= bin2hex(openssl_random_pseudo_bytes(32)); echo $apikey; ?>">
 												<div class="help-block with-errors"></div>
 											</div>
 											<div class="col-sm-1">
-												<span class="d-inline-block" data-toggle="tooltip" title="Permission: Allow to start/stop Ranksystem Bot via API (ON = Allow ; OFF = Deny)"><input class="switch-animate" type="checkbox" data-size="mini" name="temp_perm_bot[]" value=""></span>
+												<span class="d-inline-block" data-bs-toggle="tooltip" title="Permission: Allow to start/stop Ranksystem Bot via API (ON = Allow ; OFF = Deny)"><input class="switch-animate form-check-input" type="checkbox" name="temp_perm_bot[]" value=""></span>
 											</div>
-											<div class="col-sm-1 text-left"></div>
+											<div class="col-sm-1 text-start"></div>
 											<div class="col-sm-5">
 												<input type="text" data-pattern="^[^,=>]{1,128}$" data-error="No comma, equal sign or greater-than sign allowed and maximum 128 characters!" maxlength="128" class="form-control" name="tempdesc[]" value="" placeholder="set a description..">
 												<div class="help-block with-errors"></div>
@@ -112,19 +117,19 @@ try {
 									if(isset($cfg['stats_api_keys']) && $cfg['stats_api_keys'] != '') {
 										foreach($cfg['stats_api_keys'] as $apikey) {
 										?>
-										<div class="form-group" name="apidef">
+										<div class="row mb-3" name="apidef">
 											<div class="col-sm-4">
 												<input type="text" data-pattern="^[a-zA-Z0-9]{1,64}$" data-error="No special characters allowed and maximum 64 characters!" maxlength="64" class="form-control" name="apikey[]" value="<?PHP echo $apikey['key']; ?>">
 												<div class="help-block with-errors"></div>
 											</div>
 											<div class="col-sm-1">
 												<?PHP if ($apikey['perm_bot'] == 1) {
-													echo '<span class="d-inline-block" data-toggle="tooltip" title="'.$lang['apiperm001'].' - '.$lang['apipermdesc'].'"><input class="switch-animate" type="checkbox" checked data-size="mini" name="perm_bot[]" value="',$rowid,'"></span>';
+													echo '<span class="d-inline-block" data-bs-toggle="tooltip" title="'.$lang['apiperm001'].' - '.$lang['apipermdesc'].'"><input class="switch-animate form-check-input" type="checkbox" checked name="perm_bot[]" value="',$rowid,'"></span>';
 												} else {
-													echo '<span class="d-inline-block" data-toggle="tooltip" title="'.$lang['apiperm001'].' - '.$lang['apipermdesc'].'"><input class="switch-animate" type="checkbox" data-size="mini" name="perm_bot[]" value="',$rowid,'"></span>';
+													echo '<span class="d-inline-block" data-bs-toggle="tooltip" title="'.$lang['apiperm001'].' - '.$lang['apipermdesc'].'"><input class="switch-animate form-check-input" type="checkbox" name="perm_bot[]" value="',$rowid,'"></span>';
 												} ?>
 											</div>
-											<div class="col-sm-1 text-left">
+											<div class="col-sm-1 text-start">
 												<span class="item-margin"><i class="fas fa-link" onclick="openurl('../api/?apikey=<?PHP echo $apikey['key']; ?>')" style="margin-top:10px;cursor:pointer;" title="open URL"></i></span>
 												<span class="item-margin"><i class="fas fa-copy" onclick="copyurl('<?PHP echo $_SERVER['SERVER_NAME'],substr(dirname($_SERVER['SCRIPT_NAME']),0,-12),'api/?apikey=',$apikey['key']; ?>')" style="margin-top:10px;cursor:pointer;" title="copy URL to clipboard"></i></span>
 											</div>
@@ -140,7 +145,7 @@ try {
 										}
 									}
 									?>
-										<div class="form-group" id="addapikey">
+										<div class="row mb-3" id="addapikey">
 											<?PHP
 											if(!isset($cfg['stats_api_keys'])) {
 												echo '<div class="col-sm-11"><div id="noentry"><i>',$lang['wiboostempty'],'</i></div></div>';
@@ -148,7 +153,7 @@ try {
 												echo '<div class="col-sm-11"></div>';
 											}?>
 											<div class="col-sm-1 text-center">
-												<span class="d-inline-block" data-toggle="tooltip" title="Add new line">
+												<span class="d-inline-block" data-bs-toggle="tooltip" title="Add new line">
 													<button class="btn btn-primary" onclick="addapikey()" style="margin-top: 5px;" type="button"><i class="fas fa-plus"></i></button>
 												</span>
 											</div>
@@ -174,7 +179,7 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['api']; ?></h4>
 		  </div>
 		  <div class="modal-body">
@@ -183,7 +188,7 @@ try {
 			echo sprintf($lang['wiapidesc'], $host); ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -205,15 +210,16 @@ try {
 		var $clone = $("div[name='template']").last().clone();
 		var $lastvalue = $("div[name='apidef'] input[name='perm_bot[]']").last().val();
 		$lastvalue++;
-		$clone.removeClass("hidden");
+		$clone.removeClass("d-none");
 		$clone.attr('name','apidef');
 		$clone.insertBefore("#addapikey");
+		if (window.tsnInitSwitches) { window.tsnInitSwitches($clone[0]); }
+		if (window.tsnInitTooltips) { window.tsnInitTooltips($clone[0]); }
 		$("input[name='tempapikey[]']").last().attr('name', 'apikey[]');
 		$("input[name='tempdesc[]']").last().attr('name', 'desc[]');
 		$("input[name='temp_perm_bot[]']").last().attr('name', 'perm_bot[]');
 		$("div[name='apidef'] input[name='perm_bot[]']").last().attr('value',$lastvalue);
-		$("div[name='apidef'] input[name='perm_bot[]']").last().bootstrapSwitch();
-		$('.delete').removeClass("hidden");
+		$('.delete').removeClass("d-none");
 		if (document.contains(document.getElementById("noentry"))) {
 			document.getElementById("noentry").remove();
 		}
@@ -259,9 +265,8 @@ try {
 	function copyurl(url) {
 	  navigator.clipboard.writeText(url).then(function() { });
 	}
-	$("[name='perm_bot[]']").bootstrapSwitch();
 	$(function () {
-		$('[data-toggle="tooltip"]').tooltip()
+		window.tsnInitTooltips(document);
 	})
 	</script>
 	</body>

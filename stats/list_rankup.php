@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -98,7 +103,7 @@ try {
 					}
 					?>
 						<table class="table table-striped" id="list-rankup">
-							<thead data-spy="affix" data-offset-top="100">
+							<thead class="sticky-top stats-sticky-header">
 								<tr>
 					<?PHP
 					$arr_sort_options = sort_options($lang);

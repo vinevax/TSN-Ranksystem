@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -84,9 +89,9 @@ try {
 				<div class="container-fluid">
 					<div class="row">
 						<div class="col-lg-12">
-							<h1 class="page-header">
+							<h1 class="pb-2 mb-4 border-bottom">
 								<?PHP echo $lang['stmy0001']; ?>
-								<a href="#infoModal" data-toggle="modal" class="btn btn-primary">
+								<a href="#infoModal" data-bs-toggle="modal" class="btn btn-primary">
 									<span class="fas fa-info-circle" aria-hidden="true"></span>
 								</a>
 							</h1>
@@ -94,19 +99,19 @@ try {
 					</div>
 					<div class="row">
 						<div class="col-lg-6 col-md-6">
-							<div class="panel panel-primary">
-								<div class="panel-heading">
+							<div class="card card-primary">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-9 text-left">
+										<div class="col-9 text-start">
 											<div class="huge"><?PHP echo $_SESSION[$rspathhex.'tsname'] ?></div>
 											<div><?PHP if ($dbdata_fetched['except'] == 0 || $dbdata_fetched['except'] == 1) {
 												echo $lang['stmy0002'],' #',$dbdata_fetched['rank'];
 											} ?></div>
 										</div>
-										<div class="col-xs-3">
+										<div class="col-3">
 											<?PHP
 												if(isset($_SESSION[$rspathhex.'tsavatar']) && $_SESSION[$rspathhex.'tsavatar'] != "none") {
-													echo '<img src="../avatars/'.$_SESSION[$rspathhex.'tsavatar'].'" class="img-rounded pull-right" alt="avatar" height="70">';
+													echo '<img src="../avatars/'.$_SESSION[$rspathhex.'tsavatar'].'" class="rounded float-end" alt="avatar" height="70">';
 												} else {
 													echo '<span class="fa fa-user fa-5x"></span>';
 												}
@@ -114,8 +119,8 @@ try {
 										</div>
 									</div>
 								</div>
-								<div class="panel-footer">
-									<div class="pull-left">
+								<div class="card-footer">
+									<div class="float-start">
 										<p><strong><?PHP echo $lang['stmy0003']; ?></strong></p>
 										<p><strong><?PHP echo $lang['stmy0004']; ?></strong></p>
 										<p><strong><?PHP echo $lang['stmy0005']; ?></strong></p>
@@ -124,31 +129,31 @@ try {
 										<p><strong><?PHP echo $lang['stmy0031']; ?></strong></p>
 										<p><strong><?PHP echo $lang['stmy0010']; ?></strong></p>
 									</div>
-									<div class="pull-right">
-										<p class="text-right"><?PHP echo $dbdata_fetched['cldbid']; ?></p>
-										<p class="text-right"><?PHP echo $dbdata_fetched['uuid']; ?></p>
-										<p class="text-right"><?PHP echo $_SESSION[$rspathhex.'tsconnections']; ?></p>
-										<p class="text-right"><?PHP echo $_SESSION[$rspathhex.'tscreated']; ?></p>
-										<p class="text-right" title=<?PHP echo '"',$dbdata_fetched['count'],' sec.">',$count_total; ?></p>
-										<p class="text-right" title=<?PHP echo '"',($dbdata_fetched['count'] - $dbdata_fetched['idle']),' sec.">',$active_count; ?></p>
-										<p class="text-right"><?PHP echo $achievements_done .' / 8'; ?></p>
+									<div class="float-end">
+										<p class="text-end"><?PHP echo $dbdata_fetched['cldbid']; ?></p>
+										<p class="text-end"><?PHP echo $dbdata_fetched['uuid']; ?></p>
+										<p class="text-end"><?PHP echo $_SESSION[$rspathhex.'tsconnections']; ?></p>
+										<p class="text-end"><?PHP echo $_SESSION[$rspathhex.'tscreated']; ?></p>
+										<p class="text-end" title=<?PHP echo '"',$dbdata_fetched['count'],' sec.">',$count_total; ?></p>
+										<p class="text-end" title=<?PHP echo '"',($dbdata_fetched['count'] - $dbdata_fetched['idle']),' sec.">',$active_count; ?></p>
+										<p class="text-end"><?PHP echo $achievements_done .' / 8'; ?></p>
 									</div>
 									<div class="clearfix"></div>
 								</div>
-								<div class="panel-footer">
-									<div class="pull-left">
+								<div class="card-footer">
+									<div class="float-start">
 										<p><strong><?PHP echo $lang['stmy0032']; ?></strong></p>
 										<p><strong><?PHP echo sprintf($lang['stmy0008'], '7'); ?></strong></p>
 										<p><strong><?PHP echo sprintf($lang['stmy0009'], '7'); ?></strong></p>
 										<p><strong><?PHP echo sprintf($lang['stmy0008'], '30'); ?></strong></p>
 										<p><strong><?PHP echo sprintf($lang['stmy0009'], '30'); ?></strong></p>
 									</div>
-									<div class="pull-right">
-										<p class="text-right"><?PHP echo date('Y-m-d H:i:s',$stats_user['last_calculated']); ?></p>
-										<p class="text-right"><?PHP echo $count_week; ?></p>
-										<p class="text-right"><?PHP echo $active_week; ?></p>
-										<p class="text-right"><?PHP echo $count_month; ?></p>
-										<p class="text-right"><?PHP echo $active_month; ?></p>
+									<div class="float-end">
+										<p class="text-end"><?PHP echo date('Y-m-d H:i:s',$stats_user['last_calculated']); ?></p>
+										<p class="text-end"><?PHP echo $count_week; ?></p>
+										<p class="text-end"><?PHP echo $active_week; ?></p>
+										<p class="text-end"><?PHP echo $count_month; ?></p>
+										<p class="text-end"><?PHP echo $active_month; ?></p>
 									</div>
 									<div class="clearfix"></div>
 								</div>
@@ -158,7 +163,7 @@ try {
 						<div class="col-lg-6">
 							<h3><?PHP echo $lang['stmy0030']; ?></h3>
 							<div class="progress">
-								<div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="<?PHP echo $percentage_rankup; ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em; width: <?PHP echo $percentage_rankup; ?>%;">
+								<div class="progress-bar bg-primary progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="<?PHP echo $percentage_rankup; ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em; width: <?PHP echo $percentage_rankup; ?>%;">
 									<?PHP echo $percentage_rankup," %"; ?>
 								</div>
 							</div>
@@ -167,10 +172,10 @@ try {
 						<div class="col-lg-6">
 							<h3><?PHP echo $lang['stmy0011']; ?></h3>
 							<?PHP if($count_hours >= $cfg['stats_time_legend']) { ?>
-							<div class="panel panel-green">
-								<div class="panel-heading">
+							<div class="card card-green">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-12 text-right">
+										<div class="col-12 text-end">
 											<div class="huge">
 												<small><?PHP echo $lang['stmy0012']; ?></small>
 											</div>
@@ -180,15 +185,15 @@ try {
 								</div>
 							</div>
 							<div class="progress">
-								<div class="progress-bar progress-bar-success progress-bar-striped active" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
+								<div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
 									<?PHP echo $lang['stmy0014']; ?>
 								</div>
 							</div>
 							<?PHP } elseif($count_hours >= $cfg['stats_time_gold']) { ?>
-							<div class="panel panel-green">
-								<div class="panel-heading">
+							<div class="card card-green">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-12 text-right">
+										<div class="col-12 text-end">
 											<div class="huge">
 												<small><?PHP echo $lang['stmy0015']; ?></small>
 											</div>
@@ -198,15 +203,15 @@ try {
 								</div>
 							</div>
 							<div class="progress">
-								<div class="progress-bar progress-bar-success progress-bar-striped active" role="progressbar" aria-valuenow="<?PHP echo  get_percentage($cfg['stats_time_legend'], $count_hours); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width: <?PHP echo get_percentage($cfg['stats_time_legend'], $count_hours); ?>%;">
+								<div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="<?PHP echo  get_percentage($cfg['stats_time_legend'], $count_hours); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width: <?PHP echo get_percentage($cfg['stats_time_legend'], $count_hours); ?>%;">
 									<?PHP echo get_percentage($cfg['stats_time_legend'], $count_hours), $lang['stmy0016']; ?>
 								</div>
 							</div>
 							<?PHP } elseif($count_hours >= $cfg['stats_time_silver']) { ?>
-							<div class="panel panel-green">
-								<div class="panel-heading">
+							<div class="card card-green">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-12 text-right">
+										<div class="col-12 text-end">
 											<div class="huge">
 												<small><?PHP echo $lang['stmy0017']; ?></small>
 											</div>
@@ -216,15 +221,15 @@ try {
 								</div>
 							</div>
 							<div class="progress">
-								<div class="progress-bar progress-bar-success progress-bar-striped active" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_time_gold'], $count_hours); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width: <?PHP echo get_percentage($cfg['stats_time_gold'], $count_hours); ?>%;">
+								<div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_time_gold'], $count_hours); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width: <?PHP echo get_percentage($cfg['stats_time_gold'], $count_hours); ?>%;">
 									<?PHP echo get_percentage($cfg['stats_time_gold'], $count_hours), $lang['stmy0018']; ?>
 								</div>
 							</div>
 							<?PHP } elseif($count_hours >= $cfg['stats_time_bronze']) { ?>
-							<div class="panel panel-green">
-								<div class="panel-heading">
+							<div class="card card-green">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-12 text-right">
+										<div class="col-12 text-end">
 											<div class="huge">
 												<small><?PHP echo $lang['stmy0019']; ?></small>
 											</div>
@@ -234,15 +239,15 @@ try {
 								</div>
 							</div>
 							<div class="progress">
-								<div class="progress-bar progress-bar-success progress-bar-striped active" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_time_silver'], $count_hours); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width: <?PHP echo get_percentage($cfg['stats_time_silver'], $count_hours); ?>%;">
+								<div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_time_silver'], $count_hours); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width: <?PHP echo get_percentage($cfg['stats_time_silver'], $count_hours); ?>%;">
 									<?PHP echo get_percentage($cfg['stats_time_silver'], $count_hours), $lang['stmy0020']; ?>
 								</div>
 							</div>
 							<?PHP } else { ?>
-							<div class="panel panel-green">
-								<div class="panel-heading">
+							<div class="card card-green">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-12 text-right">
+										<div class="col-12 text-end">
 											<div class="huge">
 												<small><?PHP echo $lang['stmy0021']; ?></small>
 											</div>
@@ -252,7 +257,7 @@ try {
 								</div>
 							</div>
 							<div class="progress">
-								<div class="progress-bar progress-bar-success progress-bar-striped active" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_time_bronze'], $count_hours); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width: <?PHP echo get_percentage($cfg['stats_time_bronze'], $count_hours); ?>%;">
+								<div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_time_bronze'], $count_hours); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width: <?PHP echo get_percentage($cfg['stats_time_bronze'], $count_hours); ?>%;">
 									<?PHP echo get_percentage($cfg['stats_time_bronze'], $count_hours), $lang['stmy0022']; ?>
 								</div>
 							</div>
@@ -261,10 +266,10 @@ try {
 						<div class="col-lg-6">
 							<h3><?PHP echo $lang['stmy0023']; ?></h3>
 							<?PHP if($_SESSION[$rspathhex.'tsconnections'] >= $cfg['stats_connects_legend']) { ?>
-							<div class="panel panel-yellow">
-								<div class="panel-heading">
+							<div class="card card-yellow">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-12 text-right">
+										<div class="col-12 text-end">
 											<div class="huge"><small><?PHP echo $lang['stmy0024']; ?></small>
 											</div>
 											<div><?PHP echo sprintf($lang['stmy0025'], $_SESSION[$rspathhex.'tsconnections']); ?></div>
@@ -273,15 +278,15 @@ try {
 								</div>
 							</div>
 							<div class="progress">
-								<div class="progress-bar progress-bar-warning progress-bar-striped active" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width:100%;">
+								<div class="progress-bar bg-warning progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width:100%;">
 									<?PHP echo $lang['stmy0014']; ?>
 								</div>
 							</div>
 							<?PHP } elseif($_SESSION[$rspathhex.'tsconnections'] >= $cfg['stats_connects_gold']) { ?>
-							<div class="panel panel-yellow">
-								<div class="panel-heading">
+							<div class="card card-yellow">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-12 text-right">
+										<div class="col-12 text-end">
 											<div class="huge"><small><?PHP echo $lang['stmy0026']; ?></small>
 											</div>
 											<div><?PHP echo sprintf($lang['stmy0025'], $_SESSION[$rspathhex.'tsconnections']); ?></div>
@@ -290,15 +295,15 @@ try {
 								</div>
 							</div>
 							<div class="progress">
-								<div class="progress-bar progress-bar-warning progress-bar-striped active" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_connects_legend'], $_SESSION[$rspathhex.'tsconnections']); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width:<?PHP echo get_percentage($cfg['stats_connects_legend'], $_SESSION[$rspathhex.'tsconnections']); ?>%;">
+								<div class="progress-bar bg-warning progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_connects_legend'], $_SESSION[$rspathhex.'tsconnections']); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width:<?PHP echo get_percentage($cfg['stats_connects_legend'], $_SESSION[$rspathhex.'tsconnections']); ?>%;">
 									<?PHP echo get_percentage($cfg['stats_connects_legend'], $_SESSION[$rspathhex.'tsconnections']),$lang['stmy0016']; ?>
 								</div>
 							</div>
 							<?PHP } elseif($_SESSION[$rspathhex.'tsconnections'] >= $cfg['stats_connects_silver']) { ?>
-							<div class="panel panel-yellow">
-								<div class="panel-heading">
+							<div class="card card-yellow">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-12 text-right">
+										<div class="col-12 text-end">
 											<div class="huge"><small><?PHP echo $lang['stmy0027']; ?></small>
 											</div>
 											<div><?PHP echo sprintf($lang['stmy0025'], $_SESSION[$rspathhex.'tsconnections']); ?></div>
@@ -307,15 +312,15 @@ try {
 								</div>
 							</div>
 							<div class="progress">
-								<div class="progress-bar progress-bar-warning progress-bar-striped active" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_connects_gold'], $_SESSION[$rspathhex.'tsconnections']); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width:<?PHP echo get_percentage($cfg['stats_connects_gold'], $_SESSION[$rspathhex.'tsconnections']); ?>%;">
+								<div class="progress-bar bg-warning progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_connects_gold'], $_SESSION[$rspathhex.'tsconnections']); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width:<?PHP echo get_percentage($cfg['stats_connects_gold'], $_SESSION[$rspathhex.'tsconnections']); ?>%;">
 									<?PHP echo get_percentage($cfg['stats_connects_gold'], $_SESSION[$rspathhex.'tsconnections']),$lang['stmy0018']; ?>
 								</div>
 							</div>
 							<?PHP } elseif($_SESSION[$rspathhex.'tsconnections'] >= $cfg['stats_connects_bronze']) { ?>				
-							<div class="panel panel-yellow">
-								<div class="panel-heading">
+							<div class="card card-yellow">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-12 text-right">
+										<div class="col-12 text-end">
 											<div class="huge"><small><?PHP echo $lang['stmy0028']; ?></small>
 											</div>
 											<div><?PHP echo sprintf($lang['stmy0025'], $_SESSION[$rspathhex.'tsconnections']); ?></div>
@@ -324,15 +329,15 @@ try {
 								</div>
 							</div>
 							<div class="progress">
-								<div class="progress-bar progress-bar-warning progress-bar-striped active" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_connects_silver'], $_SESSION[$rspathhex.'tsconnections']); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width:<?PHP echo get_percentage($cfg['stats_connects_silver'], $_SESSION[$rspathhex.'tsconnections']); ?>%;">
+								<div class="progress-bar bg-warning progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="<?PHP echo get_percentage($cfg['stats_connects_silver'], $_SESSION[$rspathhex.'tsconnections']); ?>" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width:<?PHP echo get_percentage($cfg['stats_connects_silver'], $_SESSION[$rspathhex.'tsconnections']); ?>%;">
 									<?PHP echo get_percentage($cfg['stats_connects_silver'], $_SESSION[$rspathhex.'tsconnections']),$lang['stmy0020']; ?>
 								</div>
 							</div>
 							<?PHP } else { ?>
-							<div class="panel panel-yellow">
-								<div class="panel-heading">
+							<div class="card card-yellow">
+								<div class="card-header">
 									<div class="row">
-										<div class="col-xs-12 text-right">
+										<div class="col-12 text-end">
 											<div class="huge"><small><?PHP echo $lang['stmy0029']; ?></small>
 											</div>
 											<div><?PHP echo sprintf($lang['stmy0025'], $_SESSION[$rspathhex.'tsconnections']); ?></div>
@@ -341,7 +346,7 @@ try {
 								</div>
 							</div>
 							<div class="progress">
-								<div class="progress-bar progress-bar-warning progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width:<?PHP echo get_percentage($cfg['stats_connects_bronze'], $_SESSION[$rspathhex.'tsconnections']); ?>%;">
+								<div class="progress-bar bg-warning progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="min-width: 15em; width:<?PHP echo get_percentage($cfg['stats_connects_bronze'], $_SESSION[$rspathhex.'tsconnections']); ?>%;">
 									<?PHP echo get_percentage($cfg['stats_connects_bronze'], $_SESSION[$rspathhex.'tsconnections']),$lang['stmy0022']; ?>
 								</div>
 							</div>

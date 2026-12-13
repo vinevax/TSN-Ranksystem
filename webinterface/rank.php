@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -140,13 +145,13 @@ try {
 	<?PHP if(isset($err_msg)) error_handling($err_msg, $err_lvl); ?>
 				<div class="container-fluid">
 					
-					<form class="form-horizontal" data-toggle="validator" name="update" method="POST" id="new">
+					<form data-toggle="validator" name="update" method="POST" id="new">
 						<div class="row">
 							<div class="col-lg-12">
-								<h1 class="page-header">
+								<h1 class="pb-2 mb-4 border-bottom">
 									<span><?php echo $lang['stmy0002'],' ',$lang['wihlset']; ?></span>
-									<div class="btn pull-right expertelement">
-										<input id="switchexpert1" class="switch-animate" type="checkbox" data-size="mini" value="switchexpert1" data-label-width="100" data-label-text="<?php echo $lang['wigrpimp'] ?>" data-off-text="OFF">
+									<div class="btn float-end expertelement">
+										<input id="switchexpert1" class="switch-animate form-check-input" type="checkbox" value="switchexpert1" data-label-text="<?php echo $lang['wigrpimp'] ?>">
 									</div>
 								</h1>
 							</div>
@@ -154,12 +159,12 @@ try {
 						<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="row">
 							<div class="col-md-12">
-								<div class="form-group">
-									<label class="col-sm-12 pointer" data-toggle="modal" data-target="#wihladm0desc"><?php echo $lang['wihladm0']; ?><i class="help-hover fas fa-question-circle"></i></label>
-									<div class="panel-body">
+								<div class="row mb-3">
+									<label class="col-sm-12 pointer" data-bs-toggle="modal" data-bs-target="#wihladm0desc"><?php echo $lang['wihladm0']; ?><i class="help-hover fas fa-question-circle"></i></label>
+									<div class="card-body">
 										<div class="row">&nbsp;</div>
 										<div class="row">&nbsp;</div>
-										<div class="form-group">
+										<div class="row mb-3">
 											<div class="col-sm-4">
 												<b><?php echo $lang['wigrpt1'],' (',$lang['wigrptk'],')'; ?></b>
 											</div>
@@ -175,12 +180,12 @@ try {
 									$rowid = 0;
 									foreach($cfg['rankup_definition'] as $rank) {
 									?>
-										<div class="form-group" name="rankupgroup">
+										<div class="row mb-3" name="rankupgroup">
 											<div class="col-sm-4">
-												<input type="text" class="form-control rankuptime" name="rankuptime[]" value="<?PHP echo $rank['time']; ?>">
+												<input type="number" class="form-control rankuptime" name="rankuptime[]" value="<?PHP echo $rank['time']; ?>" min="0" max="999999999">
 											</div>
 											<div class="col-sm-5">
-												<select class="selectpicker show-tick form-control" data-live-search="true" name="rankupgroup[]">
+												<select class="form-select" name="rankupgroup[]">
 												<?PHP
 												foreach ($groupslist as $groupID => $groupParam) {
 													if ($groupID == $rank['group']) $selected=" selected"; else $selected="";
@@ -189,7 +194,7 @@ try {
 													if ($groupParam['type'] == 0) $grouptype=" [TEMPLATE GROUP]"; else $grouptype="";
 													if ($groupParam['type'] == 2) $grouptype=" [QUERY GROUP]";
 													if ($groupID != 0) {
-														echo '<option data-content="<img src=\'../tsicons/',$iconid,$groupParam['ext'],'\' width=\'16\' height=\'16\'><span class=\'item-margin\'>',$groupParam['sgidname'],'</span><span class=\'text-muted small item-margin\'>SGID:&nbsp;',$groupID,$grouptype,'</span>" value="',$groupID,'"',$selected,$disabled,'></option>';
+														echo '<option value="',$groupID,'"',$selected,$disabled,'>',$groupParam['sgidname'],' (SGID: ',$groupID,')',$grouptype,'</option>';
 													}
 												}
 												?>
@@ -197,9 +202,9 @@ try {
 											</div>
 											<div class="col-sm-2">
 												<?PHP if ($rank['keep'] == 1) {
-													echo '<input class="switch-animate" type="checkbox" checked data-size="mini" name="rankupkeep[]" value="',$rowid,'">';
+													echo '<input class="switch-animate form-check-input" type="checkbox" checked name="rankupkeep[]" value="',$rowid,'">';
 												} else {
-													echo '<input class="switch-animate" type="checkbox" data-size="mini" name="rankupkeep[]" value="',$rowid,'">';
+													echo '<input class="switch-animate form-check-input" type="checkbox" name="rankupkeep[]" value="',$rowid,'">';
 												} ?>
 											</div>
 											<div class="col-sm-1 text-center delete" name="delete"><i class="fas fa-trash" style="margin-top:10px;cursor:pointer;" title="delete line"></i></div>
@@ -208,7 +213,7 @@ try {
 										$rowid++;
 									} 
 										?>
-										<div class="form-group" id="addrankupgroup">
+										<div class="row mb-3" id="addrankupgroup">
 											<div class="col-sm-9"></div>
 											<div class="col-sm-1 text-center">
 												<span class="d-inline-block" ata-toggle="tooltip" title="Add new line">
@@ -230,13 +235,13 @@ try {
 						<div class="row">&nbsp;</div>
 					</form>
 					
-					<form class="form-horizontal hidden" data-toggle="validator" name="update_old" method="POST" id="old">
+					<form class="d-none" data-toggle="validator" name="update_old" method="POST" id="old">
 						<div class="row">
 							<div class="col-lg-12">
-								<h1 class="page-header">
+								<h1 class="pb-2 mb-4 border-bottom">
 									<span><?php echo $lang['stmy0002'],' ',$lang['wihlset']; ?></span>
-									<div class="btn pull-right">
-										<input id="switchexpert2" class="switch-animate" type="checkbox" checked data-size="mini" value="switchexpert2" data-label-width="100" data-label-text="<?php echo $lang['wigrpimp'] ?>" data-on-text="ON">
+									<div class="btn float-end">
+										<input id="switchexpert2" class="switch-animate form-check-input" type="checkbox" checked value="switchexpert2" data-label-text="<?php echo $lang['wigrpimp'] ?>">
 									</div>
 								</h1>
 							</div>
@@ -245,14 +250,14 @@ try {
 						<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="row">
 							<div class="col-md-12">
-								<div class="form-group">
-									<label class="col-sm-12" data-toggle="modal" data-target="#wihladm1desc"><?php echo $lang['wihladm0']; ?><i class="help-hover fas fa-question-circle"></i></label>
-									<div class="panel-body">
+								<div class="row mb-3">
+									<label class="col-sm-12" data-bs-toggle="modal" data-bs-target="#wihladm1desc"><?php echo $lang['wihladm0']; ?><i class="help-hover fas fa-question-circle"></i></label>
+									<div class="card-body">
 									<div class="row">&nbsp;</div>
 								</div>
 									
-								<div class="form-group required-field-block">
-									<label class="col-sm-2 control-label"><?php echo $lang['wigrptime']; ?></label>
+								<div class="row mb-3 required-field-block">
+									<label class="col-sm-2 col-form-label"><?php echo $lang['wigrptime']; ?></label>
 									<div class="col-sm-10">
 										<textarea class="form-control required" data-pattern="^([0-9]{1,9}=>[0-9]{1,9}=>[0-1]{1},)*[0-9]{1,9}=>[0-9]{1,9}=>[0-1]{1}$" data-error="Wrong definition, please look at description for more details. No comma at ending!" rows="15" name="rankup_definition" maxlength="21588" required><?php $implode_definition = ''; foreach ($cfg['rankup_definition'] as $rank) { $implode_definition .= $rank['time']."=>".$rank['group']."=>".$rank['keep'].","; } $implode_definition = substr($implode_definition, 0, -1); echo $implode_definition; ?></textarea>
 										<div class="help-block with-errors"></div>
@@ -276,14 +281,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wigrptime']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wigrptime2desc'],$lang['wigrptime3desc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -292,14 +297,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wigrptime']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wigrptimedesc'],$lang['wigrptime3desc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -318,24 +323,13 @@ try {
 		}
 	});
 
-	$(".rankuptime").TouchSpin({
-		min: 0,
-		max: 999999999,
-		verticalbuttons: true,
-		prefix: 'Sec.:'
-	});
+	
 	function addrankupgroup() {
-		$("[name='rankupkeep[]']").last().bootstrapSwitch('destroy', true);
 		var $clone = $("div[name='rankupgroup']").last().clone();
-		$("[name='rankupkeep[]']").last().bootstrapSwitch();
 		$clone.insertBefore("#addrankupgroup");
-		$("[name='rankupkeep[]']").last().bootstrapSwitch();
-		$clone.find('.bootstrap-select').replaceWith(function() { return $('select', this); });
-		$clone.find('select').selectpicker('val', '');
-		$clone.find('.bootstrap-touchspin').replaceWith(function() { return $('input', this); });;
-		$("input[name='rankuptime[]']").last().TouchSpin({min: 0,max: 999999999,verticalbuttons: true,prefix: 'Sec.:'});
-		$("input[name='rankuptime[]']").last().trigger("touchspin.uponce");
-		$('.delete').removeClass("hidden");
+		if (window.tsnInitSwitches) { window.tsnInitSwitches($clone[0]); }
+		$clone.find('select').val('');
+		$('.delete').removeClass("d-none");
 	};
 	$(document).on("click", ".delete", function(){
 		var $number = $('.delete').length;
@@ -343,7 +337,7 @@ try {
 			alert('Do not remove the last line! A definition without entries isn\'t valid!');
 		} else if($number == 2) {
 			$(this).parent().remove();
-			$('.delete').addClass("hidden");
+			$('.delete').addClass("d-none");
 		} else {
 			$(this).parent().remove();
 		}
@@ -354,18 +348,16 @@ try {
 			$('.delete').remove();
 		}
 	});
-	$('#switchexpert1').on('switchChange.bootstrapSwitch', function() {
-		document.getElementById("new").classList.add("hidden");
-		document.getElementById("old").classList.remove("hidden");
-		$('#switchexpert2').bootstrapSwitch('state', true, false);
+	$('#switchexpert1').on('change', function() {
+		document.getElementById("new").classList.add("d-none");
+		document.getElementById("old").classList.remove("d-none");
+		$('#switchexpert2').prop('checked', true).trigger('change');
 	});
-	$('#switchexpert2').on('switchChange.bootstrapSwitch', function() {
-		document.getElementById("new").classList.remove("hidden");
-		document.getElementById("old").classList.add("hidden");
-		$('#switchexpert1').bootstrapSwitch('state', false, false);
+	$('#switchexpert2').on('change', function() {
+		document.getElementById("new").classList.remove("d-none");
+		document.getElementById("old").classList.add("d-none");
+		$('#switchexpert1').prop('checked', false).trigger('change');
 	});
-	$("[name='rankupkeep[]']").bootstrapSwitch();
-	$("[id='switchexpert1']").bootstrapSwitch();
 	</script>
 	</body>
 	</html>

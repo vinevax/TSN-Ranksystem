@@ -4,7 +4,8 @@
  * Created 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem)
  * as part of the Bootstrap 3.4.1 to 5.3.3 frontend migration. Replaces
  * Bootstrap-Switch, Bootstrap-Select, TouchSpin and the Bootstrap 3
- * data-api. Kept dependency-free apart from Bootstrap itself.
+ * data-api. Kept dependency-free apart from Bootstrap itself. Also reveals
+ * the update availability badge and dashboard alert.
  *
  * This file is part of the VineVax fork of TSN-Ranksystem and is licensed
  * under the GNU General Public License, version 3. See LICENSE.
@@ -89,10 +90,84 @@
 		});
 	}
 
+	var versionCheckStarted = false;
+
+	function initVersionCheck() {
+		var badge = document.getElementById('version-update');
+		var alertBox = document.getElementById('version-update-alert');
+		if ((!badge && !alertBox) || typeof window.fetch !== 'function' || versionCheckStarted) {
+			return;
+		}
+		versionCheckStarted = true;
+
+		fetch('version_check.php', {
+			credentials: 'same-origin',
+			headers: { Accept: 'application/json' }
+		})
+			.then(function (response) {
+				if (!response.ok) {
+					throw new Error('HTTP ' + response.status);
+				}
+				return response.json();
+			})
+			.then(function (data) {
+				if (!data || data.update_available !== true || !data.latest) {
+					return;
+				}
+
+				if (badge) {
+					var link = document.getElementById('version-update-link');
+					var number = document.getElementById('version-update-number');
+					if (number) {
+						number.textContent = 'v' + data.latest;
+					}
+					if (link && data.url) {
+						link.href = data.url;
+					}
+					badge.classList.remove('d-none');
+				}
+
+				if (alertBox) {
+					var dismissed = false;
+					try {
+						dismissed = window.localStorage.getItem('tsnUpdateDismissed') === data.latest;
+					} catch (error) {
+						dismissed = false;
+					}
+					if (!dismissed) {
+						var latest = document.getElementById('version-update-latest');
+						var current = document.getElementById('version-update-current');
+						var alertLink = document.getElementById('version-update-alert-link');
+						if (latest) {
+							latest.textContent = 'v' + data.latest;
+						}
+						if (current) {
+							current.textContent = data.current;
+						}
+						if (alertLink && data.url) {
+							alertLink.href = data.url;
+						}
+						alertBox.classList.remove('d-none');
+						alertBox.addEventListener('close.bs.alert', function () {
+							try {
+								window.localStorage.setItem('tsnUpdateDismissed', data.latest);
+							} catch (error) {
+								return;
+							}
+						});
+					}
+				}
+			})
+			.catch(function () {
+				return;
+			});
+	}
+
 	function initAll(root) {
 		initSwitches(root);
 		initPasswordToggles(root);
 		initTooltips(root);
+		initVersionCheck();
 	}
 
 	document.addEventListener('DOMContentLoaded', function () {

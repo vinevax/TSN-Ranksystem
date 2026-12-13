@@ -152,6 +152,32 @@ that were listed earlier in this NOTICE and were modified again.
     webinterface/stats.php
     webinterface/ts.php
 
+
+Webinterface update notice (2026-12-13)
+---------------------------------------
+
+Added a read-only update availability indicator. The webinterface checks the
+fork's GitHub tag feed at most once every 12 hours (cached in the log path),
+shows a badge in the navigation and an alert on the dashboard, and links to the
+corresponding GitHub release. It does not download or install anything, and it
+stays silent when GitHub is unreachable.
+
+Added:
+    webinterface/version_check.php
+        JSON endpoint for the authenticated webinterface that returns the
+        cached update status.
+
+Modified:
+    other/_functions.php
+        Added the cached GitHub release check.
+    libs/app.js
+        Reveal the update badge and dashboard alert.
+    webinterface/_nav.php
+    webinterface/bot.php
+        Added the badge and the dashboard alert markup.
+    languages/core_*.php
+        Added the wiupdavail, wiupddesc and wiupdlink strings.
+
 Bundled libraries
 -----------------
 
@@ -219,6 +245,8 @@ Added:
     libs/app.css, libs/app.js
         New application stylesheet and behaviour layer that replaces the old
         combined Bootstrap 3 custom assets. Licensed GPL-3.0 like the application.
+    webinterface/version_check.php
+        Read-only update status endpoint for the authenticated webinterface.
 
 Deleted:
     libs/combined_wi.css, libs/combined_st.css, libs/combined_wi.js,

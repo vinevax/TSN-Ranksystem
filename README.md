@@ -174,6 +174,12 @@ because reverse-proxy headers from clients are trusted.
   docker compose up -d
   ```
 
+- The webinterface shows an update badge and a dashboard alert when a newer GitHub release
+  exists. It checks `https://github.com/vinevax/TSN-Ranksystem/tags.atom` at most once every
+  12 hours, caches the result as `version_check.json` in the logs volume, and skips
+  development builds (`RS_VERSION=dev`). It only links to the release; nothing is downloaded
+  or installed automatically.
+
 - Build the image locally with:
 
   ```sh

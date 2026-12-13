@@ -716,5 +716,8 @@ $lang['wiverify']			= "Verification-Channel";
 $lang['wiverifydesc']		= "Enter here the channel-ID of the verification channel.<br><br>This channel needs to be set up <u>manually</u> on your TeamSpeak server. Name, permissions and other properties could be defined of your choice; only the user should be possible to join this channel!<br><br>The verification is done by the respective user himself on the statistics-page (/stats/). This is only necessary if the website visitor can't automatically be matched/related to the TeamSpeak user.<br><br>To verify the TeamSpeak user, he has to be in the verification channel. There he is able to receive a token with which he can verify himself for the statistics page.";
 $lang['wivlang']			= "Language";
 $lang['wivlangdesc']		= "Choose a default language for the Ranksystem.<br><br>The language is also selectable on the websites for the users and will be stored for the session.";
+$lang['wiupdavail']			= "Update available";
+$lang['wiupddesc']			= "Update available: %s. Installed version: %s.";
+$lang['wiupdlink']			= "View release";
 $lang['yes']				= "yes";
 ?>

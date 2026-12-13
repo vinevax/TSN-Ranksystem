@@ -2,6 +2,7 @@
 /*
  * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
  * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * Added the update availability alert.
  * See the NOTICE file for details.
  */
 require_once('_preload.php');
@@ -169,6 +170,12 @@ try {
 			<div id="page-wrapper" class="webinterface_bot">
 	<?PHP if(isset($err_msg)) error_handling($err_msg, $err_lvl); ?>
 				<div class="container-fluid">
+					<div id="version-update-alert" class="alert alert-warning alert-dismissible d-none" role="alert">
+						<i class="fas fa-arrow-circle-up" aria-hidden="true"></i>
+						<span class="item-margin"><?PHP echo sprintf($lang['wiupddesc'], '<strong id="version-update-latest"></strong>', '<strong id="version-update-current">'.htmlspecialchars((string) $cfg['version_current_using']).'</strong>'); ?></span>
+						<a id="version-update-alert-link" class="alert-link ms-1" href="#" target="_blank" rel="noopener noreferrer"><?PHP echo $lang['wiupdlink']; ?></a>
+						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+					</div>
 					<div class="row">
 						<div class="col-lg-12">
 							<h1 class="pb-2 mb-4 border-bottom">

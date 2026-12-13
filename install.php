@@ -4,6 +4,22 @@ require_once('other/config.php');
 $rsversion = get_ranksystem_version();
 start_session($cfg);
 $lang = set_language(get_language($cfg));
+
+function get_env_db_config() {
+	$dbhost = getenv('DB_HOST');
+	if($dbhost === false || trim($dbhost) === '') {
+		return NULL;
+	}
+	return array(
+		'type'   => getenv('DB_TYPE') ?: 'mysql',
+		'host'   => $dbhost,
+		'user'   => getenv('DB_USER') ?: '',
+		'pass'   => getenv('DB_PASSWORD') ?: '',
+		'dbname' => getenv('DB_NAME') ?: 'ts3_ranksystem',
+	);
+}
+
+$envdb = get_env_db_config();
 ?>
 <!DOCTYPE html>
 <html>
@@ -65,13 +81,12 @@ $lang = set_language(get_language($cfg));
 <?PHP
 
 function install($type, $host, $user, $pass, $dbname, $lang, $mysqlcon, &$err_msg, &$err_lvl, &$install_webuser) {
-	$newconfig='<?php
-$db[\'type\']=\''.$type.'\';
-$db[\'host\']=\''.$host.'\';
-$db[\'user\']=\''.$user.'\';
-$db[\'pass\']=\''.$pass.'\';
-$db[\'dbname\']=\''.$dbname.'\';
-?>';
+	$newconfig = '<?php' . PHP_EOL
+		. '$db[\'type\'] = ' . var_export($type, true) . ';' . PHP_EOL
+		. '$db[\'host\'] = ' . var_export($host, true) . ';' . PHP_EOL
+		. '$db[\'user\'] = ' . var_export($user, true) . ';' . PHP_EOL
+		. '$db[\'pass\'] = ' . var_export($pass, true) . ';' . PHP_EOL
+		. '$db[\'dbname\'] = ' . var_export($dbname, true) . ';' . PHP_EOL;
 	
 	if(!is_writable('./other/dbconfig.php')) {
 		$err_msg = $lang['isntwicfg'];
@@ -504,7 +519,21 @@ last seen  {$CLIENT_LAST_SEEN_10|date_format:"%d.%m.%Y %H:%M:%S"}{/if}[/SIZE]
 
 if (isset($_POST['install'])) {
 	unset($err_msg);
-	if ($_POST['dbtype'] == 'mysql') {
+	if($envdb !== NULL) {
+		$dbtype = $envdb['type'];
+		$dbhost = $envdb['host'];
+		$dbuser = $envdb['user'];
+		$dbpass = $envdb['pass'];
+		$dbname = $envdb['dbname'];
+	} else {
+		$dbtype = $_POST['dbtype'];
+		$dbhost = $_POST['dbhost'];
+		$dbuser = $_POST['dbuser'];
+		$dbpass = $_POST['dbpass'];
+		$dbname = $_POST['dbname'];
+	}
+	
+	if($dbtype == 'mysql') {
 		if(!in_array('pdo_mysql', get_loaded_extensions())) {
 			unset($err_msg); $err_msg = sprintf($lang['insterr2'],'PHP MySQL','//php.net/manual/en/ref.pdo-mysql.php',get_cfg_var('cfg_file_path')); $err_lvl = 3;
 		} else {
@@ -515,15 +544,15 @@ if (isset($_POST['install'])) {
 	}
 	
 	if(!isset($err_msg)) {
-		$dbserver  = $_POST['dbtype'].':host='.$_POST['dbhost'].'; dbname='.$_POST['dbname'].';charset=utf8mb4';
-		$dbserver2 = $_POST['dbtype'].':host='.$_POST['dbhost'].';charset=utf8mb4';
+		$dbserver  = $dbtype.':host='.$dbhost.'; dbname='.$dbname.';charset=utf8mb4';
+		$dbserver2 = $dbtype.':host='.$dbhost.';charset=utf8mb4';
 		$dbexists = 0;
 		try {
-			$mysqlcon = new PDO($dbserver, $_POST['dbuser'], $_POST['dbpass'], $dboptions);
+			$mysqlcon = new PDO($dbserver, $dbuser, $dbpass, $dboptions);
 			$dbexists = 1;
 		} catch (PDOException $e) {
 			try {
-				$mysqlcon = new PDO($dbserver2, $_POST['dbuser'], $_POST['dbpass'], $dboptions);
+				$mysqlcon = new PDO($dbserver2, $dbuser, $dbpass, $dboptions);
 			} catch (PDOException $e) {
 				$err_msg = htmlspecialchars($lang['dbconerr'].$e->getMessage()); $err_lvl = 1;
 			}
@@ -537,13 +566,13 @@ if (isset($_POST['install'])) {
 	
 	if(!isset($err_msg)) {
 		if(isset($_POST['installchecked'])) {
-			install($_POST['dbtype'], $_POST['dbhost'], $_POST['dbuser'], $_POST['dbpass'], $_POST['dbname'], $lang, $mysqlcon, $err_msg, $err_lvl, $install_webuser);
+			install($dbtype, $dbhost, $dbuser, $dbpass, $dbname, $lang, $mysqlcon, $err_msg, $err_lvl, $install_webuser);
 		} elseif($dbexists == 1) {
-			$err_msg = sprintf($lang['insterr1'],$_POST['dbname']);
+			$err_msg = sprintf($lang['insterr1'],$dbname);
 			$err_lvl = 2;
 			$show_warning = 1;
 		} else {
-			install($_POST['dbtype'], $_POST['dbhost'], $_POST['dbuser'], $_POST['dbpass'], $_POST['dbname'], $lang, $mysqlcon, $err_msg, $err_lvl, $install_webuser);
+			install($dbtype, $dbhost, $dbuser, $dbpass, $dbname, $lang, $mysqlcon, $err_msg, $err_lvl, $install_webuser);
 		}
 	}
 }
@@ -791,7 +820,12 @@ if (!isset($_POST['install']) && !isset($_POST['confweb'])) {
 }
 	
 if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 || $err_lvl == 2 || $err_lvl == 3) {
-	if(isset($show_warning)) {
+	if($envdb !== NULL) {
+		$dbhost = $envdb['host'];
+		$dbname = $envdb['dbname'];
+		$dbuser = $envdb['user'];
+		$dbpass = '';
+	} elseif(isset($show_warning)) {
 		$dbhost = $_POST['dbhost'];
 		$dbname = $_POST['dbname'];
 		$dbuser = $_POST['dbuser'];
@@ -823,6 +857,27 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 					<div class="col-md-3">
 					</div>
 					<div class="col-md-6">
+						<?PHP if($envdb !== NULL) { ?>
+						<div class="panel panel-info">
+							<div class="panel-heading"><b>Database connection configured by environment variables</b></div>
+							<div class="panel-body">
+								<p>The database settings were found in the environment variables (DB_HOST, DB_NAME, DB_USER, DB_PASSWORD). They are used automatically, so no database details need to be entered here.</p>
+								<dl class="dl-horizontal">
+									<dt><?php echo $lang['isntwidbtype']; ?></dt>
+									<dd><code><?php echo htmlspecialchars($envdb['type']); ?></code></dd>
+									<dt><?php echo $lang['isntwidbhost']; ?></dt>
+									<dd><code><?php echo htmlspecialchars($envdb['host']); ?></code></dd>
+									<dt><?php echo $lang['isntwidbname']; ?></dt>
+									<dd><code><?php echo htmlspecialchars($envdb['dbname']); ?></code></dd>
+									<dt><?php echo $lang['isntwidbusr']; ?></dt>
+									<dd><code><?php echo htmlspecialchars($envdb['user']); ?></code></dd>
+									<dt><?php echo $lang['isntwidbpass']; ?></dt>
+									<dd><code>********</code></dd>
+								</dl>
+								<p class="text-muted"><small>Continuing will create the ranksystem tables. A database with the same name must be confirmed before it gets dropped.</small></p>
+							</div>
+						</div>
+						<?PHP } else { ?>
 						<div class="panel panel-default">
 							<div class="panel-body">
 								<div class="form-group">
@@ -873,6 +928,7 @@ if ((!isset($_POST['install']) && !isset($_POST['confweb'])) || $err_lvl == 1 ||
 								</div>
 							</div>
 						</div>
+						<?PHP } ?>
 					</div>
 				</div>
 				<div class="row">&nbsp;</div>

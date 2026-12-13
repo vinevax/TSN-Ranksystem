@@ -53,7 +53,10 @@ settings before other users can pull it.
    docker compose up -d
    ```
 
-4. Open `http://<host>:8080/install.php` and complete the installer.
+4. Open `http://<host>:8080/install.php` and complete the installer. Because the database
+   settings come from the environment, the installer only shows a summary of that
+   configuration and asks for the webinterface login credentials; database host, name, user
+   and password are never requested.
 5. After installation, log in at `http://<host>:8080/webinterface/` and configure the
    TeamSpeak connection and ranks.
 
@@ -83,7 +86,7 @@ docker run -d --name ranksystem \
 | Variable | Default | Description |
 | --- | --- | --- |
 | `DB_TYPE` | `mysql` | PDO driver; the application currently supports `mysql`/MariaDB. |
-| `DB_HOST` | empty | Database host (MariaDB port `3306`). When set, `other/dbconfig.php` is generated on start. |
+| `DB_HOST` | empty | Database host (MariaDB port `3306`). When set, `other/dbconfig.php` is generated on start and the installer uses these settings instead of asking for database credentials. |
 | `DB_NAME` | `ts3_ranksystem` | Database name. |
 | `DB_USER` | empty | Database user. |
 | `DB_PASSWORD` | empty | Database password. |

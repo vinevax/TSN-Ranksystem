@@ -13,7 +13,7 @@ if [ "$#" -gt 0 ] && [ "$1" != "start" ]; then
     exec "$@"
 fi
 
-for dir in logs avatars update; do
+for dir in logs avatars; do
     mkdir -p "$APP_DIR/$dir"
     chown www-data:www-data "$APP_DIR/$dir" 2>/dev/null || true
 done

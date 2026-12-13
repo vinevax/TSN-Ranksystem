@@ -77,7 +77,6 @@ docker run -d --name ranksystem \
   -e DB_PASSWORD=change-me \
   -v ranksystem-logs:/var/www/html/logs \
   -v ranksystem-avatars:/var/www/html/avatars \
-  -v ranksystem-update:/var/www/html/update \
   ghcr.io/vinevax/tsn-ranksystem:latest
 ```
 
@@ -90,7 +89,6 @@ docker run -d --name ranksystem \
 | `DB_NAME` | `ts3_ranksystem` | Database name. |
 | `DB_USER` | empty | Database user. |
 | `DB_PASSWORD` | empty | Database password. |
-| `RS_DISABLE_SELF_UPDATE` | `1` | Keep the image immutable. Set to `0` to allow the upstream self-updater to modify files inside the container. |
 | `RS_BOT_AUTOSTART` | `1` | Start the bot and restart it when it exits. The web interface start/stop buttons keep working. |
 | `RS_BOT_CHECK_INTERVAL` | `30` | Seconds between bot watchdog checks. |
 | `RS_KEEP_INSTALLER` | `0` | Keep `install.php` even when the database is already initialized. |
@@ -111,7 +109,6 @@ container is recreated; in that case mount that file explicitly:
 | --- | --- | --- |
 | `ranksystem-logs` | `/var/www/html/logs` | Application log, bot PID/autostart flag, database exports, Smarty cache |
 | `ranksystem-avatars` | `/var/www/html/avatars` | Downloaded TeamSpeak avatars |
-| `ranksystem-update` | `/var/www/html/update` | Downloaded update archives |
 
 The image follows the upstream permission model: the installer and bot require the application
 tree to be writable, so files are owned by `www-data` (UID/GID `82`). Do not mount the

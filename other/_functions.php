@@ -793,7 +793,6 @@ function rem_session_ts3() {
 	unset($_SESSION[$rspathhex.'logfilter']);
 	unset($_SESSION[$rspathhex.'logfilter2']);
 	unset($_SESSION[$rspathhex.'multiple']);
-	unset($_SESSION[$rspathhex.'newversion']);
 	unset($_SESSION[$rspathhex.'number_lines']);
 	unset($_SESSION[$rspathhex.'password']);
 	unset($_SESSION[$rspathhex.'serverport']);
@@ -807,7 +806,6 @@ function rem_session_ts3() {
 	unset($_SESSION[$rspathhex.'tscreated']);
 	unset($_SESSION[$rspathhex.'tsname']);
 	unset($_SESSION[$rspathhex.'tsuid']);
-	unset($_SESSION[$rspathhex.'upinfomsg']);
 	unset($_SESSION[$rspathhex.'username']);
 	unset($_SESSION[$rspathhex.'uuid_verified']);
 }
@@ -926,7 +924,6 @@ function set_session_ts3($mysqlcon,$cfg,$lang,$dbname) {
 
 	$allclients = $mysqlcon->query("SELECT `u`.`uuid`,`u`.`cldbid`,`u`.`name`,`u`.`firstcon`,`s`.`total_connections` FROM `$dbname`.`user` AS `u` LEFT JOIN `$dbname`.`stats_user` AS `s` ON `u`.`uuid`=`s`.`uuid` WHERE `online`='1'")->fetchAll();
 	$iptable = $mysqlcon->query("SELECT `uuid`,`iphash`,`ip` FROM `$dbname`.`user_iphash`")->fetchAll(PDO::FETCH_ASSOC|PDO::FETCH_UNIQUE);
-	if(!isset($_SESSION[$rspathhex.'connected']) && isset($cfg['stats_news_html'])) $_SESSION[$rspathhex.'stats_news_html'] = $cfg['stats_news_html'];
 	$_SESSION[$rspathhex.'connected'] = 0;
 	$_SESSION[$rspathhex.'tsname'] = $lang['stag0016'];
 	$_SESSION[$rspathhex.'serverport'] = $cfg['teamspeak_voice_port'];

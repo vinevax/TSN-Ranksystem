@@ -71,25 +71,12 @@ function handle_messages(TeamSpeak3_Adapter_ServerQuery_Event $event, TeamSpeak3
 		}
 
 		if(strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'version')) {
-			if(version_compare($cfg['version_latest_available'], $cfg['version_current_using'], '>') && $cfg['version_latest_available'] != '') {
-				sendmessage($host, $cfg, $event["invokeruid"], sprintf($lang['upmsg'], $cfg['version_current_using'], $cfg['version_latest_available'], 'https://ts-ranksystem.com/#changelog'), $event["targetmode"], $targetid);
-			} else {
-				sendmessage($host, $cfg, $event["invokeruid"], sprintf($lang['msg0001'], $cfg['version_current_using']), $event["targetmode"], $targetid);
-			}
+			sendmessage($host, $cfg, $event["invokeruid"], sprintf($lang['msg0001'], $cfg['version_current_using']), $event["targetmode"], $targetid);
 			return;
 		}
 
 		if(strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'help') || strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'info') || strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'commands') || strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'cmd')) {
 			sendmessage($host, $cfg, $event["invokeruid"], $lang['msg0002'], $event["targetmode"], $targetid);
-			return;
-		}
-
-		if(strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'news')) {
-			if(isset($cfg['teamspeak_news_bb']) && $cfg['teamspeak_news_bb'] != '') {
-				sendmessage($host, $cfg, $event["invokeruid"], "Latest News:\n".$cfg['teamspeak_news_bb'], $event["targetmode"], $targetid);
-			} else {
-				sendmessage($host, $cfg, $event["invokeruid"], "No News available yet.", $event["targetmode"], $targetid);
-			}
 			return;
 		}
 
@@ -118,17 +105,6 @@ function handle_messages(TeamSpeak3_Adapter_ServerQuery_Event $event, TeamSpeak3
 			}
 			return;
 		} elseif (strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'restart') || strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'reboot')) {
-			sendmessage($host, $cfg, $event["invokeruid"], $lang['msg0003'], $event["targetmode"], $targetid);
-			return;
-		}
-
-		if((strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'checkupdate') || strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'update')) && $admin == 1) {
-			if($mysqlcon->exec("UPDATE `$dbname`.`job_check` SET `timestamp`='0' WHERE `job_name` IN ('check_update','get_version','calc_server_stats','calc_donut_chars')") === false) {
-				enter_logfile(4,"handle_messages 13:".print_r($mysqlcon->errorInfo(), true));
-			}
-			sendmessage($host, $cfg, $event["invokeruid"], $lang['msg0008'], $event["targetmode"], $targetid);
-			return;
-		} elseif(strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'checkupdate') || strstr($event["msg"], $cfg['teamspeak_chatcommand_prefix'].'update')) {
 			sendmessage($host, $cfg, $event["invokeruid"], $lang['msg0003'], $event["targetmode"], $targetid);
 			return;
 		}

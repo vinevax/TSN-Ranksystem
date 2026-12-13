@@ -1,14 +1,4 @@
 <?PHP
-if(($job_check = $mysqlcon->query("SELECT * FROM `$dbname`.`job_check`")->fetchAll(PDO::FETCH_UNIQUE|PDO::FETCH_ASSOC)) === false) {
-	$err_msg = print_r($mysqlcon->errorInfo(), true); $err_lvl = 3;
-} else {
-	if((time() - $job_check['last_update']['timestamp']) < 259200 && !isset($_SESSION[$rspathhex.'upinfomsg'])) {
-		if(!isset($err_msg)) {
-			$err_msg = '<i class="fas fa-info-circle"></i><span class="item-margin">'.sprintf($lang['upinf2'], date("Y-m-d H:i",$job_check['last_update']['timestamp']), '</span><i class="fas fa-book"></i><span class="item-margin"><a href="//ts-ranksystem.com/?changelog" target="_blank">', '</a></span>'); $err_lvl = 1;
-			$_SESSION[$rspathhex.'upinfomsg'] = 1;
-		}
-	}
-}
 
 if(!isset($_POST['start']) && !isset($_POST['stop']) && !isset($_POST['restart']) && isset($_SESSION[$rspathhex.'username']) && hash_equals($_SESSION[$rspathhex.'username'], $cfg['webinterface_user']) && hash_equals($_SESSION[$rspathhex.'password'], $cfg['webinterface_pass'])) {
 	if (substr(php_uname(), 0, 7) == "Windows") {
@@ -85,14 +75,7 @@ if(isset($_POST['switchexpert']) && isset($_SESSION[$rspathhex.'username']) && h
 				$(this).toggleClass("hidden");
 			});
 		}
-	$(".close-button").click(function(){
-		$(this).closest("li").css("display","none");
-        $.ajax({
-            type: "POST",
-            url: "../other/session_handling.php",
-            data: {stats_news_html: "stats_news_html"}
-        });
-	})};
+	};
 	</script>
 	<?PHP
 	if ($GLOBALS['style'] != NULL && is_file(dirname(__DIR__).DIRECTORY_SEPARATOR.'styles'.DIRECTORY_SEPARATOR.$GLOBALS['style'].DIRECTORY_SEPARATOR.'WI.js')) {
@@ -107,9 +90,6 @@ if(isset($_POST['switchexpert']) && isset($_SESSION[$rspathhex.'username']) && h
 					<span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
 				</button>
 				<a class="navbar-brand" href="index.php">TSN Ranksystem - Webinterface <?PHP echo $cfg['version_current_using'];?></a>
-				<?PHP if(isset($_SESSION[$rspathhex.'newversion']) && version_compare($_SESSION[$rspathhex.'newversion'], $cfg['version_current_using'], '>') && $_SESSION[$rspathhex.'newversion'] != '') {
-					echo '<a class="navbar-brand" href="//ts-ranksystem.com/?changelog" target="_blank">'.$lang['winav9'].' ['.$_SESSION[$rspathhex.'newversion'].']</a>';
-				} ?>
 			</div>
 			<?PHP if(basename($_SERVER['SCRIPT_NAME']) == "ranklist.php") { ?>
 			<ul class="nav navbar-left top-nav">
@@ -122,12 +102,6 @@ if(isset($_POST['switchexpert']) && isset($_SESSION[$rspathhex.'username']) && h
 			<?PHP } ?>
 			<ul class="nav navbar-right top-nav">
 				<?PHP
-				if(isset($job_check['news_html']['timestamp']) && $job_check['news_html']['timestamp'] != 0 && isset($_SESSION[$rspathhex.'stats_news_html'])) { ?>
-				<li class="navbar-form navbar-left">
-					<span class="label label-primary"><?PHP echo $cfg['stats_news_html']; ?><button type="button" class="close close-button" aria-label="Close"><span aria-hidden="true">&times;</span></button></span>
-				</li>
-				<?PHP
-				}
 				if(isset($_SESSION[$rspathhex.'username']) && hash_equals($_SESSION[$rspathhex.'username'], $cfg['webinterface_user']) && hash_equals($_SESSION[$rspathhex.'password'], $cfg['webinterface_pass'])) { ?>
 				<li class="dropdown">
 					<a href="" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i><span class="item-margin"><?PHP echo $_SESSION[$rspathhex.'username']; ?></span><span class="item-margin"><i class="fas fa-caret-down"></i></span></a>

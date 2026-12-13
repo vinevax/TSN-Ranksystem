@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -146,12 +151,12 @@ try {
 				<div class="container-fluid">
 					<div class="row">
 						<div class="col-lg-12">
-							<h1 class="page-header">
+							<h1 class="pb-2 mb-4 border-bottom">
 								<?PHP echo $lang['stag0001']; ?>
 							</h1>
 						</div>
 					</div>
-					<form class="form-horizontal" name="update" method="POST">
+					<form name="update" method="POST">
 					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="row">
 							<?PHP
@@ -179,19 +184,19 @@ try {
 										}
 									}
 								}
-								$output[$forcount]['output'] .= '<div class="panel panel-primary"><div class="panel-heading"><div class="row"><div class="col-xs-9 text-left"><h2>'.$name[$rowid].'</h2></div><div class="col-xs-12 text-right"><strong>'.$lang['stag0011'].$limit[$rowid].'</strong></div></div></div><div class="panel-body"><div class="col-md-12">';
+								$output[$forcount]['output'] .= '<div class="card card-primary"><div class="card-header"><div class="row"><div class="col-9 text-start"><h2>'.$name[$rowid].'</h2></div><div class="col-12 text-end"><strong>'.$lang['stag0011'].$limit[$rowid].'</strong></div></div></div><div class="card-body"><div class="col-md-12">';
 								foreach($allowed_groups_arr as $allowed_group) {
-									$output[$forcount]['output'] .= '<div class="form-group">';
+									$output[$forcount]['output'] .= '<div class="row mb-3">';
 									if (isset($sqlhisgroup[$allowed_group]['iconid']) && $sqlhisgroup[$allowed_group]['iconid'] != 0) {
-										$output[$forcount]['output'] .= '<label class="col-sm-5 control-label">'.$sqlhisgroup[$allowed_group]['sgidname'].'</label><label class="col-sm-1 control-label"><img src="../tsicons/'.$sqlhisgroup[$allowed_group]['iconid'].'.'.$sqlhisgroup[$allowed_group]['ext'].'" width="16" height="16" alt="missed_icon"></label><label class="col-sm-2 control-label"></label>';
+										$output[$forcount]['output'] .= '<label class="col-sm-5 col-form-label">'.$sqlhisgroup[$allowed_group]['sgidname'].'</label><label class="col-sm-1 col-form-label"><img src="../tsicons/'.$sqlhisgroup[$allowed_group]['iconid'].'.'.$sqlhisgroup[$allowed_group]['ext'].'" width="16" height="16" alt="missed_icon"></label><label class="col-sm-2 col-form-label"></label>';
 									} else {
-										$output[$forcount]['output'] .= '<label class="col-sm-5 control-label">'.$sqlhisgroup[$allowed_group]['sgidname'].'</label><label class="col-sm-3 control-label"></label>';
+										$output[$forcount]['output'] .= '<label class="col-sm-5 col-form-label">'.$sqlhisgroup[$allowed_group]['sgidname'].'</label><label class="col-sm-3 col-form-label"></label>';
 									}
 									$output[$forcount]['output'] .= '<div class="col-sm-2">';
 									if(in_array($allowed_group, $cld_groups)) {
-										$output[$forcount]['output'] .= '<input type="checkbox" checked data-size="mini" name="'.$allowed_group.'" value="1">';
+										$output[$forcount]['output'] .= '<input type="checkbox" checked name="'.$allowed_group.'" value="1">';
 									} else {
-										$output[$forcount]['output'] .= '<input type="checkbox" data-size="mini" name="'.$allowed_group.'" value="1">';
+										$output[$forcount]['output'] .= '<input type="checkbox" name="'.$allowed_group.'" value="1">';
 									}
 									$output[$forcount]['output'] .= '</div></div>';
 								}
@@ -201,7 +206,7 @@ try {
 
 							foreach($output as $value) {
 								if(isset($value['except']) && $value['except'] == 1) {
-									echo '<div class="hidden">';
+									echo '<div class="d-none">';
 								} elseif(count($alwgr) == 1 || (count($alwgr) - $exception_count) == 1) {
 									echo '<div class="col-md-3"></div><div class="col-md-6">';
 								} else {
@@ -235,10 +240,8 @@ try {
 		$allowed_groups_arr = explode(',', $alwgr[$rowid]);
 		foreach($allowed_groups_arr as $allowed_group) {
 			if($disabled == 1) {
-				echo '$("[name=\'',$allowed_group,'\']").bootstrapSwitch({disabled:true});';
+				echo '$("[name=\'',$allowed_group,'\']").prop("disabled", true);';
 				
-			} else {
-				echo '$("[name=\'',$allowed_group,'\']").bootstrapSwitch();';
 			}
 		}
 	}

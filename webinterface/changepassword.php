@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -44,31 +49,31 @@ try {
 							</div>
 							<div class="modal-body">
 								<div class="row">
-									<div class="col-xs-12">
+									<div class="col-12">
 										<form id="resetForm" method="POST">
 										<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-											<div class="form-group">
-												<label for="password" class="control-label"><?PHP echo $lang['pass3']; ?>:</label>
-												<div class="input-group-justified">
+											<div class="mb-3">
+												<label for="password" class="col-form-label"><?PHP echo $lang['pass3']; ?>:</label>
+												<div class="input-group">
 													<input type="password" class="form-control" name="oldpwd" data-toggle="password" data-placement="before" placeholder="<?PHP echo $lang['pass3']; ?>">
 												</div>
 											</div>
 											<p>&nbsp;</p>
-											<div class="form-group">
-												<label for="password" class="control-label"><?PHP echo $lang['pass4']; ?>:</label>
-												<div class="input-group-justified">
+											<div class="mb-3">
+												<label for="password" class="col-form-label"><?PHP echo $lang['pass4']; ?>:</label>
+												<div class="input-group">
 													<input type="password" class="form-control" name="newpwd1" data-toggle="password" data-placement="before" placeholder="<?PHP echo $lang['pass4']; ?>">
 												</div>
 											</div>
-											<div class="form-group">
-												<label for="password" class="control-label"><?PHP echo $lang['pass4']; ?> (<?PHP echo $lang['repeat']; ?>):</label>
-												<div class="input-group-justified">
+											<div class="mb-3">
+												<label for="password" class="col-form-label"><?PHP echo $lang['pass4']; ?> (<?PHP echo $lang['repeat']; ?>):</label>
+												<div class="input-group">
 													<input type="password" class="form-control" name="newpwd2" data-toggle="password" data-placement="before" placeholder="<?PHP echo $lang['pass4']; ?> (<?PHP echo $lang['repeat']; ?>)">
 												</div>
 											</div>
 											<br>
 											<p>
-												<button type="submit" class="btn btn-success btn-block" name="changepw"><i class="fas fa-save"></i><span class="item-margin"><?PHP echo $lang['wichpw4']; ?></span></button>
+												<button type="submit" class="btn btn-success w-100" name="changepw"><i class="fas fa-save"></i><span class="item-margin"><?PHP echo $lang['wichpw4']; ?></span></button>
 											</p>
 										</form>
 									</div>

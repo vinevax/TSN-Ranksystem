@@ -2,6 +2,7 @@
 /*
  * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
  * PHP 8.6 compatibility, Docker packaging and removal of the upstream update mechanism.
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
  * See the NOTICE file for details.
  */
 require_once('_preload.php');
@@ -68,26 +69,26 @@ try {
 				<div class="container-fluid">
 					<div class="row">
 						<div class="col-lg-12">
-							<h1 class="page-header">
+							<h1 class="pb-2 mb-4 border-bottom">
 								<?php echo $lang['winav4'],' ',$lang['wihlset']; ?>
 							</h1>
 						</div>
 					</div>
-					<form class="form-horizontal" data-toggle="validator" name="update" method="POST">
+					<form data-toggle="validator" name="update" method="POST">
 						<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="row">
 							<div class="col-md-6">
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wivlangdesc"><?php echo $lang['wivlang']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wivlangdesc"><?php echo $lang['wivlang']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
-										<select class="selectpicker show-tick form-control" name="default_language">
+										<select class="form-select" name="default_language">
 										<?PHP
 										if(is_dir($GLOBALS['langpath'])) {
 											foreach(scandir($GLOBALS['langpath']) as $file) {
 												if ('.' === $file || '..' === $file || is_dir($file)) continue;
 												$sep_lang = preg_split("/[._]/", $file);
 												if(isset($sep_lang[0]) && $sep_lang[0] == 'core' && isset($sep_lang[1]) && strlen($sep_lang[1]) == 2 && isset($sep_lang[4]) && strtolower($sep_lang[4]) == 'php') {
-													echo '<option data-icon="flag-icon flag-icon-'.$sep_lang[3].'" data-subtext="'.$sep_lang[2].'" value="'.$sep_lang[1].'"'.($cfg['default_language'] === $sep_lang[1] ? ' selected="selected"' : '').'><span class="item-margin">'.strtoupper($sep_lang[1]).'</span></option>';
+													echo '<option value="'.$sep_lang[1].'"'.($cfg['default_language'] === $sep_lang[1] ? ' selected="selected"' : '').'>'.strtoupper($sep_lang[1]).'</option>';
 												}
 											}
 										}
@@ -95,10 +96,10 @@ try {
 										</select>
 									</div>
 								</div>
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#witimedesc"><?php echo $lang['witime']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#witimedesc"><?php echo $lang['witime']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
-										<select class="selectpicker show-tick form-control" data-live-search="true" name="logs_timezone">
+										<select class="form-select" name="logs_timezone">
 										<?PHP
 										$timezonearr = DateTimeZone::listIdentifiers();
 										foreach ($timezonearr as $timez) {
@@ -112,61 +113,53 @@ try {
 										</select>
 									</div>
 								</div>
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#widaformdesc"><?php echo $lang['widaform']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#widaformdesc"><?php echo $lang['widaform']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
 										<input type="text" class="form-control" name="default_date_format" value="<?php echo $cfg['default_date_format']; ?>">
 									</div>
 								</div>
 								<div class="row">&nbsp;</div>
-								<div class="panel panel-default">
-									<div class="panel-body">
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wilogdesc"><?php echo $lang['wilog']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="card">
+									<div class="card-body">
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wilogdesc"><?php echo $lang['wilog']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8 required-field-block">
 												<input type="text" class="form-control required" data-pattern=".*(\/|\\)$" data-error="The Logpath must end with / or \" name="logs_path" value="<?php echo $cfg['logs_path']; ?>" required>
 												<div class="help-block with-errors"></div>
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#widbgdesc"><?php echo $lang['widbg']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#widbgdesc"><?php echo $lang['widbg']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<select class="selectpicker show-tick form-control basic" name="logs_debug_level">
+												<select class="form-select" name="logs_debug_level">
 												<?PHP
 												echo '<option value="1"'.($cfg['logs_debug_level'] === '1' ? ' selected="selected"' : '').'>1 - Critical</option>';
 												echo '<option value="2"'.($cfg['logs_debug_level'] === '2' ? ' selected="selected"' : '').'>2 - Error</option>';
 												echo '<option value="3"'.($cfg['logs_debug_level'] === '3' ? ' selected="selected"' : '').'>3 - Warning</option>';
 												echo '<option value="4"'.($cfg['logs_debug_level'] === '4' ? ' selected="selected"' : '').'>4 - Notice</option>';
-												echo '<option data-subtext="[recommended]" value="5"'.($cfg['logs_debug_level'] === '5' ? ' selected="selected"' : '').'>5 - Info</option>';
+												echo '<option value="5"'.($cfg['logs_debug_level'] === '5' ? ' selected="selected"' : '').'>5 - Info</option>';
 												echo '<option value="6"'.($cfg['logs_debug_level'] === '6' ? ' selected="selected"' : '').'>6 - Debug</option>';
 												?>
 												</select>
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#witszdesc"><?php echo $lang['witsz']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#witszdesc"><?php echo $lang['witsz']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8 required-field-block-spin">
-												<input type="text" class="form-control" name="logs_rotation_size" value="<?php echo $cfg['logs_rotation_size']; ?>">
-												<script>
-												$("input[name='logs_rotation_size']").TouchSpin({
-													min: 1,
-													max: 1024,
-													verticalbuttons: true,
-													prefix: 'MiB:'
-												});
-												</script>
+												<input type="number" class="form-control" name="logs_rotation_size" value="<?php echo $cfg['logs_rotation_size']; ?>" min="1" max="1024">
 												<div class="help-block with-errors"></div>
 											</div>
 										</div>
 									</div>
 								</div>
 								<div class="row">&nbsp;</div>
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wistyledesc"><?php echo $lang['wistyle']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wistyledesc"><?php echo $lang['wistyle']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
-										<select class="selectpicker show-tick form-control" name="default_style">
-										<option data-icon="fas fa-ban" value="" <?PHP if(!isset($cfg['default_style']) || $cfg['default_style'] == "") echo " selected=selected"; ?>><span class="item-margin"><?PHP echo $lang['wihladmrs0']; ?></span></option>
-										<option data-divider="true"></option>
+										<select class="form-select" name="default_style">
+										<option value="" <?PHP if(!isset($cfg['default_style']) || $cfg['default_style'] == "") echo " selected=selected"; ?>><?PHP echo $lang['wihladmrs0']; ?></option>
+										
 										<?PHP
 										if(is_dir($GLOBALS['stylepath'])) {
 											foreach(scandir($GLOBALS['stylepath']) as $folder) {
@@ -176,7 +169,7 @@ try {
 														if ('.' === $file || '..' === $file || is_dir($file)) continue;
 														$sep_style = preg_split("/[._]/", $file);
 														if($file == "ST.css") {
-															echo '<option value="'.$folder.'"'.($cfg['default_style'] === $folder ? ' selected="selected"' : '').'><span class="item-margin">'.$folder.'</style></option>';
+															echo '<option value="'.$folder.'"'.($cfg['default_style'] === $folder ? ' selected="selected"' : '').'>'.$folder.'</style></option>';
 														}
 													}
 												}
@@ -189,131 +182,123 @@ try {
 								<div class="row">&nbsp;</div>
 							</div>
 							<div class="col-md-6">
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wishcolhadesc"><?php echo $lang['wishcolha']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wishcolhadesc"><?php echo $lang['wishcolha']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
-										<select class="selectpicker show-tick form-control basic" name="rankup_hash_ip_addresses_mode">
+										<select class="form-select" name="rankup_hash_ip_addresses_mode">
 										<?PHP
-										echo '<option data-icon="fas fa-lock" data-subtext="[recommended]" value="2"'; if($cfg['rankup_hash_ip_addresses_mode']=="2") echo " selected=selected"; echo '><span class="item-margin">',$lang['wishcolha2'],'</span></option>';
-										echo '<option data-icon="fas fa-shield-alt" value="1"'; if($cfg['rankup_hash_ip_addresses_mode']=="1") echo " selected=selected"; echo '><span class="item-margin">',$lang['wishcolha1'],'</span></option>';
-										echo '<option data-divider="true">&nbsp;</option>';
-										echo '<option data-icon="fas fa-ban" value="0"'; if($cfg['rankup_hash_ip_addresses_mode']=="0") echo " selected=selected"; echo '><span class="item-margin">',$lang['wishcolha0'],'</span></option>';
+										echo '<option value="2"'; if($cfg['rankup_hash_ip_addresses_mode']=="2") echo " selected=selected"; echo '>',$lang['wishcolha2'],'</option>';
+										echo '<option value="1"'; if($cfg['rankup_hash_ip_addresses_mode']=="1") echo " selected=selected"; echo '>',$lang['wishcolha1'],'</option>';
+										
+										echo '<option value="0"'; if($cfg['rankup_hash_ip_addresses_mode']=="0") echo " selected=selected"; echo '>',$lang['wishcolha0'],'</option>';
 										?>
 										</select>
 									</div>
 								</div>
 								<div class="row">&nbsp;</div>
-								<div class="panel panel-default">
-									<div class="panel-body">
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wisesssamedesc"><?php echo $lang['wisesssame']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="card">
+									<div class="card-body">
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wisesssamedesc"><?php echo $lang['wisesssame']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<select class="selectpicker show-tick form-control basic" name="default_session_sametime">
+												<select class="form-select" name="default_session_sametime">
 												<?PHP
-												echo '<option data-icon="fas fa-shield-alt" data-subtext="[recommended]" value="Strict"'.($cfg['default_session_sametime'] === 'Strict' ? ' selected="selected"' : '').'>Strict</option>';
-												echo '<option data-icon="fas fa-lock" value="Lax"'.($cfg['default_session_sametime'] === 'Lax' ? ' selected="selected"' : '').'>Lax</option>';
-												echo '<option data-icon="fas fa-ban" value="None"'.($cfg['default_session_sametime'] === 'None' ? ' selected="selected"' : '').'>None</option>';
+												echo '<option value="Strict"'.($cfg['default_session_sametime'] === 'Strict' ? ' selected="selected"' : '').'>Strict</option>';
+												echo '<option value="Lax"'.($cfg['default_session_sametime'] === 'Lax' ? ' selected="selected"' : '').'>Lax</option>';
+												echo '<option value="None"'.($cfg['default_session_sametime'] === 'None' ? ' selected="selected"' : '').'>None</option>';
 												?>
 												</select>
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wiheadacaodesc"><?php echo $lang['wiheadacao']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wiheadacaodesc"><?php echo $lang['wiheadacao']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
 												<?PHP
-												echo '<select class="selectpicker show-tick form-control basic" id="default_header_origin"'.($cfg['default_header_origin'] === '*' || $cfg['default_header_origin'] == '' ? ' name="default_header_origin"' : '').'>';
-												echo '<option data-icon="fas fa-clipboard-check" data-subtext="(option: \'*\')" value="*"'.($cfg['default_header_origin'] === '*' ? ' selected="selected"' : '').'>'.$lang['wiheadacao1'].'</option>';
-												echo '<option data-icon="fas fa-ban" value=""'.($cfg['default_header_origin'] == '' ? ' selected="selected"' : '').'>'.$lang['wihladmrs0'].'</option>';
-												echo '<optgroup label="'.$lang['input'].'"><option data-icon="fas fa-shield-alt" data-subtext="[recommended]" value="enterURL"'.($cfg['default_header_origin'] != '*' && $cfg['default_header_origin'] != '' ? ' selected="selected"' : '').'>'.$lang['wiheadacao3'].'</option></optgroup></select>';
-												echo '<input id="default_header_origin_value" type="text" placeholder="https://example.com,https://second-domain-if-needed.com" class="form-control'.($cfg['default_header_origin'] != '*' && $cfg['default_header_origin'] != '' ? '" name="default_header_origin" value="'.$cfg['default_header_origin'].'"' : ' hidden" value=""').'>';
+												echo '<select class="form-select" id="default_header_origin"'.($cfg['default_header_origin'] === '*' || $cfg['default_header_origin'] == '' ? ' name="default_header_origin"' : '').'>';
+												echo '<option value="*"'.($cfg['default_header_origin'] === '*' ? ' selected="selected"' : '').'>'.$lang['wiheadacao1'].'</option>';
+												echo '<option value=""'.($cfg['default_header_origin'] == '' ? ' selected="selected"' : '').'>'.$lang['wihladmrs0'].'</option>';
+												echo '<optgroup label="'.$lang['input'].'"><option value="enterURL"'.($cfg['default_header_origin'] != '*' && $cfg['default_header_origin'] != '' ? ' selected="selected"' : '').'>'.$lang['wiheadacao3'].'</option></optgroup></select>';
+												echo '<input id="default_header_origin_value" type="text" placeholder="https://example.com,https://second-domain-if-needed.com" class="form-control'.($cfg['default_header_origin'] != '*' && $cfg['default_header_origin'] != '' ? '" name="default_header_origin" value="'.$cfg['default_header_origin'].'"' : ' d-none" value=""').'>';
 												?>
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wiheadxssdesc"><?php echo $lang['wiheadxss']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wiheadxssdesc"><?php echo $lang['wiheadxss']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<select class="selectpicker show-tick form-control basic" name="default_header_xss">
+												<select class="form-select" name="default_header_xss">
 												<?PHP
-												echo '<option data-icon="fas fa-ban" data-subtext="(option: \'0\')" value="0"'.($cfg['default_header_xss'] === '0' ? ' selected="selected"' : '').'>'.$lang['wiheadxss1'].'</option>';
-												echo '<option data-icon="fas fa-lock" data-subtext="(option: \'1\')" value="1"'.($cfg['default_header_xss'] === '1' ? ' selected="selected"' : '').'>'.$lang['wiheadxss2'].' - '.$lang['wiheadxss3'].'</option>';
-												echo '<option data-icon="fas fa-shield-alt" data-subtext="(option: \'1; mode=block\') [recommended]" value="1; mode=block"'.($cfg['default_header_xss'] === '1; mode=block' ? ' selected="selected"' : '').'>'.$lang['wiheadxss2'].' - '.$lang['wiheadxss4'].'</option>';
+												echo '<option value="0"'.($cfg['default_header_xss'] === '0' ? ' selected="selected"' : '').'>'.$lang['wiheadxss1'].'</option>';
+												echo '<option value="1"'.($cfg['default_header_xss'] === '1' ? ' selected="selected"' : '').'>'.$lang['wiheadxss2'].' - '.$lang['wiheadxss3'].'</option>';
+												echo '<option value="1; mode=block"'.($cfg['default_header_xss'] === '1; mode=block' ? ' selected="selected"' : '').'>'.$lang['wiheadxss2'].' - '.$lang['wiheadxss4'].'</option>';
 												?>
 												</select>
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wiheadcontypdesc"><?php echo $lang['wiheadcontyp']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wiheadcontypdesc"><?php echo $lang['wiheadcontyp']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
 											<?PHP if ($cfg['default_header_contenttyp'] == 1) {
-												echo '<input class="switch-animate" type="checkbox" checked data-size="mini" name="default_header_contenttyp" value="',$cfg['default_header_contenttyp'],'">';
+												echo '<input class="switch-animate form-check-input" type="checkbox" checked name="default_header_contenttyp" value="',$cfg['default_header_contenttyp'],'">';
 											} else {
-												echo '<input class="switch-animate" type="checkbox" data-size="mini" name="default_header_contenttyp" value="',$cfg['default_header_contenttyp'],'">';
+												echo '<input class="switch-animate form-check-input" type="checkbox" name="default_header_contenttyp" value="',$cfg['default_header_contenttyp'],'">';
 											} ?>
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wiheadframedesc"><?php echo $lang['wiheadframe']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wiheadframedesc"><?php echo $lang['wiheadframe']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
 												<?PHP
-												echo '<select class="selectpicker show-tick form-control basic" id="default_header_frame"'.($cfg['default_header_frame'] === 'DENY' || $cfg['default_header_frame'] === 'SAMEORIGIN' || $cfg['default_header_frame'] == '' ? ' name="default_header_frame"' : '').'>';
-												echo '<option data-icon="fas fa-shield-alt" data-subtext="[recommended]" value="DENY"'.($cfg['default_header_frame'] === 'DENY' ? ' selected="selected"' : '').'>DENY</option>';
-												echo '<option data-icon="fas fa-lock" value="SAMEORIGIN"'.($cfg['default_header_frame'] === 'SAMEORIGIN' ? ' selected="selected"' : '').'>SAMEORIGIN</option>';
-												echo '<option data-icon="fas fa-ban" value=""'.($cfg['default_header_frame'] == '' ? ' selected="selected"' : '').'>'.$lang['wihladmrs0'].'</option>';
-												echo '<optgroup label="'.$lang['input'].'"><option data-icon="fas fa-shield-alt" value="enterURL"'.($cfg['default_header_frame'] != 'DENY' && $cfg['default_header_frame'] != 'SAMEORIGIN' && $cfg['default_header_frame'] != '' ? ' selected="selected"' : '').'>'.$lang['wiheadacao3'].'</option></optgroup></select>';
-												echo '<input id="default_header_frame_value" type="text" placeholder="https://example.com" class="form-control'.($cfg['default_header_frame'] != 'DENY' && $cfg['default_header_frame'] != 'SAMEORIGIN' && $cfg['default_header_frame'] != '' ? '" name="default_header_frame" value="'.$cfg['default_header_frame'].'"' : ' hidden" value=""').'>';
+												echo '<select class="form-select" id="default_header_frame"'.($cfg['default_header_frame'] === 'DENY' || $cfg['default_header_frame'] === 'SAMEORIGIN' || $cfg['default_header_frame'] == '' ? ' name="default_header_frame"' : '').'>';
+												echo '<option value="DENY"'.($cfg['default_header_frame'] === 'DENY' ? ' selected="selected"' : '').'>DENY</option>';
+												echo '<option value="SAMEORIGIN"'.($cfg['default_header_frame'] === 'SAMEORIGIN' ? ' selected="selected"' : '').'>SAMEORIGIN</option>';
+												echo '<option value=""'.($cfg['default_header_frame'] == '' ? ' selected="selected"' : '').'>'.$lang['wihladmrs0'].'</option>';
+												echo '<optgroup label="'.$lang['input'].'"><option value="enterURL"'.($cfg['default_header_frame'] != 'DENY' && $cfg['default_header_frame'] != 'SAMEORIGIN' && $cfg['default_header_frame'] != '' ? ' selected="selected"' : '').'>'.$lang['wiheadacao3'].'</option></optgroup></select>';
+												echo '<input id="default_header_frame_value" type="text" placeholder="https://example.com" class="form-control'.($cfg['default_header_frame'] != 'DENY' && $cfg['default_header_frame'] != 'SAMEORIGIN' && $cfg['default_header_frame'] != '' ? '" name="default_header_frame" value="'.$cfg['default_header_frame'].'"' : ' d-none" value=""').'>';
 												?>
 											</div>
 										</div>
 									</div>
 								</div>
 								<div class="row">&nbsp;</div>
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wicmdlinesecdesc"><?php echo $lang['wicmdlinesec']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wicmdlinesecdesc"><?php echo $lang['wicmdlinesec']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
 									<?PHP if ($cfg['default_cmdline_sec_switch'] == 1) {
-										echo '<input class="switch-animate" type="checkbox" checked data-size="mini" name="default_cmdline_sec_switch" value="',$cfg['default_cmdline_sec_switch'],'">';
+										echo '<input class="switch-animate form-check-input" type="checkbox" checked name="default_cmdline_sec_switch" value="',$cfg['default_cmdline_sec_switch'],'">';
 									} else {
-										echo '<input class="switch-animate" type="checkbox" data-size="mini" name="default_cmdline_sec_switch" value="',$cfg['default_cmdline_sec_switch'],'">';
+										echo '<input class="switch-animate form-check-input" type="checkbox" name="default_cmdline_sec_switch" value="',$cfg['default_cmdline_sec_switch'],'">';
 									} ?>
 									</div>
 								</div>
 								<div class="row">&nbsp;</div>
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wichdbiddesc"><?php echo $lang['wichdbid']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wichdbiddesc"><?php echo $lang['wichdbid']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-lg-8">
 										<?PHP if ($cfg['rankup_client_database_id_change_switch'] == 1) {
-												echo '<input class="switch-animate" type="checkbox" checked data-size="mini" name="rankup_client_database_id_change_switch" value="',$cfg['rankup_client_database_id_change_switch'],'">';
+												echo '<input class="switch-animate form-check-input" type="checkbox" checked name="rankup_client_database_id_change_switch" value="',$cfg['rankup_client_database_id_change_switch'],'">';
 											} else {
-												echo '<input class="switch-animate" type="checkbox" data-size="mini" name="rankup_client_database_id_change_switch" value="',$cfg['rankup_client_database_id_change_switch'],'">';
+												echo '<input class="switch-animate form-check-input" type="checkbox" name="rankup_client_database_id_change_switch" value="',$cfg['rankup_client_database_id_change_switch'],'">';
 											} ?>
 									</div>
 								</div>
 								<div class="row">&nbsp;</div>
-								<div class="panel panel-default">
-									<div class="panel-body">
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#cleancdesc"><?php echo $lang['cleanc']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="card">
+									<div class="card-body">
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#cleancdesc"><?php echo $lang['cleanc']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
 											<?PHP if ($cfg['rankup_clean_clients_switch'] == 1) {
-												echo '<input class="switch-animate" type="checkbox" checked data-size="mini" name="rankup_clean_clients_switch" value="',$cfg['rankup_clean_clients_switch'],'">';
+												echo '<input class="switch-animate form-check-input" type="checkbox" checked name="rankup_clean_clients_switch" value="',$cfg['rankup_clean_clients_switch'],'">';
 											} else {
-												echo '<input class="switch-animate" type="checkbox" data-size="mini" name="rankup_clean_clients_switch" value="',$cfg['rankup_clean_clients_switch'],'">';
+												echo '<input class="switch-animate form-check-input" type="checkbox" name="rankup_clean_clients_switch" value="',$cfg['rankup_clean_clients_switch'],'">';
 											} ?>
 											</div>
 										</div>
 										<div class="row">&nbsp;</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#cleanpdesc"><?php echo $lang['cleanp']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#cleanpdesc"><?php echo $lang['cleanp']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="rankup_clean_clients_period" value="<?php echo $cfg['rankup_clean_clients_period']; ?>">
-												<script>
-												$("input[name='rankup_clean_clients_period']").TouchSpin({
-													min: 1800,
-													max: 9223372036854775807,
-													verticalbuttons: true,
-													prefix: 'Sec.:'
-												});
-												</script>
+												<input type="number" class="form-control" name="rankup_clean_clients_period" value="<?php echo $cfg['rankup_clean_clients_period']; ?>" min="1800" max="9223372036854775807">
 											</div>
 										</div>
 									</div>
@@ -336,14 +321,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['witime']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['witimedesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -352,14 +337,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['widaform']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['widaformdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -368,14 +353,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wilog']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wilogdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -384,14 +369,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['widbg']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['widbgdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -400,14 +385,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wisesssame']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo sprintf($lang['wisesssamedesc'], '<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite" target="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite</a>'); ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -416,14 +401,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wiheadacao']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo sprintf($lang['wiheadacaodesc'], '<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin" target="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin</a>'),'<br><br>',$lang['wiheaddesc1']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -432,14 +417,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wiheadxss']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo sprintf($lang['wiheaddesc'], $lang['wiheadxss'], '<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection" target="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection</a>'); ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -448,14 +433,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wiheadframe']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo sprintf($lang['wiheaddesc'], $lang['wiheadframe'], '<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options" target="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options</a>'),'<br><br>',$lang['wiheaddesc1']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -464,14 +449,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wiheadcontyp']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo sprintf($lang['wiheaddesc'], $lang['wiheadcontyp'], '<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options" target="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options</a>'),'<br><br>',$lang['wiheadcontypdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -480,14 +465,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wicmdlinesec']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wicmdlinesecdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -496,14 +481,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['witsz']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['witszdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -512,14 +497,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wistyle']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo sprintf($lang['wistyledesc'], 'admin@ts-ranksystem.com'); ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -528,14 +513,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wivlang']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wivlangdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -544,14 +529,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wishcolha']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wishcolhadesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -560,14 +545,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wichdbid']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wichdbiddesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -576,14 +561,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['cleanc']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo sprintf($lang['cleancdesc'], '<a href="https://ts-n.net/clientcleaner.php" target="_blank">https://ts-n.net/clientcleaner.php</a>'); ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -592,14 +577,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['cleanp']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['cleanpdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -619,30 +604,26 @@ try {
 	});
 	$('#default_header_frame').on('change', function(e){
 		if(this.value == 'enterURL') {
-			document.getElementById("default_header_frame_value").classList.remove("hidden");
+			document.getElementById("default_header_frame_value").classList.remove("d-none");
 			$('#default_header_frame').attr('name', '');
 			$('#default_header_frame_value').attr('name', 'default_header_frame');
 		} else {
-			document.getElementById("default_header_frame_value").classList.add("hidden");
+			document.getElementById("default_header_frame_value").classList.add("d-none");
 			$('#default_header_frame').attr('name', 'default_header_frame');
 			$('#default_header_frame_value').attr('name', '');
 		}
 	});
 	$('#default_header_origin').on('change', function(e){
 		if(this.value == 'enterURL') {
-			document.getElementById("default_header_origin_value").classList.remove("hidden");
+			document.getElementById("default_header_origin_value").classList.remove("d-none");
 			$('#default_header_origin').attr('name', '');
 			$('#default_header_origin_value').attr('name', 'default_header_origin');
 		} else {
-			document.getElementById("default_header_origin_value").classList.add("hidden");
+			document.getElementById("default_header_origin_value").classList.add("d-none");
 			$('#default_header_origin').attr('name', 'default_header_origin');
 			$('#default_header_origin_value').attr('name', '');
 		}
 	});
-	$("[name='default_header_contenttyp']").bootstrapSwitch();
-	$("[name='default_cmdline_sec_switch']").bootstrapSwitch();
-	$("[name='rankup_client_database_id_change_switch']").bootstrapSwitch();
-	$("[name='rankup_clean_clients_switch']").bootstrapSwitch();
 	</script>
 	</body>
 	</html>

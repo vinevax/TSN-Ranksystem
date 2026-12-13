@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -36,43 +41,35 @@ try {
 				<div class="container-fluid">
 					<div class="row">
 						<div class="col-lg-12">
-							<h1 class="page-header">
+							<h1 class="pb-2 mb-4 border-bottom">
 								<?php echo $lang['winav3'],' ',$lang['wihlset']; ?>
 							</h1>
 						</div>
 					</div>
-					<form class="form-horizontal" name="update" method="POST">
+					<form name="update" method="POST">
 					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="row">
 							<div class="col-md-3"></div>
 							<div class="col-md-6">
 								<div class="row">&nbsp;</div>
-								<div class="panel panel-default">
-									<div class="panel-body">
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wisupidledesc"><?php echo $lang['wisupidle']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="card">
+									<div class="card-body">
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wisupidledesc"><?php echo $lang['wisupidle']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<select class="selectpicker show-tick form-control basic" name="rankup_time_assess_mode">
+												<select class="form-select" name="rankup_time_assess_mode">
 												<?PHP
-												echo '<option data-icon="fas fa-microphone-slash fa-fw" value="0"'; if($cfg['rankup_time_assess_mode']=="0") echo " selected=selected"; echo '><span class="item-margin">',$lang['wishcolot'],'</span></option>';
-												echo '<option data-icon="fas fa-microphone fa-fw" value="1"'; if($cfg['rankup_time_assess_mode']=="1") echo " selected=selected"; echo '><span class="item-margin">',$lang['wishcolat'],'</span></option>';
+												echo '<option value="0"'; if($cfg['rankup_time_assess_mode']=="0") echo " selected=selected"; echo '>',$lang['wishcolot'],'</option>';
+												echo '<option value="1"'; if($cfg['rankup_time_assess_mode']=="1") echo " selected=selected"; echo '>',$lang['wishcolat'],'</option>';
 												?>
 												</select>
 											</div>
 										</div>
 										<div class="row">&nbsp;</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wiignidledesc"><?php echo $lang['wiignidle']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wiignidledesc"><?php echo $lang['wiignidle']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="rankup_ignore_idle_time" value="<?php echo $cfg['rankup_ignore_idle_time']; ?>">
-												<script>
-												$("input[name='rankup_ignore_idle_time']").TouchSpin({
-													min: 0,
-													max: 65535,
-													verticalbuttons: true,
-													prefix: 'Sec.:'
-												});
-												</script>
+												<input type="number" class="form-control" name="rankup_ignore_idle_time" value="<?php echo $cfg['rankup_ignore_idle_time']; ?>" min="0" max="65535">
 											</div>
 										</div>
 									</div>
@@ -96,14 +93,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wisupidle']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wisupidledesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -112,14 +109,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wiignidle']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wiignidledesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>

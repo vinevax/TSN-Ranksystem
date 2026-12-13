@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -61,148 +66,84 @@ try {
 				<div class="container-fluid">
 					<div class="row">
 						<div class="col-lg-12">
-							<h1 class="page-header">
+							<h1 class="pb-2 mb-4 border-bottom">
 								<?php echo $lang['winav6'],' ',$lang['wihlset']; ?>
 							</h1>
 						</div>
 					</div>
-					<form class="form-horizontal" name="update" method="POST">
+					<form name="update" method="POST">
 					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="row">
 							<div class="col-md-6">
-								<div class="panel panel-default">
-									<div class="panel-body">
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wisttidesc"><?php echo $lang['achieve'],' ',$lang['stmy0019']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="card">
+									<div class="card-body">
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wisttidesc"><?php echo $lang['achieve'],' ',$lang['stmy0019']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="stats_time_bronze" value="<?php echo $cfg['stats_time_bronze']; ?>">
-												<script>
-												$("input[name='stats_time_bronze']").TouchSpin({
-													min: 0,
-													max: 2147483647,
-													verticalbuttons: true,
-													prefix: 'Hour(s):'
-												});
-												</script>
+												<input type="number" class="form-control" name="stats_time_bronze" value="<?php echo $cfg['stats_time_bronze']; ?>" min="0" max="2147483647">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wisttidesc"><?php echo $lang['achieve'],' ',$lang['stmy0017']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wisttidesc"><?php echo $lang['achieve'],' ',$lang['stmy0017']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="stats_time_silver" value="<?php echo $cfg['stats_time_silver']; ?>">
-												<script>
-												$("input[name='stats_time_silver']").TouchSpin({
-													min: 0,
-													max: 2147483647,
-													verticalbuttons: true,
-													prefix: 'Hour(s):'
-												});
-												</script>
+												<input type="number" class="form-control" name="stats_time_silver" value="<?php echo $cfg['stats_time_silver']; ?>" min="0" max="2147483647">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wisttidesc"><?php echo $lang['achieve'],' ',$lang['stmy0015']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wisttidesc"><?php echo $lang['achieve'],' ',$lang['stmy0015']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="stats_time_gold" value="<?php echo $cfg['stats_time_gold']; ?>">
-												<script>
-												$("input[name='stats_time_gold']").TouchSpin({
-													min: 0,
-													max: 2147483647,
-													verticalbuttons: true,
-													prefix: 'Hour(s):'
-												});
-												</script>
+												<input type="number" class="form-control" name="stats_time_gold" value="<?php echo $cfg['stats_time_gold']; ?>" min="0" max="2147483647">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wisttidesc"><?php echo $lang['achieve'],' ',$lang['stmy0012']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wisttidesc"><?php echo $lang['achieve'],' ',$lang['stmy0012']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="stats_time_legend" value="<?php echo $cfg['stats_time_legend']; ?>">
-												<script>
-												$("input[name='stats_time_legend']").TouchSpin({
-													min: 0,
-													max: 2147483647,
-													verticalbuttons: true,
-													prefix: 'Hour(s):'
-												});
-												</script>
+												<input type="number" class="form-control" name="stats_time_legend" value="<?php echo $cfg['stats_time_legend']; ?>" min="0" max="2147483647">
 											</div>
 										</div>
 										<div class="row">&nbsp;</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wistcodesc"><?php echo $lang['achieve'],' ',$lang['stmy0028']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wistcodesc"><?php echo $lang['achieve'],' ',$lang['stmy0028']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="stats_connects_bronze" value="<?php echo $cfg['stats_connects_bronze']; ?>">
-												<script>
-												$("input[name='stats_connects_bronze']").TouchSpin({
-													min: 0,
-													max: 2147483647,
-													verticalbuttons: true,
-													prefix: '#'
-												});
-												</script>
+												<input type="number" class="form-control" name="stats_connects_bronze" value="<?php echo $cfg['stats_connects_bronze']; ?>" min="0" max="2147483647">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wistcodesc"><?php echo $lang['achieve'],' ',$lang['stmy0027']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wistcodesc"><?php echo $lang['achieve'],' ',$lang['stmy0027']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="stats_connects_silver" value="<?php echo $cfg['stats_connects_silver']; ?>">
-												<script>
-												$("input[name='stats_connects_silver']").TouchSpin({
-													min: 0,
-													max: 2147483647,
-													verticalbuttons: true,
-													prefix: '#'
-												});
-												</script>
+												<input type="number" class="form-control" name="stats_connects_silver" value="<?php echo $cfg['stats_connects_silver']; ?>" min="0" max="2147483647">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wistcodesc"><?php echo $lang['achieve'],' ',$lang['stmy0026']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wistcodesc"><?php echo $lang['achieve'],' ',$lang['stmy0026']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="stats_connects_gold" value="<?php echo $cfg['stats_connects_gold']; ?>">
-												<script>
-												$("input[name='stats_connects_gold']").TouchSpin({
-													min: 0,
-													max: 2147483647,
-													verticalbuttons: true,
-													prefix: '#'
-												});
-												</script>
+												<input type="number" class="form-control" name="stats_connects_gold" value="<?php echo $cfg['stats_connects_gold']; ?>" min="0" max="2147483647">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wistcodesc"><?php echo $lang['achieve'],' ',$lang['stmy0024']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wistcodesc"><?php echo $lang['achieve'],' ',$lang['stmy0024']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="stats_connects_legend" value="<?php echo $cfg['stats_connects_legend']; ?>">
-												<script>
-												$("input[name='stats_connects_legend']").TouchSpin({
-													min: 0,
-													max: 2147483647,
-													verticalbuttons: true,
-													prefix: '#'
-												});
-												</script>
+												<input type="number" class="form-control" name="stats_connects_legend" value="<?php echo $cfg['stats_connects_legend']; ?>" min="0" max="2147483647">
 											</div>
 										</div>
 									</div>
 								</div>
 							</div>
 							<div class="col-md-6">
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wishnavdesc"><?php echo $lang['wishnav']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wishnavdesc"><?php echo $lang['wishnav']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
 										<?PHP if ($cfg['stats_show_site_navigation_switch'] == 1) {
-											echo '<input class="switch-animate" type="checkbox" checked data-size="mini" name="stats_show_site_navigation_switch" value="',$cfg['stats_show_site_navigation_switch'],'">';
+											echo '<input class="switch-animate form-check-input" type="checkbox" checked name="stats_show_site_navigation_switch" value="',$cfg['stats_show_site_navigation_switch'],'">';
 										} else {
-											echo '<input class="switch-animate" type="checkbox" data-size="mini" name="stats_show_site_navigation_switch" value="',$cfg['stats_show_site_navigation_switch'],'">';
+											echo '<input class="switch-animate form-check-input" type="checkbox" name="stats_show_site_navigation_switch" value="',$cfg['stats_show_site_navigation_switch'],'">';
 										} ?>
 									</div>
 								</div>
 								<div class="row">&nbsp;</div>
 								
-								<div class="form-group expertelement">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wiverifydesc"><?php echo $lang['wiverify']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3 expertelement">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wiverifydesc"><?php echo $lang['wiverify']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
 										<?PHP
 										echo select_channel($channellist, $cfg['teamspeak_verification_channel_id']);
@@ -210,12 +151,12 @@ try {
 									</div>
 								</div>
 								<div class="row">&nbsp;</div>
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wishmaxdesc"><?php echo $lang['wishmax']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wishmaxdesc"><?php echo $lang['wishmax']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
-										<select class="selectpicker show-tick form-control basic" name="stats_show_maxclientsline_switch">
+										<select class="form-select" name="stats_show_maxclientsline_switch">
 										<?PHP
-										echo '<option data-subtext="[default]" value="0"'; if($cfg['stats_show_maxclientsline_switch']=="0") echo " selected=selected"; echo '>',$lang['wishmax0'],'</option>';
+										echo '<option value="0"'; if($cfg['stats_show_maxclientsline_switch']=="0") echo " selected=selected"; echo '>',$lang['wishmax0'],'</option>';
 										echo '<option value="1"'; if($cfg['stats_show_maxclientsline_switch']=="1") echo " selected=selected"; echo '>',$lang['wishmax1'],'</option>';
 										echo '<option value="2"'; if($cfg['stats_show_maxclientsline_switch']=="2") echo " selected=selected"; echo '>',$lang['wishmax2'],'</option>';
 										echo '<option value="3"'; if($cfg['stats_show_maxclientsline_switch']=="3") echo " selected=selected"; echo '>',$lang['wishmax3'],'</option>';
@@ -223,9 +164,9 @@ try {
 										</select>
 									</div>
 								</div>
-								<div class="panel-body">
-									<div class="form-group">
-										<label class="col-sm-4 control-label" data-toggle="modal" data-target="#wimsgsndesc"><?php echo $lang['wimsgsn']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="card-body">
+									<div class="row mb-3">
+										<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#wimsgsndesc"><?php echo $lang['wimsgsn']; ?><i class="help-hover fas fa-question-circle"></i></label>
 										<div class="col-sm-8">
 											<textarea class="form-control" rows="15" name="stats_server_news" maxlength="21588"><?php echo $cfg['stats_server_news']; ?></textarea>
 										</div>
@@ -249,14 +190,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wishnav']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wishnavdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -265,14 +206,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wishmax']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wishmaxdesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -281,14 +222,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['achieve']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wisttidesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -297,14 +238,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['achieve']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wistcodesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -313,14 +254,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wiverify']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wiverifydesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -329,21 +270,18 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wimsgsn']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['wimsgsndesc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
 	</div>
-	<script>
-	$("[name='stats_show_site_navigation_switch']").bootstrapSwitch();
-	</script>
 	</body>
 	</html>
 <?PHP

@@ -2,6 +2,7 @@
 /*
  * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
  * PHP 8.6 compatibility, Docker packaging and removal of the upstream update mechanism.
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
  * See the NOTICE file for details.
  */
 
@@ -361,7 +362,7 @@ function error_handling($msg,$type = NULL) {
 				case 2: echo '<div class="alert alert-warning alert-dismissible">'; break;
 				case 3: echo '<div class="alert alert-danger alert-dismissible">'; break;
 			}
-			echo '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>',$msg_arr[$cnt],'</div>';
+			echo '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',$msg_arr[$cnt],'</div>';
 			$cnt++;
 		}
 	} else {
@@ -372,7 +373,7 @@ function error_handling($msg,$type = NULL) {
 			case 2: echo '<div class="alert alert-warning alert-dismissible">'; break;
 			case 3: echo '<div class="alert alert-danger alert-dismissible">'; break;
 		}
-		echo '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>',$msg,'</div>';
+		echo '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',$msg,'</div>';
 	}
 }
 
@@ -818,70 +819,25 @@ function rem_session_ts3() {
 function select_channel($channellist, $cfg_cid, $multiple=NULL) {
 	if(isset($channellist) && count($channellist)>0) {
 		$options = '';
-		if($multiple == 1) $options = ' multiple=""';
-		$selectbox = '<select class="selectpicker form-control" data-live-search="true" data-actions-box="true"'.$options.' name="channelid[]">';
+		if($multiple == 1) $options = ' multiple';
+		$selectbox = '<select class="form-select"'.$options.' name="channelid[]">';
 		$channelarr = sort_channel_tree($channellist);
-		
 		foreach ($channelarr as $cid => $channel) {
+			$indent = '';
 			if (isset($channel['sub_level'])) {
-				$prefix = '';
-				for($y=0; $y<$channel['sub_level']; $y++) {
-					if(($y + 1) == $channel['sub_level'] && isset($channel['has_childs'])) {
-						$prefix .= '<img src=\'../tsicons/arrow_down.png\' width=\'16\' height=\'16\'>';
-						$prefix2 = '<img class=\'arrowtree\' src=\'../tsicons/arrow_down.png\' width=\'16\' height=\'16\'>';
-					} else {
-						$prefix .= '<img src=\'../tsicons/placeholder.png\' width=\'16\' height=\'16\'>';
-						$prefix2 = '<img src=\'../tsicons/placeholder.png\' width=\'16\' height=\'16\'>';
-					}
-					
-				}
+				$indent = str_repeat('&nbsp;&nbsp;&nbsp;', $channel['sub_level']);
 			}
 			$chname = htmlspecialchars($channel['channel_name']);
-			if (isset($channel['iconid']) && $channel['iconid'] != 0) $iconid=$channel['iconid']."."; else $iconid="placeholder.png";
+			if(preg_match("/\[[^\]]*spacer[^\]]*\]/", $channel['channel_name']) && $channel['pid']==0) {
+				$exploded_chname = explode(']', $channel['channel_name']);
+				$chname = isset($exploded_chname[1]) ? htmlspecialchars($exploded_chname[1]) : '---';
+			}
 			if ($cid != 0) {
-				if($multiple !== 1 && $cid == $cfg_cid || $multiple === 1 && is_array($cfg_cid) && isset($cfg_cid[$cid])) {
-					$selectbox .= '<option selected="selected" data-content="';
-				} else {
-					$selectbox .= '<option data-content="';
+				$selected = '';
+				if(($multiple !== 1 && $cid == $cfg_cid) || ($multiple === 1 && is_array($cfg_cid) && isset($cfg_cid[$cid]))) {
+					$selected = ' selected';
 				}
-				if(preg_match("/\[[^\]]*spacer[^\]]*\]/", $channel['channel_name']) && $channel['pid']==0) {
-					$exploded_chname = explode(']', $channel['channel_name']);
-					$isspacer = FALSE;
-
-					switch($exploded_chname[1]) {
-						case "___":
-							$chname = "<span class='tsspacer5 tsspacercolor tsspacerimg'></span>"; $isspacer = TRUE; break;
-						case "---":
-							$chname = "<span class='tsspacer4 tsspacercolor tsspacerimg'></span>"; $isspacer = TRUE; break;
-						case "...":
-							$chname = "<span class='tsspacer3 tsspacercolor tsspacerimg'></span>"; $isspacer = TRUE; break;
-						case "-.-":
-							$chname = "<span class='tsspacer2 tsspacercolor tsspacerimg'></span>"; $isspacer = TRUE; break;
-						case "-..":
-							$chname = "<span class='tsspacer1 tsspacercolor tsspacerimg'></span>"; $isspacer = TRUE; break;
-						default:
-							$chname = htmlspecialchars($exploded_chname[1]);
-					}
-
-					if($isspacer === FALSE && preg_match("/\[(.*)spacer.*\]/", $channel['channel_name'], $matches)) {
-						switch($matches[1]) {
-							case "*":
-								$postfix = $prefix.$chname.'<span class=\'text-muted labelcid small\'>ID:</span><span class=\'text-muted labelcid2 small\'>'.$cid.'</span>" class="tsspacer margincid"'; break;
-							case "c":
-								$postfix = $prefix2.$chname.'<span class=\'text-muted labelcid small\'>ID:</span><span class=\'text-muted labelcid2 small\'>'.$cid.'</span>" class="tsspacer text-center margincid"'; break;
-							case "r":
-								$postfix = $prefix2.$chname.'<span class=\'text-muted labelcid small\'>ID:</span><span class=\'text-muted labelcid2 small\'>'.$cid.'</span>" class="tsspacer text-right margincid"'; break;
-							default:
-								$postfix = $prefix.$chname.'<span class=\'text-muted labelcid small\'>ID:</span><span class=\'text-muted labelcid2 small\'>'.$cid.'</span>" class="tsspacer margincid"';
-						}
-					} else {
-						$postfix = $prefix.$chname.'<span class=\'text-muted labelcid small\'>ID:</span><span class=\'text-muted labelcid2 small\'>'.$cid.'</span>" class="tsspacer margincid"';
-					}
-					$selectbox .= $postfix;
-				} else {
-					$selectbox .= $prefix.$chname.'<span class=\'text-muted labelcid small\'>ID:</span><span class=\'text-muted labelcid2 small\'>'.$cid.'</span>" class="margincid"';
-				}
-				$selectbox .= ' value="'.$cid.'"></option>';
+				$selectbox .= '<option value="'.$cid.'"'.$selected.'>'.$indent.$chname.' (ID: '.$cid.')</option>';
 			}
 		}
 		$selectbox .= '</select>';
@@ -891,13 +847,7 @@ function select_channel($channellist, $cfg_cid, $multiple=NULL) {
 		$selectbox .= '</textarea>';
 		$selectbox .= '<div class="help-block with-errors"></div>';
 	} else {
-		$selectbox = '<input type="text" class="form-control" name="channelid" value="'.$cfg_cid.'">';
-		$selectbox .= '<script>$("input[name=\'channelid\']").TouchSpin({
-			min: 0,
-			max: 2147483647,
-			verticalbuttons: true,
-			prefix: \'ID:\'
-		});</script>';
+		$selectbox = '<input type="number" min="0" max="2147483647" class="form-control" name="channelid" value="'.$cfg_cid.'">';
 	}
 	return $selectbox;
 }

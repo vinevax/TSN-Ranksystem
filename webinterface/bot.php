@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -166,12 +171,12 @@ try {
 				<div class="container-fluid">
 					<div class="row">
 						<div class="col-lg-12">
-							<h1 class="page-header">
+							<h1 class="pb-2 mb-4 border-bottom">
 								<?PHP echo $lang['wibot4']; ?>
 							</h1>
 						</div>
 					</div>
-					<form class="form-horizontal" name="start" method="POST">
+					<form name="start" method="POST">
 					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="row">&nbsp;</div>
 						<div class="row">
@@ -183,7 +188,7 @@ try {
 						</div>
 						<div class="row">&nbsp;</div>
 					</form>
-					<form class="form-horizontal" name="stop" method="POST">
+					<form name="stop" method="POST">
 					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="row">&nbsp;</div>
 						<div class="row">
@@ -195,7 +200,7 @@ try {
 						</div>
 						<div class="row">&nbsp;</div>
 					</form>
-					<form class="form-horizontal" name="restart" method="POST">
+					<form name="restart" method="POST">
 					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="row">&nbsp;</div>
 						<div class="row">
@@ -214,7 +219,7 @@ try {
 								<?PHP echo $lang['wibot8']; ?>
 							</h4>
 						</div>
-						<form class="form-horizontal" name="logfilter" method="POST">
+						<form name="logfilter" method="POST">
 						<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 						<div class="col-lg-2">
 							<div class="col-sm-12">
@@ -268,8 +273,8 @@ try {
 							</div>
 						</div>
 						<div class="col-lg-2">
-							<div class="col-sm-8 pull-left">
-								<select class="selectpicker show-tick form-control" id="number" name="number" onchange="this.form.submit();">
+							<div class="col-sm-8 float-start">
+								<select class="form-select" id="number" name="number" onchange="this.form.submit();">
 								<?PHP
 								echo '<option value="20"'; if($number_lines=="20") echo " selected=selected"; echo '>20</option>';
 								echo '<option value="50"'; if($number_lines=="50") echo " selected=selected"; echo '>50</option>';

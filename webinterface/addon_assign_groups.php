@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -94,32 +99,32 @@ try {
 				<div class="container-fluid">
 					<div class="row">
 						<div class="col-lg-12">
-							<h1 class="page-header">
+							<h1 class="pb-2 mb-4 border-bottom">
 								<?php echo $lang['stag0001']; ?>
 							</h1>
 						</div>
 					</div>
-					<form class="form-horizontal" name="update" method="POST">
+					<form name="update" method="POST">
 					<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
-					<div class="form-horizontal">
+					<div>
 						<div class="row">
 							<div class="col-md-12">
-								<div class="form-group">
-									<label class="col-sm-12 pointer" data-toggle="modal" data-target="#stag0001desc"><?php echo $lang['wihladm0']; ?><i class="help-hover fas fa-question-circle"></i></label>
-									<div class="panel-body">
+								<div class="row mb-3">
+									<label class="col-sm-12 pointer" data-bs-toggle="modal" data-bs-target="#stag0001desc"><?php echo $lang['wihladm0']; ?><i class="help-hover fas fa-question-circle"></i></label>
+									<div class="card-body">
 									</div>
 								</div>
 							</div>
 							<div class="col-md-3">
 							</div>
 							<div class="col-md-6">
-								<div class="form-group">
-									<label class="col-sm-4 control-label" data-toggle="modal" data-target="#stag0014"><?php echo $lang['stag0013']; ?><i class="help-hover fas fa-question-circle"></i></label>
+								<div class="row mb-3">
+									<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#stag0014"><?php echo $lang['stag0013']; ?><i class="help-hover fas fa-question-circle"></i></label>
 									<div class="col-sm-8">
 									<?PHP if ($addons_config['assign_groups_active']['value'] == '1') {
-										echo '<input class="switch-animate" type="checkbox" checked data-size="mini" name="assign_groups_active" value="',$assign_groups_active,'">';
+										echo '<input class="switch-animate form-check-input" type="checkbox" checked name="assign_groups_active" value="',$assign_groups_active,'">';
 									} else {
-										echo '<input class="switch-animate" type="checkbox" data-size="mini" name="assign_groups_active" value="',$assign_groups_active,'">';
+										echo '<input class="switch-animate form-check-input" type="checkbox" name="assign_groups_active" value="',$assign_groups_active,'">';
 									} ?>
 									</div>
 								</div>
@@ -129,20 +134,20 @@ try {
 							<div class="col-md-3">
 							</div>
 							
-							<div class="col-md-6 hidden onlyforcount" id="template" name="onlyforcount">
-								<div class="panel panel-default">
-									<div class="panel-body">
-										<div class="form-group">
+							<div class="col-md-6 d-none onlyforcount" id="template" name="onlyforcount">
+								<div class="card">
+									<div class="card-body">
+										<div class="row mb-3">
 											<div class="col-sm-1 delete" name="delete"><i class="fas fa-trash" style="margin-top:10px;cursor:pointer;" title="delete this block"></i></div>
-											<label class="col-sm-3 control-label" data-toggle="modal" data-target="#stag0021"><?php echo $lang['stag0020']; ?><i class="help-hover fas fa-question-circle"></i></label>
+											<label class="col-sm-3 col-form-label" data-bs-toggle="modal" data-bs-target="#stag0021"><?php echo $lang['stag0020']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
 												<input type="text" class="form-control" data-pattern="^[a-zA-Z0-9]{1,64}$" data-error="No special characters allowed!" name="temp_assign_groups_name[]" value="" minlength="2" maxlength="65535">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#stag0003"><?php echo $lang['stag0002']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#stag0003"><?php echo $lang['stag0002']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<select class="selectpicker form-control" data-live-search="true" data-actions-box="true" multiple name="temp_assign_groups_groupids[]">
+												<select class="form-select" multiple name="temp_assign_groups_groupids[]">
 												<?PHP
 												foreach ($groupslist as $groupID => $groupParam) {
 													if (isset($groupParam['iconid']) && $groupParam['iconid'] != 0) $iconid=$groupParam['iconid']."."; else $iconid="placeholder.png";
@@ -150,31 +155,23 @@ try {
 													if ($groupParam['type'] == 0) $grouptype=" [TEMPLATE GROUP]"; else $grouptype="";
 													if ($groupParam['type'] == 2) $grouptype=" [QUERY GROUP]";
 													if ($groupID != 0) {
-														echo '<option data-content="<span class=\'item-margin\'><img src=\'../tsicons/',$iconid,$groupParam['ext'],'\' width=\'16\' height=\'16\'></span><span class=\'item-margin\'>',$groupParam['sgidname'],'</span><span class=\'text-muted small item-margin\'>SGID:&nbsp;',$groupID,$grouptype,'</span>" value="',$groupID,'"',$disabled,'></option>';
+														echo '<option value="',$groupID,'"',$disabled,'>',$groupParam['sgidname'],' (SGID: ',$groupID,')',$grouptype,'</option>';
 													}
 												}
 												?>
 												</select>
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#stag0005"><?php echo $lang['stag0004']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#stag0005"><?php echo $lang['stag0004']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
 												<input type="text" class="form-control assign_groups_limit" name="temp_assign_groups_limit[]" value="1">
-												<script>
-												$("input[name='assign_groups_limit[]']").TouchSpin({
-													min: 1,
-													max: 65534,
-													verticalbuttons: true,
-													prefix: 'No.'
-												});
-												</script>
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#stag0018"><?php echo $lang['wiexgrp']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#stag0018"><?php echo $lang['wiexgrp']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<select class="selectpicker form-control" data-live-search="true" data-actions-box="true" multiple name="temp_assign_groups_excepted_groupids[]">
+												<select class="form-select" multiple name="temp_assign_groups_excepted_groupids[]">
 												<?PHP
 												foreach ($groupslist as $groupID => $groupParam) {
 													if (isset($groupParam['iconid']) && $groupParam['iconid'] != 0) $iconid=$groupParam['iconid']."."; else $iconid="placeholder.png";
@@ -182,7 +179,7 @@ try {
 													if ($groupParam['type'] == 0) $grouptype=" [TEMPLATE GROUP]"; else $grouptype="";
 													if ($groupParam['type'] == 2) $grouptype=" [QUERY GROUP]";
 													if ($groupID != 0) {
-														echo '<option data-content="<span class=\'item-margin\'><img src=\'../tsicons/',$iconid,$groupParam['ext'],'\' width=\'16\' height=\'16\'></span><span class=\'item-margin\'>',$groupParam['sgidname'],'</span><span class=\'text-muted small item-margin\'>SGID:&nbsp;',$groupID,$grouptype,'</span>" value="',$groupID,'"',$disabled,'></option>';
+														echo '<option value="',$groupID,'"',$disabled,'>',$groupParam['sgidname'],' (SGID: ',$groupID,')',$grouptype,'</option>';
 													}
 												}
 												?>
@@ -205,19 +202,19 @@ try {
 							foreach($alwgr as $rowid => $value) {
 							?>
 							<div class="col-md-6" name="onlyforcount">
-								<div class="panel panel-default">
-									<div class="panel-body">
-										<div class="form-group">
+								<div class="card">
+									<div class="card-body">
+										<div class="row mb-3">
 											<div class="col-sm-1 delete" name="delete"><i class="fas fa-trash" style="margin-top:10px;cursor:pointer;" title="delete this block"></i></div>
-											<label class="col-sm-3 control-label" data-toggle="modal" data-target="#stag0021"><?php echo $lang['stag0020']; ?><i class="help-hover fas fa-question-circle"></i></label>
+											<label class="col-sm-3 col-form-label" data-bs-toggle="modal" data-bs-target="#stag0021"><?php echo $lang['stag0020']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
 												<input type="text" class="form-control" data-pattern="^[a-zA-Z0-9]{1,64}$" data-error="No special characters allowed!" name="assign_groups_name[]" value="<?php echo $name[$rowid]; ?>" minlength="2" maxlength="65535">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#stag0003"><?php echo $lang['stag0002']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#stag0003"><?php echo $lang['stag0002']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<select class="selectpicker form-control<?PHP if(!isset($alwgr[$rowid]) || $alwgr[$rowid]==NULL) echo " form-control-danger"; ?>" data-live-search="true" data-actions-box="true" multiple name="assign_groups_groupids[<?PHP echo $rowid; ?>][]">
+												<select class="form-select<?PHP if(!isset($alwgr[$rowid]) || $alwgr[$rowid]==NULL) echo " form-control-danger"; ?>" multiple name="assign_groups_groupids[<?PHP echo $rowid; ?>][]">
 												<?PHP
 												$assign_groups_groupids = explode(',', $alwgr[$rowid]);
 												foreach ($groupslist as $groupID => $groupParam) {
@@ -227,31 +224,23 @@ try {
 													if ($groupParam['type'] == 0) $grouptype=" [TEMPLATE GROUP]"; else $grouptype="";
 													if ($groupParam['type'] == 2) $grouptype=" [QUERY GROUP]";
 													if ($groupID != 0) {
-														echo '<option data-content="<span class=\'item-margin\'><img src=\'../tsicons/',$iconid,$groupParam['ext'],'\' width=\'16\' height=\'16\'></span><span class=\'item-margin\'>',$groupParam['sgidname'],'</span><span class=\'text-muted small item-margin\'>SGID:&nbsp;',$groupID,$grouptype,'</span>" value="',$groupID,'"',$selected,$disabled,'></option>';
+														echo '<option value="',$groupID,'"',$selected,$disabled,'>',$groupParam['sgidname'],' (SGID: ',$groupID,')',$grouptype,'</option>';
 													}
 												}
 												?>
 												</select>
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#stag0005"><?php echo $lang['stag0004']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#stag0005"><?php echo $lang['stag0004']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<input type="text" class="form-control" name="assign_groups_limit[]" value="<?php echo $limit[$rowid]; ?>">
-												<script>
-												$("input[name='assign_groups_limit[]']").TouchSpin({
-													min: 1,
-													max: 65534,
-													verticalbuttons: true,
-													prefix: 'No.'
-												});
-												</script>
+												<input type="number" class="form-control" name="assign_groups_limit[]" value="<?php echo $limit[$rowid]; ?>" min="1" max="65534">
 											</div>
 										</div>
-										<div class="form-group">
-											<label class="col-sm-4 control-label" data-toggle="modal" data-target="#stag0018"><?php echo $lang['wiexgrp']; ?><i class="help-hover fas fa-question-circle"></i></label>
+										<div class="row mb-3">
+											<label class="col-sm-4 col-form-label" data-bs-toggle="modal" data-bs-target="#stag0018"><?php echo $lang['wiexgrp']; ?><i class="help-hover fas fa-question-circle"></i></label>
 											<div class="col-sm-8">
-												<select class="selectpicker form-control" data-live-search="true" data-actions-box="true" multiple name="assign_groups_excepted_groupids[<?PHP echo $rowid; ?>][]">
+												<select class="form-select" multiple name="assign_groups_excepted_groupids[<?PHP echo $rowid; ?>][]">
 												<?PHP
 												$assign_groups_excepted_groupids = explode(',', $excgr[$rowid]);
 												foreach ($groupslist as $groupID => $groupParam) {
@@ -261,7 +250,7 @@ try {
 													if ($groupParam['type'] == 0) $grouptype=" [TEMPLATE GROUP]"; else $grouptype="";
 													if ($groupParam['type'] == 2) $grouptype=" [QUERY GROUP]";
 													if ($groupID != 0) {
-														echo '<option data-content="<span class=\'item-margin\'><img src=\'../tsicons/',$iconid,$groupParam['ext'],'\' width=\'16\' height=\'16\'></span><span class=\'item-margin\'>',$groupParam['sgidname'],'</span><span class=\'text-muted small item-margin\'>SGID:&nbsp;',$groupID,$grouptype,'</span>" value="',$groupID,'"',$selected,$disabled,'></option>';
+														echo '<option value="',$groupID,'"',$selected,$disabled,'>',$groupParam['sgidname'],' (SGID: ',$groupID,')',$grouptype,'</option>';
 													}
 												}
 												?>
@@ -276,8 +265,8 @@ try {
 							?>
 							
 							<div class="col-md-6" id="addboostgroup">
-								<div class="panel panel-default">
-								<div class="panel-body">
+								<div class="card">
+								<div class="card-body">
 									<div class="row">&nbsp;</div>
 									<div class="row">&nbsp;</div>
 									<div class="row">&nbsp;</div>
@@ -311,14 +300,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['stag0001']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['stag0001desc']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -327,14 +316,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['stag0002']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['stag0003']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -343,14 +332,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['wiexgrp']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['stag0018']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -359,14 +348,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['stag0004']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['stag0005']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -375,14 +364,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['stag0013']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['stag0014']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -391,14 +380,14 @@ try {
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			<h4 class="modal-title"><?php echo $lang['stag0020']; ?></h4>
 		  </div>
 		  <div class="modal-body">
 			<?php echo $lang['stag0021']; ?>
 		  </div>
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 		  </div>
 		</div>
 	  </div>
@@ -416,21 +405,18 @@ try {
 			pattern: "There should be an error in your value, please check all could be right!"
 		}
 	});
-	$("[name='assign_groups_active']").bootstrapSwitch();
 	function addboostgroup() {
 		var $clone = $("div[id='template']").last().clone();
-		$clone.removeClass("hidden");
+		$clone.removeClass("d-none");
 		$clone.insertBefore("#addboostgroup");
+		if (window.tsnInitSwitches) { window.tsnInitSwitches($clone[0]); }
 		var $cnt = $("div[name='onlyforcount']").length;
 		$cnt = $cnt - 2;		
-		$clone.find('.bootstrap-select').replaceWith(function() { return $('select', this); });
-		$clone.find('select').selectpicker('val', '');
+		$clone.find('select').val('');
 		$("select[name='temp_assign_groups_groupids[]']").last().attr('name', 'assign_groups_groupids[' + $cnt + '][]');	
 		$("input[name='temp_assign_groups_limit[]']").last().attr('name', 'assign_groups_limit[]');
 		$("input[name='temp_assign_groups_name[]']").last().attr('name', 'assign_groups_name[]');
 		$("select[name='temp_assign_groups_excepted_groupids[]']").last().attr('name', 'assign_groups_excepted_groupids[' + $cnt + '][]');
-		$clone.find('.assign_groups_limit').TouchSpin({min: 1,max: 65534,verticalbuttons: true,prefix: 'No.'});
-		$clone.find('.assign_groups_limit').removeClass("assign_groups_limit");
 	};
 	$(document).on("click", ".delete", function(){
 		$(this).parent().parent().parent().parent().remove();

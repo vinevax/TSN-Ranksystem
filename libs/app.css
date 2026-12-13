@@ -1,0 +1,436 @@
+/*
+ * TSN Ranksystem application styles for Bootstrap 5.3.
+ *
+ * Created 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem)
+ * as part of the Bootstrap 3.4.1 to 5.3.3 frontend migration. Replaces the
+ * Bootstrap 3 custom layer that used to be appended to libs/combined_wi.css
+ * and libs/combined_st.css.
+ *
+ * This file is part of the VineVax fork of TSN-Ranksystem and is licensed
+ * under the GNU General Public License, version 3. See LICENSE.
+ */
+
+:root {
+	--tsn-sidebar-width: 225px;
+	--tsn-navbar-height: 56px;
+}
+
+body {
+	padding-top: var(--tsn-navbar-height);
+}
+
+#wrapper {
+	min-height: 100vh;
+	padding-left: 0;
+}
+
+#page-wrapper {
+	min-width: 100%;
+	width: 100%;
+	padding: 0;
+	background-color: #fff;
+}
+
+.huge {
+	line-height: normal;
+	font-size: 40px;
+}
+
+.tophuge {
+	font-size: 200%;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.item-margin {
+	margin-left: 8px;
+}
+
+/* ---------------------------------------------------------------- navbar */
+
+.navbar.tsn-navbar {
+	z-index: 1030;
+}
+
+.top-nav {
+	flex-direction: row;
+	align-items: center;
+	margin-left: auto;
+}
+
+.top-nav > li > a {
+	display: block;
+	padding: 0.5rem 1rem;
+	color: var(--bs-navbar-color);
+	text-decoration: none;
+}
+
+.top-nav > li > a:hover,
+.top-nav > li > a:focus,
+.top-nav > li.show > a {
+	color: #fff;
+	background-color: #000;
+}
+
+.top-nav .dropdown-menu {
+	margin-top: 0;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+
+.dropdown-menu {
+	min-width: 200px;
+}
+
+/* Support the BS3-style <li><a> dropdown markup that is still generated
+ * from PHP strings in a few places. */
+.dropdown-menu > li > a {
+	display: block;
+	clear: both;
+	width: 100%;
+	padding: 0.25rem 1rem;
+	font-weight: 400;
+	color: var(--bs-dropdown-link-color);
+	text-align: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+	background-color: transparent;
+	border: 0;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+	color: var(--bs-dropdown-link-hover-color);
+	background-color: var(--bs-dropdown-link-hover-bg);
+}
+
+.dropdown-menu > li > a > span {
+	margin-left: 8px;
+}
+
+/* --------------------------------------------------------------- sidebar */
+
+.side-nav {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	background-color: #222;
+	list-style: none;
+}
+
+.side-nav > li,
+.side-nav li {
+	list-style: none;
+}
+
+.side-nav li > a {
+	display: block;
+	padding: 10px 15px;
+	color: #adb5bd;
+	text-decoration: none;
+}
+
+.side-nav li > a:hover,
+.side-nav li > a:focus {
+	color: #fff;
+	background-color: #000;
+}
+
+.side-nav > li.active,
+.side-nav li.active {
+	background-color: #000;
+}
+
+.side-nav > li.active > a,
+.side-nav li.active > a {
+	color: #fff;
+}
+
+.side-nav > li > ul {
+	padding: 0;
+}
+
+.side-nav > li > ul > li > a {
+	padding-left: 38px;
+}
+
+.side-nav .dropdown-divider {
+	margin: 5px 0;
+	border-color: #343a40;
+}
+
+.side-nav .badge {
+	display: block;
+	padding: 10px 15px;
+	font-size: 1rem;
+	font-weight: 400;
+	white-space: normal;
+	text-align: left;
+}
+
+@media (min-width: 992px) {
+	#wrapper {
+		padding-left: var(--tsn-sidebar-width);
+	}
+
+	#page-wrapper {
+		padding: 10px;
+	}
+
+	.side-nav {
+		position: fixed;
+		top: var(--tsn-navbar-height);
+		bottom: 0;
+		left: 0;
+		width: var(--tsn-sidebar-width);
+		padding-bottom: 40px;
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+}
+
+@media (max-width: 991.98px) {
+	.side-nav {
+		max-height: calc(100vh - var(--tsn-navbar-height));
+		overflow-y: auto;
+	}
+}
+
+/* --------------------------------------------------------------- panels */
+
+.card-primary > .card-header {
+	color: #fff;
+	background-color: var(--bs-primary);
+	border-color: var(--bs-primary);
+}
+
+.card-green {
+	border-color: #5cb85c;
+}
+
+.card-green > .card-header {
+	color: #fff;
+	background-color: #5cb85c;
+	border-color: #5cb85c;
+}
+
+.card-red {
+	border-color: #d9534f;
+}
+
+.card-red > .card-header {
+	color: #fff;
+	background-color: #d9534f;
+	border-color: #d9534f;
+}
+
+.card-yellow {
+	border-color: #f0ad4e;
+}
+
+.card-yellow > .card-header {
+	color: #fff;
+	background-color: #f0ad4e;
+	border-color: #f0ad4e;
+}
+
+/* ----------------------------------------------------------- forms/misc */
+
+.pointer {
+	cursor: pointer;
+}
+
+.required {
+	background: #ffffe6;
+}
+
+.help-hover {
+	display: none;
+	margin-left: 5px;
+}
+
+.col-form-label:hover .help-hover,
+.mb-3:hover .help-hover,
+.row:hover .help-hover {
+	display: inline;
+	cursor: pointer;
+}
+
+.help-block {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: 0.875em;
+}
+
+.has-error .help-block,
+.has-danger .help-block {
+	color: var(--bs-danger);
+}
+
+.has-success .help-block {
+	color: var(--bs-success);
+}
+
+.has-error .form-control,
+.has-error .form-select,
+.has-danger .form-control,
+.has-danger .form-select,
+.has-error.form-control,
+.has-error.form-select,
+.has-danger.form-control,
+.has-danger.form-select {
+	border-color: var(--bs-danger);
+}
+
+.has-success .form-control,
+.has-success .form-select,
+.has-success.form-control,
+.has-success.form-select {
+	border-color: var(--bs-success);
+}
+
+.form-control-danger {
+	border: 1px solid red !important;
+	box-shadow: 0 0 5px 3px rgba(255, 0, 0, 0.2);
+}
+
+.form-check.form-switch {
+	min-height: 0;
+	margin: 0;
+}
+
+.form-check.form-switch .form-check-label {
+	margin-left: 0.5rem;
+}
+
+/* Required-field marker used by the settings forms. */
+.required-field-block,
+.required-field-block-spin {
+	position: relative;
+}
+
+.required-field-block .required-icon,
+.required-field-block-spin .required-icon {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 10;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	margin: 0;
+	color: rgba(0, 0, 0, 0.65);
+	text-align: center;
+	text-transform: uppercase;
+	background-color: transparent;
+	border-color: #ccc;
+	border-radius: 0.325em;
+}
+
+.required-field-block .required-icon:after,
+.required-field-block-spin .required-icon:after {
+	position: absolute;
+	top: 1px;
+	right: 16px;
+	z-index: -1;
+	width: 0;
+	height: 0;
+	content: "";
+	border-color: transparent;
+	border-right-color: inherit;
+	border-style: solid;
+	border-width: 0 20px 20px 0;
+}
+
+.alertbot {
+	padding: 14px;
+	margin-bottom: 20px;
+	border: 1px solid transparent;
+}
+
+.modal-xl {
+	max-width: 1200px;
+}
+
+.stats-sticky-header {
+	top: var(--tsn-navbar-height);
+	z-index: 1010;
+	background-color: var(--bs-body-bg);
+}
+
+/* ---------------------------------------------------------- statistics */
+
+.stats_list_rankup tbody > tr > td,
+.stats_list_rankup thead > tr > th {
+	padding-top: 10px !important;
+	line-height: 2 !important;
+	text-align: center;
+	border: none !important;
+}
+
+footer {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 2em;
+	margin-right: 0.5em;
+	font-size: 1em;
+	color: #fff;
+	background-color: #222;
+}
+
+footer > span > a,
+footer > span > a:hover,
+footer > span > a:visited {
+	color: #fff;
+}
+
+footer > span.footer-seperator {
+	content: "•";
+}
+
+#donut_time_color_1 { color: #0b62a4; }
+#donut_time_color_2 { color: #3980b5; }
+#donut_version_color_1 { color: #5cb85c; }
+#donut_version_color_2 { color: #73C773; }
+#donut_version_color_3 { color: #8DD68D; }
+#donut_version_color_4 { color: #AAE6AA; }
+#donut_version_color_5 { color: #C9F5C9; }
+#donut_version_color_6 { color: #E6FFE6; }
+#donut_nation_color_1 { color: #f0ad4e; }
+#donut_nation_color_2 { color: #ffc675; }
+#donut_nation_color_3 { color: #fecf8d; }
+#donut_nation_color_4 { color: #ffdfb1; }
+#donut_nation_color_5 { color: #fce8cb; }
+#donut_nation_color_6 { color: #fdf3e5; }
+#donut_platform_color_1 { color: #d9534f; }
+#donut_platform_color_2 { color: #FF4040; }
+#donut_platform_color_3 { color: #FF5050; }
+#donut_platform_color_4 { color: #FF6060; }
+#donut_platform_color_5 { color: #FF7070; }
+#donut_platform_color_6 { color: #FF8080; }
+#graph_lineColors_1 { color: #0b62a4; }
+#graph_lineColors_2 { color: #7a92a3; }
+#graph_pointFillColors_1 { color: #3980b5; }
+#graph_pointFillColors_2 { color: #98aab7; }
+#graph_pointStrokeColors_1 { color: #0b62a4; }
+#graph_pointStrokeColors_2 { color: #7a92a3; }
+#graph_fillOpacity { opacity: 0.4; }
+.graph_tooltip_client_color { color: #0b62a4; }
+.graph_tooltip_channel_color { color: #7a92a3; }
+
+.flot-chart {
+	display: block;
+	height: 400px;
+}
+
+.flot-chart-content {
+	width: 100%;
+	height: 100%;
+}
+
+svg {
+	min-width: 18px;
+	min-height: 18px;
+}

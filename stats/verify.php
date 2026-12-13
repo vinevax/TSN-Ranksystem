@@ -2,6 +2,7 @@
 /*
  * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
  * PHP 8.6 compatibility, Docker packaging and removal of the upstream update mechanism.
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
  * See the NOTICE file for details.
  */
 require_once('_preload.php');
@@ -135,7 +136,7 @@ try {
 							</div>
 							<div class="modal-body">
 								<div class="row">
-									<div class="col-xs-12">
+									<div class="col-12">
 										<form name="verify" method="POST">
 											<?PHP
 											if(isset($_SESSION[$rspathhex.'connected']) && $_SESSION[$rspathhex.'connected'] == 0 || !isset($_SESSION[$rspathhex.'connected'])) {
@@ -157,9 +158,9 @@ try {
 											} else {
 												echo '1. '.$lang['stve0008'];
 											} ?></p>
-											<div class="form-group">
+											<div class="mb-3">
 												<div class="input-group col-sm-12">
-													<select class="selectpicker show-tick form-control" name="uuid" id="uuid" onchange="this.form.submit();">
+													<select class="form-select" name="uuid" id="uuid" onchange="this.form.submit();">
 														<?PHP
 														if(isset($_SESSION[$rspathhex.'multiple']) && count($_SESSION[$rspathhex.'multiple']) == 0 || !isset($_SESSION[$rspathhex.'multiple'])) {
 															echo '<option disabled value="" selected>'.$lang['verify0004'].'</option>';
@@ -168,7 +169,7 @@ try {
 															if(!isset($_SESSION[$rspathhex.'temp_uuid'])) echo ' selected','>',$lang['stve0009'];
 															echo '</option>';
 															foreach($_SESSION[$rspathhex.'multiple'] as $uuid => $nickname) {
-																echo '<option data-subtext="',$uuid,'" value="',$uuid,'"';
+																echo '<option value="',$uuid,'"';
 																if(isset($_SESSION[$rspathhex.'temp_uuid']) && $_SESSION[$rspathhex.'temp_uuid'] == $uuid) echo ' selected'; echo '>',htmlspecialchars($nickname),'</option>';
 															}
 														}
@@ -183,15 +184,15 @@ try {
 												echo '2. '.$lang['stve0010'];
 											}
 											?></p>
-											<div class="form-group">
+											<div class="mb-3">
 												<div class="input-group">
-													<span class="input-group-addon"><?PHP echo $lang['stve0011']; ?></span>
+													<span class="input-group-text"><?PHP echo $lang['stve0011']; ?></span>
 													<input type="text" class="form-control" name="token" placeholder="" maxlength="64">
 												</div>
 											</div>
 											<br>
 											<p>
-												<button type="submit" class="btn btn-success btn-block" name="verify"><?PHP echo $lang['stve0012']; ?></button>
+												<button type="submit" class="btn btn-success w-100" name="verify"><?PHP echo $lang['stve0012']; ?></button>
 											</p>
 										</form>
 									</div>

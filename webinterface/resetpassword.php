@@ -1,4 +1,9 @@
 <?PHP
+/*
+ * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
+ * See the NOTICE file for details.
+ */
 require_once('_preload.php');
 
 try {
@@ -94,7 +99,7 @@ try {
 							</div>
 							<div class="modal-body">
 								<div class="row">
-									<div class="col-xs-12">
+									<div class="col-12">
 										<form id="resetForm" method="POST">
 										<input type="hidden" name="csrf_token" value="<?PHP echo $csrf_token; ?>">
 											<p><?PHP echo $lang['wirtpw8']; ?></p>
@@ -107,7 +112,7 @@ try {
 											</p>
 											<br>
 											<p>
-												<button type="submit" class="btn btn-success btn-block" name="resetpw"><?PHP echo $lang['wirtpw7']; ?></button>
+												<button type="submit" class="btn btn-success w-100" name="resetpw"><?PHP echo $lang['wirtpw7']; ?></button>
 											</p>
 										</form>
 									</div>

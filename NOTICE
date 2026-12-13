@@ -94,6 +94,63 @@ webinterface/index.php
 webinterface/other.php
     Removed the update-channel setting.
 
+styles/TSN_DarkReader/ST.css, styles/TSN_DarkReader/WI.css
+    Rewritten for Bootstrap 5.3 as part of the frontend migration.
+
+
+
+Bootstrap 5.3 frontend migration (2026-12-13)
+---------------------------------------------
+
+All HTML-emitting application pages were migrated from Bootstrap 3.4.1 to
+Bootstrap 5.3.3. Panels became cards, Bootstrap 3 grid/utility/form/badge
+classes were replaced, navbars and dropdowns were rebuilt for the data-bs-*
+API, and Bootstrap-Switch, Bootstrap-Select, TouchSpin and Datepicker were
+replaced with native Bootstrap 5 controls. The list below also includes files
+that were listed earlier in this NOTICE and were modified again.
+
+    install.php
+    other/_functions.php
+    stats/_nav.php
+    stats/assign_groups.php
+    stats/imprint.php
+    stats/index.php
+    stats/info.php
+    stats/list_rankup.php
+    stats/my_stats.php
+    stats/nations.php
+    stats/platforms.php
+    stats/privacy_policy.php
+    stats/top_all.php
+    stats/top_month.php
+    stats/top_week.php
+    stats/verify.php
+    stats/versions.php
+    webinterface/_nav.php
+    webinterface/addon_assign_groups.php
+    webinterface/addon_channelinfo_toplist.php
+    webinterface/admin_addtime.php
+    webinterface/admin_delclient.php
+    webinterface/admin_mrgclient.php
+    webinterface/admin_remtime.php
+    webinterface/api.php
+    webinterface/boost.php
+    webinterface/bot.php
+    webinterface/changepassword.php
+    webinterface/core.php
+    webinterface/db.php
+    webinterface/except.php
+    webinterface/export.php
+    webinterface/imprint.php
+    webinterface/index.php
+    webinterface/msg.php
+    webinterface/other.php
+    webinterface/rank.php
+    webinterface/ranklist.php
+    webinterface/reset.php
+    webinterface/resetpassword.php
+    webinterface/stats.php
+    webinterface/ts.php
 
 Bundled libraries
 -----------------
@@ -131,6 +188,18 @@ libs/ts3_lib/ (TeamSpeak 3 PHP Framework, GPL-3.0-or-later)
         libs/ts3_lib/Adapter/ServerQuery.php
 
 
+Frontend libraries (vendored, unmodified)
+-----------------------------------------
+
+libs/bootstrap.min.css, libs/bootstrap.bundle.min.js (Bootstrap 5.3.3, MIT)
+libs/jquery.min.js (jQuery 3.7.1, MIT)
+libs/raphael.min.js (Raphaël 2.3.0, MIT)
+libs/morris.min.js, libs/morris.css (morris.js 0.5.1, BSD-2-Clause)
+libs/flag-icon.min.css (flag-icon-css 3.5.0, MIT)
+libs/validator.min.js (Bootstrap Validator, MIT)
+    These files were added or refreshed for the Bootstrap 5.3 migration. Their
+    upstream copyright and license notices are retained in the files themselves.
+
 Added and deleted files
 -----------------------
 
@@ -143,5 +212,16 @@ Added:
         Docker packaging for the web interface and bot, and a workflow that
         publishes the image to the GitHub Container Registry.
 
+    libs/bootstrap.min.css, libs/bootstrap.bundle.min.js, libs/jquery.min.js,
+    libs/raphael.min.js, libs/morris.min.js, libs/morris.css,
+    libs/flag-icon.min.css, libs/validator.min.js
+        Vendored frontend libraries for the Bootstrap 5.3 migration.
+    libs/app.css, libs/app.js
+        New application stylesheet and behaviour layer that replaces the old
+        combined Bootstrap 3 custom assets. Licensed GPL-3.0 like the application.
+
 Deleted:
+    libs/combined_wi.css, libs/combined_st.css, libs/combined_wi.js,
+    libs/qb.js, libs/qbh_bsw.js, libs/qbh_bse.js, libs/qbrm.js
+        Replaced by the Bootstrap 5.3 frontend assets.
     update/ (upstream self-updater includes)

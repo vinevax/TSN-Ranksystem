@@ -2,6 +2,7 @@
 /*
  * Modified 2026-12-12 to 2026-12-13 by VineVax (https://github.com/vinevax/TSN-Ranksystem):
  * PHP 8.6 compatibility, Docker packaging and removal of the upstream update mechanism.
+ * Bootstrap 3.4.1 to 5.3.3 frontend migration.
  * See the NOTICE file for details.
  */
 $job_check = $mysqlcon->query("SELECT * FROM `$dbname`.`job_check`")->fetchAll(PDO::FETCH_UNIQUE|PDO::FETCH_ASSOC);
@@ -146,42 +147,28 @@ if(!isset($_GET["user"])) {
 	<meta name="version" content="<?PHP echo $cfg['version_current_using']; ?>">
 	<link rel="icon" href="../tsicons/rs.png">
 	<title>TSN Ranksystem - ts-ranksystem.com</title>
-	<link href="../libs/combined_st.css?v=<?PHP echo $cfg['version_current_using']; ?>" rel="stylesheet">
+	<link href="../libs/bootstrap.min.css?v=<?PHP echo $cfg['version_current_using']; ?>" rel="stylesheet">
+	<link href="../libs/flag-icon.min.css?v=<?PHP echo $cfg['version_current_using']; ?>" rel="stylesheet">
+	<link href="../libs/app.css?v=<?PHP echo $cfg['version_current_using']; ?>" rel="stylesheet">
+	<link href="../libs/morris.css?v=<?PHP echo $cfg['version_current_using']; ?>" rel="stylesheet">
 <?PHP
 	if ($GLOBALS['style'] != NULL && is_file(dirname(__DIR__).DIRECTORY_SEPARATOR.'styles'.DIRECTORY_SEPARATOR.$GLOBALS['style'].DIRECTORY_SEPARATOR.'ST.css')) {
 		echo '<link href="../styles'.DIRECTORY_SEPARATOR.$GLOBALS['style'].DIRECTORY_SEPARATOR.'ST.css?v='.$cfg['version_current_using'].'" rel="stylesheet">';
 	}
-	switch(basename($_SERVER['SCRIPT_NAME'])) {
-		case "index.php":
-			?><script>!function(e,t,r){function n(){for(;d[0]&&"loaded"==d[0][f];)c=d.shift(),c[o]=!i.parentNode.insertBefore(c,i)}for(var s,a,c,d=[],i=e.scripts[0],o="onreadystatechange",f="readyState";s=r.shift();)a=e.createElement(t),"async"in i?(a.async=!1,e.head.appendChild(a)):i[f]?(d.push(a),a[o]=n):e.write("<"+t+' src="'+s+'" defer></'+t+">"),a.src=s}(document,"script",['../libs/qbrm.js?v=<?PHP echo $cfg['version_current_using']; ?>','../libs/statsindex.js?v=<?PHP echo $cfg['version_current_using']; ?>','../libs/fa.js?v=<?PHP echo $cfg['version_current_using']; ?>'])</script><?PHP
-			break;
-		case "assign_groups.php":
-			?><script src="../libs/qbh_bsw.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
-			<script>!function(e,t,r){function n(){for(;d[0]&&"loaded"==d[0][f];)c=d.shift(),c[o]=!i.parentNode.insertBefore(c,i)}for(var s,a,c,d=[],i=e.scripts[0],o="onreadystatechange",f="readyState";s=r.shift();)a=e.createElement(t),"defer"in i?(a.async=!1,e.head.appendChild(a)):i[f]?(d.push(a),a[o]=n):e.write("<"+t+' src="'+s+'" defer></'+t+">"),a.src=s}(document,"script",['../libs/fa.js?v=<?PHP echo $cfg['version_current_using']; ?>'])</script><?PHP
-			break;
-		case "top_all.php":
-			?><script src="../libs/qbrm.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
-			<script>!function(e,t,r){function n(){for(;d[0]&&"loaded"==d[0][f];)c=d.shift(),c[o]=!i.parentNode.insertBefore(c,i)}for(var s,a,c,d=[],i=e.scripts[0],o="onreadystatechange",f="readyState";s=r.shift();)a=e.createElement(t),"defer"in i?(a.async=!1,e.head.appendChild(a)):i[f]?(d.push(a),a[o]=n):e.write("<"+t+' src="'+s+'" defer></'+t+">"),a.src=s}(document,"script",['../libs/fa.js?v=<?PHP echo $cfg['version_current_using']; ?>'])</script><?PHP
-			break;
-		case "top_month.php":
-			?><script src="../libs/qbrm.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
-			<script>!function(e,t,r){function n(){for(;d[0]&&"loaded"==d[0][f];)c=d.shift(),c[o]=!i.parentNode.insertBefore(c,i)}for(var s,a,c,d=[],i=e.scripts[0],o="onreadystatechange",f="readyState";s=r.shift();)a=e.createElement(t),"defer"in i?(a.async=!1,e.head.appendChild(a)):i[f]?(d.push(a),a[o]=n):e.write("<"+t+' src="'+s+'" defer></'+t+">"),a.src=s}(document,"script",['../libs/fa.js?v=<?PHP echo $cfg['version_current_using']; ?>'])</script><?PHP
-			break;
-		case "top_week.php":
-			?><script src="../libs/qbrm.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
-			<script>!function(e,t,r){function n(){for(;d[0]&&"loaded"==d[0][f];)c=d.shift(),c[o]=!i.parentNode.insertBefore(c,i)}for(var s,a,c,d=[],i=e.scripts[0],o="onreadystatechange",f="readyState";s=r.shift();)a=e.createElement(t),"defer"in i?(a.async=!1,e.head.appendChild(a)):i[f]?(d.push(a),a[o]=n):e.write("<"+t+' src="'+s+'" defer></'+t+">"),a.src=s}(document,"script",['../libs/fa.js?v=<?PHP echo $cfg['version_current_using']; ?>'])</script><?PHP
-			break;
-		case "verify.php":
-			?><script src="../libs/qbh_bse.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
-			<script>!function(e,t,r){function n(){for(;d[0]&&"loaded"==d[0][f];)c=d.shift(),c[o]=!i.parentNode.insertBefore(c,i)}for(var s,a,c,d=[],i=e.scripts[0],o="onreadystatechange",f="readyState";s=r.shift();)a=e.createElement(t),"defer"in i?(a.async=!1,e.head.appendChild(a)):i[f]?(d.push(a),a[o]=n):e.write("<"+t+' src="'+s+'" defer></'+t+">"),a.src=s}(document,"script",['../libs/fa.js?v=<?PHP echo $cfg['version_current_using']; ?>'])</script><?PHP
-			break;
-		case "list_rankup.php":
-			?><script>!function(e,t,r){function n(){for(;d[0]&&"loaded"==d[0][f];)c=d.shift(),c[o]=!i.parentNode.insertBefore(c,i)}for(var s,a,c,d=[],i=e.scripts[0],o="onreadystatechange",f="readyState";s=r.shift();)a=e.createElement(t),"async"in i?(a.async=!1,e.head.appendChild(a)):i[f]?(d.push(a),a[o]=n):e.write("<"+t+' src="'+s+'" defer></'+t+">"),a.src=s}(document,"script",['../libs/qb.js?v=<?PHP echo $cfg['version_current_using']; ?>','../libs/fa.js?v=<?PHP echo $cfg['version_current_using']; ?>'])</script><?PHP
-			break;
-		default:
-			?><script src="../libs/qb.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
-			<script>!function(e,t,r){function n(){for(;d[0]&&"loaded"==d[0][f];)c=d.shift(),c[o]=!i.parentNode.insertBefore(c,i)}for(var s,a,c,d=[],i=e.scripts[0],o="onreadystatechange",f="readyState";s=r.shift();)a=e.createElement(t),"defer"in i?(a.async=!1,e.head.appendChild(a)):i[f]?(d.push(a),a[o]=n):e.write("<"+t+' src="'+s+'" defer></'+t+">"),a.src=s}(document,"script",['../libs/fa.js?v=<?PHP echo $cfg['version_current_using']; ?>'])</script><?PHP
-	} ?>
+?>
+	<script src="../libs/jquery.min.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
+	<script src="../libs/bootstrap.bundle.min.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
+	<script src="../libs/fa.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
+<?PHP
+	$current_script = basename($_SERVER['SCRIPT_NAME']);
+	if (in_array($current_script, array("index.php", "top_week.php", "top_month.php", "top_all.php"))) { ?>
+	<script src="../libs/raphael.min.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
+	<script src="../libs/morris.min.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
+<?PHP }
+	if ($current_script == "index.php") { ?>
+	<script src="../libs/statsindex.js?v=<?PHP echo $cfg['version_current_using']; ?>" defer></script>
+<?PHP } ?>
+	<script src="../libs/app.js?v=<?PHP echo $cfg['version_current_using']; ?>"></script>
 	<?PHP if ($GLOBALS['style'] != NULL && is_file(dirname(__DIR__).DIRECTORY_SEPARATOR.'styles'.DIRECTORY_SEPARATOR.$GLOBALS['style'].DIRECTORY_SEPARATOR.'ST.js')) {
 		echo '<script src="../styles'.DIRECTORY_SEPARATOR.$GLOBALS['style'].DIRECTORY_SEPARATOR.'/ST.js?v='.$cfg['version_current_using'].'"></script>';
 	}
@@ -193,14 +180,14 @@ if(!isset($_GET["user"])) {
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					<h4 class="modal-title"><?PHP echo $lang['stnv0001']; ?></h4>
 				</div>
 				<div class="modal-body">
 					<p><?PHP echo $cfg['stats_server_news']; ?></p>
 				</div>
 				<div class="modal-footer">
-					<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 				</div>
 			</div>
 		</div>
@@ -209,7 +196,7 @@ if(!isset($_GET["user"])) {
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					<h4 class="modal-title"><?PHP echo $lang['stnv0003']; ?></h4>
 				</div>
 				<div class="modal-body">
@@ -219,7 +206,7 @@ if(!isset($_GET["user"])) {
 				<div class="modal-footer">
 					<form method="post">
 							<button class="btn btn-primary" type="submit" name="refresh"><?PHP echo $lang['stnv0006']; ?></button>
-							<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 					</form>
 				</div>
 			</div>
@@ -229,7 +216,7 @@ if(!isset($_GET["user"])) {
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					<h4 class="modal-title"><?PHP echo $lang['stnv0016']; ?></h4>
 				</div>
 				<div class="modal-body">
@@ -237,7 +224,7 @@ if(!isset($_GET["user"])) {
 					<p><?PHP echo $lang['stnv0018']; ?></p>
 				</div>
 				<div class="modal-footer">
-					<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 				</div>
 			</div>
 		</div>
@@ -246,7 +233,7 @@ if(!isset($_GET["user"])) {
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					<h4 class="modal-title"><?PHP echo $lang['stnv0019']; ?></h4>
 				</div>
 				<div class="modal-body">
@@ -257,7 +244,7 @@ if(!isset($_GET["user"])) {
 					<br>
 				</div>
 				<div class="modal-footer">
-					<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 				</div>
 			</div>
 		</div>
@@ -266,7 +253,7 @@ if(!isset($_GET["user"])) {
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					<h4 class="modal-title">Filter options - Search function</h4>
 				</div>
 				<div class="modal-body">
@@ -293,7 +280,7 @@ if(!isset($_GET["user"])) {
 					<br>
 				</div>
 				<div class="modal-footer">
-					<button type="button" class="btn btn-default" data-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?PHP echo $lang['stnv0002']; ?></button>
 				</div>
 			</div>
 		</div>
@@ -302,26 +289,25 @@ if(!isset($_GET["user"])) {
 	if($cfg['stats_show_site_navigation_switch'] == 1) {
 ?>
 	<div id="wrapper">
-		<nav class="navbar navbar-inverse navbar-fixed-top">
-			<div class="navbar-header">
-				<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
-					<span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
-				</button>
+		<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top tsn-navbar">
+			<div class="container-fluid">
 				<a class="navbar-brand" href="index.php"><?PHP echo $lang['stnv0024']; ?></a>
-			</div>
+				<button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#statsNavbar" aria-controls="statsNavbar" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="statsNavbar">
 			<?PHP if(basename($_SERVER['SCRIPT_NAME']) == "list_rankup.php") { ?>
-			<ul class="nav navbar-left top-nav">
-				<li class="navbar-form navbar-left dropdown">
+			<ul class="navbar-nav me-auto top-nav">
+				<li class="d-flex align-items-center dropdown">
 					<div class="btn-group">
-						<a href="#filteroptions" data-toggle="modal" class="btn btn-primary">
+						<a href="#filteroptions" data-bs-toggle="modal" class="btn btn-primary">
 							<span class="fas fa-info-circle" aria-hidden="true"></span>
 						</a>
 					</div>
 				</li>
-				<li class="navbar-form navbar-right dropdown" title="<?PHP echo $lang['stnv0025'] ?>">
-					<button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+				<li class="d-flex align-items-center dropdown" title="<?PHP echo $lang['stnv0025'] ?>">
+					<button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
 						<?PHP echo $user_pro_seite; ?>
-						<span class="item-margin"><i class="fas fa-caret-down"></i></span>
 					</button>
 					<ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
 						<li role="presentation"><a role="menuitem" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=50&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">50</a></li>
@@ -331,14 +317,14 @@ if(!isset($_GET["user"])) {
 						<?PHP if(isset($sumentries[0]) && $sumentries[0] > 1000) { ?>
 							<li role="presentation"><a role="menuitem" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=1000&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>">1000</a></li>
 						<?PHP } else { ?>
-							<li role="separator" class="divider"></li>
+							<li><hr class="dropdown-divider"></li>
 							<li role="presentation"><a role="menuitem" href="<?PHP echo "?sort=$keysort&amp;order=$keyorder&amp;user=all&amp;lang={$cfg['default_language']}&amp;search=$getstring"; ?>"><?PHP echo $lang['stnv0026']; ?></a></li>
 						<?PHP } ?>
 					</ul>
 				</li>
-				<li class="navbar-form navbar-right">
-					<form method="post">
-						<div class="form-group">
+				<li class="d-flex align-items-center">
+					<form method="post" class="d-flex gap-2">
+						<div>
 							<input class="form-control" type="text" name="usersuche" placeholder="Search"<?PHP if(isset($getstring)) echo ' value="'.rawurldecode($getstring).'"'; ?>>
 						</div>
 						<button class="btn btn-primary" type="submit" name="username"><span class="fas fa-search" aria-hidden="true"></span></button>
@@ -346,15 +332,15 @@ if(!isset($_GET["user"])) {
 				</li>
 			</ul>
 			<?PHP } ?>
-			<ul class="nav navbar-right top-nav">
+			<ul class="navbar-nav ms-auto top-nav">
 				<?PHP
 				if((time() - $job_check['calc_user_lastscan']['timestamp']) > 600) { ?>
-				<li class="navbar-form navbar-left">
-					<span class="label label-warning"><?PHP echo $lang['stnv0027']; ?></span>
+				<li class="d-flex align-items-center">
+					<span class="badge text-bg-warning"><?PHP echo $lang['stnv0027']; ?></span>
 				</li>
 				<?PHP } ?>
 				<li class="dropdown">
-					<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i><?PHP
+					<a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-user"></i><?PHP
 					echo '<span class="item-margin"></span>';
 					if(isset($_SESSION[$rspathhex.'tsname'])) echo $_SESSION[$rspathhex.'tsname'];
 					?><span class="item-margin"><i class="fas fa-caret-down fa-fw"></i></span></a>
@@ -383,13 +369,13 @@ if(!isset($_GET["user"])) {
 						}
 						?>
 						<li>
-							<a href="#myModal2" data-toggle="modal"><i class="fas fa-sync fa-fw"></i><span class="item-margin">Refresh Session</span></a>
+							<a href="#myModal2" data-bs-toggle="modal"><i class="fas fa-sync fa-fw"></i><span class="item-margin">Refresh Session</span></a>
 						</li>
 						<li>
 							<a href="my_stats.php"><i class="fas fa-chart-bar fa-fw"></i><span class="item-margin"><?PHP echo $lang['stmy0001']; ?></span></a>
 						</li>
 						<li>
-							<a href="#myModal" data-toggle="modal"><i class="fas fa-envelope fa-fw"></i><span class="item-margin"><?PHP echo $lang['stnv0001']; ?></span></a>
+							<a href="#myModal" data-bs-toggle="modal"><i class="fas fa-envelope fa-fw"></i><span class="item-margin"><?PHP echo $lang['stnv0001']; ?></span></a>
 						</li>
 					</ul>
 				</li>
@@ -403,7 +389,7 @@ if(!isset($_GET["user"])) {
 							$sep_lang = preg_split("/[._]/", $file);
 							if(isset($sep_lang[0]) && $sep_lang[0] == 'core' && isset($sep_lang[1]) && strlen($sep_lang[1]) == 2 && isset($sep_lang[4]) && strtolower($sep_lang[4]) == 'php') {
 								if(isset($_SESSION[$rspathhex.'language']) && $_SESSION[$rspathhex.'language'] == $sep_lang[1]) {
-									$dropdownfront .= '<a href="" class="dropdown-toggle" data-toggle="dropdown"><span class="flag-icon flag-icon-'.$sep_lang[3].'"></span><span class="item-margin"><i class="fas fa-caret-down"></i></span></a><ul class="dropdown-menu">';
+									$dropdownfront .= '<a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"><span class="flag-icon flag-icon-'.$sep_lang[3].'"></span></a><ul class="dropdown-menu">';
 								}
 								$dropdownlist .= '<li><a href="?lang='.$sep_lang[1].'"><span class="flag-icon flag-icon-'.$sep_lang[3].'"></span><span class="item-margin">'.strtoupper($sep_lang[1]).' - '.$sep_lang[2].'<span></a></li>';
 							}
@@ -414,8 +400,7 @@ if(!isset($_GET["user"])) {
 					</ul>
 				</li>
 			</ul>
-			<div class="collapse navbar-collapse navbar-ex1-collapse">
-				<ul class="nav navbar-nav side-nav">
+				<ul class="navbar-nav side-nav">
 					<?PHP echo '<li'.(basename($_SERVER['SCRIPT_NAME']) == "index.php" ? ' class="active">' : '>'); ?>
 						<a href="index.php"><i class="fas fa-chart-area fa-fw"></i><span class="item-margin"><?PHP echo $lang['stix0001']; ?></span></a>
 					</li>
@@ -428,8 +413,8 @@ if(!isset($_GET["user"])) {
 						<?PHP }	?>
 					</li>
 					<li>
-						<a href="javascript:;" data-toggle="collapse" data-target="#demo"><i class="fas fa-trophy fa-fw"></i><span class="item-margin"><?PHP echo $lang['sttw0001']; ?></span><span class="item-margin"><i class="fas fa-caret-down"></i></span></a>
-						<?PHP echo '<ul id="demo" class="'.(basename($_SERVER['SCRIPT_NAME']) == "top_week.php" || basename($_SERVER['SCRIPT_NAME']) == "top_month.php" || basename($_SERVER['SCRIPT_NAME']) == "top_all.php" ? 'in collapse">' : 'collapse">'); ?>
+						<a href="javascript:;" data-bs-toggle="collapse" data-bs-target="#demo"><i class="fas fa-trophy fa-fw"></i><span class="item-margin"><?PHP echo $lang['sttw0001']; ?></span><span class="item-margin"><i class="fas fa-caret-down"></i></span></a>
+						<?PHP echo '<ul id="demo" class="'.(basename($_SERVER['SCRIPT_NAME']) =="top_week.php" || basename($_SERVER['SCRIPT_NAME']) == "top_month.php" || basename($_SERVER['SCRIPT_NAME']) == "top_all.php" ? 'collapse show">' : 'collapse">'); ?>
 							<?PHP echo '<li'.(basename($_SERVER['SCRIPT_NAME']) == "top_week.php" ? ' class="active">' : '>'); ?>
 								<a href="top_week.php"><span class="item-margin"><?PHP echo $lang['sttw0002']; ?></span></a>
 							</li>
@@ -448,6 +433,7 @@ if(!isset($_GET["user"])) {
 						<a href="info.php"><i class="fas fa-info-circle fa-fw"></i><span class="item-margin"><?PHP echo $lang['stnv0030']; ?></span></a>
 					</li>
 				</ul>
+			</div>
 			</div>
 		</nav>
 <?PHP
